@@ -1,4 +1,5 @@
 import os
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -90,34 +91,50 @@ def get_current_user(
     # A deleted user's unexpired token would otherwise keep
     # authenticating until expiry. Confirm the account with the auth
     # server on every request, failing closed when it cannot answer.
-    try:
-        user_response = supabase.auth.get_user(
-            credentials.credentials
-        )
-    except AuthApiError as error:
-        if getattr(error, "status", 0) >= 500:
+    #
+    # That confirmation call can hiccup: a brief auth-server 5xx or a
+    # dropped connection between the backend and Supabase. It is a
+    # read-only GET, so give it one quick second chance before
+    # failing closed; a momentary blip should not surface as
+    # "Authentication service is temporarily unavailable" to a
+    # signed-in user. A 4xx answer is final (the token is rejected,
+    # not the service) and is never retried.
+    user_response = None
+    last_error: Exception | None = None
+    for attempt in (1, 2):
+        try:
+            user_response = supabase.auth.get_user(
+                credentials.credentials
+            )
+            last_error = None
+            break
+        except AuthApiError as error:
+            last_error = error
+            if getattr(error, "status", 0) < 500:
+                break
+        except Exception as error:
+            last_error = error
+        if attempt == 1:
+            time.sleep(1)
+
+    if last_error is not None:
+        if isinstance(last_error, AuthApiError) and (
+            getattr(last_error, "status", 0) < 500
+        ):
             raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=(
-                    "Authentication service is temporarily "
-                    "unavailable. Please try again."
-                ),
-            ) from error
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or expired authentication token.",
-            headers={
-                "WWW-Authenticate": "Bearer",
-            },
-        ) from error
-    except Exception as error:
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid or expired authentication token.",
+                headers={
+                    "WWW-Authenticate": "Bearer",
+                },
+            ) from last_error
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=(
                 "Authentication service is temporarily "
                 "unavailable. Please try again."
             ),
-        ) from error
+        ) from last_error
 
     if (
         user_response is None

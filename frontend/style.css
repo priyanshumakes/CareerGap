@@ -3781,6 +3781,21 @@ textarea:focus,
 .footer-links {
     display: flex;
     align-items: center;
+    gap: 16px;
+}
+
+.footer-legal {
+    color: var(--on-accent);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.85;
+    transition: opacity 0.18s ease;
+}
+
+.footer-legal:hover {
+    opacity: 1;
+    text-decoration: underline;
 }
 
 .github-link {
@@ -10887,3 +10902,13 @@ html[data-theme="light"] .hero-illustration .orbit-dot { fill: #2E6038; }
     }
 }
 
+
+.footer-copy {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}

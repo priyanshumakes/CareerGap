@@ -831,3 +831,33 @@ a {
 
 }
 
+
+.form-agreement {
+
+    margin: 14px 0 0;
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    color: var(--olive-soft);
+
+}
+
+.form-agreement a {
+
+    color: var(--olive);
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+}
+
+.form-agreement a:hover {
+
+    text-decoration: underline;
+
+}

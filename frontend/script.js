@@ -5307,6 +5307,16 @@ analysisHistoryList.innerHTML =
             // twice, so those fail after the single longer attempt.
             const maxAttempts = method === "GET" || method === "HEAD" ? 2 : 1;
 
+            // Pause before an automatic retry of a transient failure (503
+            // or a network-level rejection). A 503 here means the backend
+            // reached a dependency hiccup (its Supabase auth confirmation
+            // or similar), which usually clears in a moment; a short delay
+            // keeps the retry from hitting the same instant. Tests can
+            // shrink it via options.retryDelay.
+            const retryDelayMs = options.retryDelay ?? 2000;
+            const waitBeforeRetry = () =>
+                new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+
             // If caller provided a signal, compose it with our timeout signal
             const externalSignal = options.signal;
 
@@ -5335,6 +5345,15 @@ analysisHistoryList.innerHTML =
                         },
                     });
 
+                    // A 503 is the backend saying a dependency hiccuped
+                    // (its "Authentication service is temporarily
+                    // unavailable" case). For idempotent methods, wait a
+                    // moment and retry once instead of painting the error.
+                    if (response.status === 503 && attempt < maxAttempts) {
+                        await waitBeforeRetry();
+                        continue;
+                    }
+
                     if (!response.ok) {
                         let message = "Request failed.";
                         try {
@@ -5358,6 +5377,18 @@ analysisHistoryList.innerHTML =
                     );
                     const timedOut = controller.signal.aborted && !abortedByCaller;
                     if (timedOut && attempt < maxAttempts) {
+                        continue;
+                    }
+                    // fetch rejects with a TypeError when the request got
+                    // no answer at all (connection dropped, DNS, offline).
+                    // For idempotent methods that is as safe to retry as
+                    // our own timeout; server answers (4xx/5xx) and parse
+                    // errors are real results and are not retried.
+                    const noAnswer =
+                        requestError instanceof TypeError &&
+                        !controller.signal.aborted;
+                    if (noAnswer && attempt < maxAttempts) {
+                        await waitBeforeRetry();
                         continue;
                     }
                     throw requestError;
@@ -6613,9 +6644,14 @@ analysisHistoryList.innerHTML =
                 .filter((skill) => typeof skill === "string" && skill.trim())
                 .map((skill) => skill.trim());
 
+            // A brand-new skills section starts with one empty row ready
+            // to type into; Add Skill is for the rows after that. Empty
+            // rows are filtered out again on save.
+            const rows = skills.length ? skills : [""];
+
             return `
                 <div class="resume-bullets">
-                    ${skills.map(buildResumeSkillRowHtml).join("")}
+                    ${rows.map(buildResumeSkillRowHtml).join("")}
                 </div>
 
                 <button
@@ -7335,9 +7371,36 @@ analysisHistoryList.innerHTML =
                     : "";
 
                 if (type) {
-                    addSectionItem({ type, items: [] });
+                    // Seed one empty entry (one empty skill row for
+                    // skills) so the section is ready to fill the
+                    // moment it appears; Add Entry/Add Skill is then
+                    // only needed for the second entry onward. Empty
+                    // starter entries are dropped on save, so nothing
+                    // blank is stored.
+                    const starterItems =
+                        type === "skills" ? [] : [null];
+                    addSectionItem({ type, items: starterItems });
                     sectionTypeSelect.setValue("");
                     updateAddSectionButton();
+
+                    // Bring the new section into view and put the
+                    // cursor in its first field.
+                    const newSection =
+                        resumeElements.sectionsContainer
+                            .lastElementChild;
+                    if (newSection) {
+                        newSection.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                        });
+                        const firstField = newSection.querySelector(
+                            ".resume-section-fields input, " +
+                                ".resume-section-fields textarea"
+                        );
+                        if (firstField) {
+                            firstField.focus({ preventScroll: true });
+                        }
+                    }
                 }
             });
 

@@ -182,3 +182,99 @@ def test_get_current_user_fails_closed_on_transport_error(monkeypatch):
         auth.get_current_user(_credentials())
 
     assert exc_info.value.status_code == 503
+
+
+def _no_sleep(monkeypatch):
+    """Keep retry tests instant: the real delay is time.sleep(1)."""
+    monkeypatch.setattr(auth.time, "sleep", lambda seconds: None)
+
+
+def test_get_current_user_retries_transient_error_once(monkeypatch):
+    """A single transport hiccup is retried and the request succeeds."""
+    _mock_valid(monkeypatch)
+    _no_sleep(monkeypatch)
+
+    calls = {"count": 0}
+
+    def flaky_get_user(token):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise ConnectionError("network unreachable")
+        return _user_response("test-user-id")
+
+    monkeypatch.setattr(auth.supabase.auth, "get_user", flaky_get_user)
+
+    result = auth.get_current_user(_credentials())
+
+    assert result["sub"] == "test-user-id"
+    assert calls["count"] == 2
+
+
+def test_get_current_user_retries_auth_server_5xx_once(monkeypatch):
+    """A single auth-server 5xx is retried and the request succeeds."""
+    from supabase_auth.errors import AuthApiError
+
+    _mock_valid(monkeypatch)
+    _no_sleep(monkeypatch)
+
+    calls = {"count": 0}
+
+    def flaky_get_user(token):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise AuthApiError("Internal error", 500, "unexpected_failure")
+        return _user_response("test-user-id")
+
+    monkeypatch.setattr(auth.supabase.auth, "get_user", flaky_get_user)
+
+    result = auth.get_current_user(_credentials())
+
+    assert result["sub"] == "test-user-id"
+    assert calls["count"] == 2
+
+
+def test_get_current_user_gives_up_after_one_retry(monkeypatch):
+    """A persistent failure still fails closed with 503, after exactly
+    one retry (two calls in total)."""
+    _mock_valid(monkeypatch)
+    _no_sleep(monkeypatch)
+
+    calls = {"count": 0}
+
+    def always_failing_get_user(token):
+        calls["count"] += 1
+        raise ConnectionError("network unreachable")
+
+    monkeypatch.setattr(
+        auth.supabase.auth, "get_user", always_failing_get_user
+    )
+
+    with pytest.raises(HTTPException) as exc_info:
+        auth.get_current_user(_credentials())
+
+    assert exc_info.value.status_code == 503
+    assert calls["count"] == 2
+
+
+def test_get_current_user_never_retries_4xx(monkeypatch):
+    """A rejected token (4xx) is final: no retry, straight to 401."""
+    from supabase_auth.errors import AuthApiError
+
+    _mock_valid(monkeypatch)
+    _no_sleep(monkeypatch)
+
+    calls = {"count": 0}
+
+    def rejecting_get_user(token):
+        calls["count"] += 1
+        raise AuthApiError(
+            "User from sub claim in JWT does not exist", 403, "user_not_found"
+        )
+
+    monkeypatch.setattr(auth.supabase.auth, "get_user", rejecting_get_user)
+
+    with pytest.raises(HTTPException) as exc_info:
+        auth.get_current_user(_credentials())
+
+    assert exc_info.value.status_code == 401
+    assert calls["count"] == 1
