@@ -102,11 +102,12 @@
     --cg-ring: rgba(46, 96, 56, 0.14);
 
     /* ---- Frost: translucent glass over the ambient wash ---- */
-    --cg-frost-bg: rgba(255, 255, 255, 0.62);
-    --cg-frost-bg-strong: rgba(255, 255, 255, 0.76);
+    --cg-frost-bg: rgba(255, 255, 255, 0.5);
+    --cg-frost-bg-strong: rgba(255, 255, 255, 0.66);
     --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-    --cg-frost-blur: blur(18px) saturate(140%);
+    --cg-frost-blur: blur(18px) saturate(165%);
     --cg-frost-solid: #FCFBF7;
+    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-shelf-bg: rgba(250, 249, 245, 0.86);
 }
 
@@ -114,6 +115,7 @@
     /* The results shelf keeps the dark navbar fill, so the structural
        fix never lightens a dark surface. */
     --cg-shelf-bg: rgba(26, 31, 24, 0.92);
+    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTMnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
 
     --cg-hairline: rgba(198, 216, 167, 0.12);
     --cg-hairline-strong: rgba(198, 216, 167, 0.2);
@@ -600,7 +602,7 @@ body:not(.account-page) .primary-nav .primary-nav-btn.active {
     padding: 3px;
     border: 1px solid var(--cg-hairline);
     border-radius: var(--cg-r-pill);
-    background: var(--cg-surface-2);
+    background-color: var(--cg-surface-2);
 }
 
 .analysis-subnav-tab {
@@ -939,7 +941,7 @@ input::placeholder {
 .resume-section {
     border: 1px solid var(--cg-hairline);
     border-radius: var(--cg-r-md);
-    background: var(--cg-surface-2);
+    background-color: var(--cg-surface-2);
 }
 
 .resume-section-header {
@@ -1272,22 +1274,27 @@ a:focus:not(:focus-visible) {
 ========================================================= */
 
 :root:not([data-theme="dark"]) body {
-    background-color: var(--ref-page);
+    background-color: #F1EFE8;
     background-image:
         radial-gradient(
-            1200px 720px at 10% -12%,
-            rgba(198, 216, 167, 0.3),
-            rgba(198, 216, 167, 0) 62%
+            620px 520px at 2% -6%,
+            rgba(168, 194, 146, 0.62),
+            rgba(168, 194, 146, 0) 68%
         ),
         radial-gradient(
-            900px 620px at 96% 2%,
-            rgba(214, 209, 196, 0.42),
-            rgba(214, 209, 196, 0) 58%
+            560px 520px at 104% 14%,
+            rgba(214, 194, 162, 0.66),
+            rgba(214, 194, 162, 0) 66%
         ),
         radial-gradient(
-            820px 560px at 50% 108%,
-            rgba(198, 216, 167, 0.18),
-            rgba(198, 216, 167, 0) 60%
+            680px 540px at 46% 58%,
+            rgba(158, 184, 142, 0.3),
+            rgba(158, 184, 142, 0) 70%
+        ),
+        radial-gradient(
+            620px 460px at 22% 104%,
+            rgba(230, 226, 214, 0.8),
+            rgba(230, 226, 214, 0) 70%
         );
     background-attachment: fixed;
     background-repeat: no-repeat;
@@ -1304,7 +1311,7 @@ a:focus:not(:focus-visible) {
 ========================================================= */
 
 :root:not([data-theme="dark"]) .navbar {
-    background: var(--navbar-bg);
+    background-color: var(--navbar-bg);
     -webkit-backdrop-filter: var(--cg-frost-blur);
     backdrop-filter: var(--cg-frost-blur);
     border-bottom: 1px solid var(--cg-hairline);
@@ -1319,7 +1326,7 @@ a:focus:not(:focus-visible) {
 :root:not([data-theme="dark"]) .interview-modal-content,
 :root:not([data-theme="dark"]) .ats-modal-content,
 :root:not([data-theme="dark"]) .custom-select-options {
-    background: var(--cg-frost-bg);
+    background-color: var(--cg-frost-bg);
     -webkit-backdrop-filter: var(--cg-frost-blur);
     backdrop-filter: var(--cg-frost-blur);
     border: 1px solid var(--cg-hairline);
@@ -1328,13 +1335,13 @@ a:focus:not(:focus-visible) {
 
 :root:not([data-theme="dark"]) .profile-menu,
 :root:not([data-theme="dark"]) .custom-select-options {
-    background: var(--cg-frost-bg-strong);
+    background-color: var(--cg-frost-bg-strong);
 }
 
 /* The segmented shells are glass too, one step stronger. */
 :root:not([data-theme="dark"]) .primary-nav,
 :root:not([data-theme="dark"]) .analysis-subnav-tabs {
-    background: var(--cg-frost-bg-strong);
+    background-color: var(--cg-frost-bg-strong);
     -webkit-backdrop-filter: var(--cg-frost-blur);
     backdrop-filter: var(--cg-frost-blur);
     box-shadow: var(--cg-frost-edge), var(--cg-shadow-xs);
@@ -1348,7 +1355,7 @@ a:focus:not(:focus-visible) {
 :root:not([data-theme="dark"]) .project-result-card,
 :root:not([data-theme="dark"]) .upgrade-item,
 :root:not([data-theme="dark"]) .results-quote {
-    background: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.55);
     border: 1px solid var(--cg-hairline);
     box-shadow: var(--cg-frost-edge), var(--cg-shadow-xs);
 }
@@ -1368,7 +1375,7 @@ a:focus:not(:focus-visible) {
     :root:not([data-theme="dark"]) .custom-select-options,
     :root:not([data-theme="dark"]) .primary-nav,
     :root:not([data-theme="dark"]) .analysis-subnav-tabs {
-        background: var(--cg-frost-solid);
+        background-color: var(--cg-frost-solid);
     }
 
     :root:not([data-theme="dark"]) .analysis-history-item,
@@ -1378,7 +1385,7 @@ a:focus:not(:focus-visible) {
     :root:not([data-theme="dark"]) .project-result-card,
     :root:not([data-theme="dark"]) .upgrade-item,
     :root:not([data-theme="dark"]) .results-quote {
-        background: var(--cg-frost-solid);
+        background-color: var(--cg-frost-solid);
     }
 }
 
@@ -1389,7 +1396,7 @@ a:focus:not(:focus-visible) {
 :root:not([data-theme="dark"]) .resource-card,
 :root:not([data-theme="dark"]) .project-result-card,
 :root:not([data-theme="dark"]) .skill-card {
-    background: rgba(255, 255, 255, 0.82);
+    background-color: rgba(255, 255, 255, 0.82);
 }
 
 :root:not([data-theme="dark"]) .resources-section .resource-description,
@@ -1400,7 +1407,7 @@ a:focus:not(:focus-visible) {
 }
 
 :root:not([data-theme="dark"]) .compatibility.unknown {
-    background: #EFEFE9;
+    background-color: #EFEFE9;
     color: var(--olive);
 }
 
@@ -1409,6 +1416,39 @@ a:focus:not(:focus-visible) {
 .analysis-subnav.cg-shelf-off,
 :root:has(#results.hidden) .analysis-subnav {
     display: none;
+}
+
+/* ---------------------------------------------------------
+   18b. GRAIN ON THE GLASS
+
+   One tiled feTurbulence tile, no request, no animation. It is
+   a background layer on the panel itself, so it sits under every
+   glyph and never touches text rendering.
+--------------------------------------------------------- */
+
+.navbar,
+.analysis-card,
+.dashboard-card,
+.resume-list-panel,
+.resume-editor-panel,
+.pillar-card,
+.profile-menu,
+.interview-modal-content,
+.ats-modal-content,
+.custom-select-options,
+.primary-nav,
+.analysis-subnav-tabs,
+.analysis-subnav::before,
+.analysis-history-item,
+.resume-list-item,
+.resource-card,
+.skill-card,
+.project-result-card,
+.upgrade-item,
+.results-quote {
+    background-image: var(--cg-grain);
+    background-repeat: repeat;
+    background-size: 128px 128px;
 }
 
 /* =========================================================
@@ -1474,7 +1514,7 @@ a:focus:not(:focus-visible) {
     padding: 3px;
     border: 1px solid var(--cg-hairline);
     border-radius: var(--cg-r-pill);
-    background: var(--cg-surface-2);
+    background-color: var(--cg-surface-2);
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
