@@ -177,7 +177,37 @@ function initSubnavGuard() {
     io.observe(results);
 }
 
+
+/* ---------------------------------------------------------
+   SUBNEV PLACEMENT - ONE SWITCH
+
+   He wants the six-button nav as a slim rounded rail on the
+   side. The rail sits on the side at and above this width;
+   below it the nav goes back to the horizontal strip. Set to
+   0 to keep the rail on every screen, or 701 to keep it on
+   desktop only. Nothing else decides this.
+--------------------------------------------------------- */
+var SUBNAV_RAIL_MIN_WIDTH = 0;
+
+function applySubnavLayout() {
+    var subnav = document.querySelector(".analysis-subnav");
+    if (!subnav) {
+        return;
+    }
+    subnav.dataset.layout =
+        window.innerWidth >= SUBNAV_RAIL_MIN_WIDTH ? "side" : "top";
+}
+
+var subnavLayoutFrame = 0;
+function queueSubnavLayout() {
+    window.cancelAnimationFrame(subnavLayoutFrame);
+    subnavLayoutFrame = window.requestAnimationFrame(applySubnavLayout);
+}
+
 function boot() {
+        applySubnavLayout();
+        window.addEventListener("resize", queueSubnavLayout);
+
         var profileMenu = document.getElementById("profile-menu");
         var profileTrigger = document.getElementById("profile-trigger");
 
@@ -254,6 +284,11 @@ function boot() {
     function revealActiveSubnavTab() {
         var tabs = document.querySelector(".analysis-subnav-tabs");
         if (!tabs) {
+            return;
+        }
+        /* On the side rail the tabs stack, so there is nothing to
+           scroll sideways and nothing to reveal. */
+        if (tabs.closest('[data-layout="side"]')) {
             return;
         }
         var active = tabs.querySelector(".analysis-subnav-tab.active");

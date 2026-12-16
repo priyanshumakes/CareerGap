@@ -107,6 +107,7 @@
     --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.75);
     --cg-frost-blur: blur(18px) saturate(165%);
     --cg-frost-solid: #FCFBF7;
+    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4zJy8+PGZlRnVuY0cgdHlwZT0nbGluZWFyJyBzbG9wZT0nMCcgaW50ZXJjZXB0PScwLjMnLz48ZmVGdW5jQiB0eXBlPSdsaW5lYXInIHNsb3BlPScwJyBpbnRlcmNlcHQ9JzAuMycvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuNTUnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-shelf-bg: rgba(250, 249, 245, 0.86);
 }
@@ -116,6 +117,7 @@
        fix never lightens a dark surface. */
     --cg-shelf-bg: rgba(26, 31, 24, 0.92);
     --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTMnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTcnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
 
     --cg-hairline: rgba(198, 216, 167, 0.12);
     --cg-hairline-strong: rgba(198, 216, 167, 0.2);
@@ -1276,6 +1278,7 @@ a:focus:not(:focus-visible) {
 :root:not([data-theme="dark"]) body {
     background-color: #F1EFE8;
     background-image:
+        var(--cg-grain-page),
         radial-gradient(
             620px 520px at 2% -6%,
             rgba(168, 194, 146, 0.62),
@@ -1297,7 +1300,8 @@ a:focus:not(:focus-visible) {
             rgba(230, 226, 214, 0) 70%
         );
     background-attachment: fixed;
-    background-repeat: no-repeat;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, auto, auto, auto, auto;
 }
 
 
@@ -1684,5 +1688,192 @@ a:focus:not(:focus-visible) {
 @media (prefers-reduced-motion: reduce) {
     .primary-nav-btn.cg-icon-run .primary-nav-icon {
         animation: none !important;
+    }
+}
+
+/* =========================================================
+   21. THE PAGE IS THE GLASS
+
+   He asked for the whole page as one grainy glass sheet in the
+   theme colour, not just the panels on top of it. The page
+   carries the same tile, fixed to the viewport so it reads as
+   one continuous surface while content scrolls over it, and the
+   big opaque section slabs carry it too so nothing breaks it.
+========================================================= */
+
+/* Dark: same material, its own wash. The dark palette is
+   untouched - these are the fields the glass picks up, at the
+   lowest values that still give the slab any depth. */
+:root[data-theme="dark"] body {
+    background-color: var(--ref-page);
+    background-image:
+        var(--cg-grain-page),
+        radial-gradient(
+            620px 520px at 2% -6%,
+            rgba(150, 178, 126, 0.1),
+            rgba(150, 178, 126, 0) 68%
+        ),
+        radial-gradient(
+            560px 520px at 104% 12%,
+            rgba(96, 108, 84, 0.16),
+            rgba(96, 108, 84, 0) 66%
+        ),
+        radial-gradient(
+            680px 540px at 50% 96%,
+            rgba(10, 13, 9, 0.5),
+            rgba(10, 13, 9, 0) 72%
+        );
+    background-attachment: fixed;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, auto, auto, auto;
+}
+
+/* The results panel paints its own opaque gradient, which would
+   cut the slab in half. It steps aside so the page stays one
+   continuous sheet from the hero to the footer. */
+:root .results {
+    background: transparent;
+}
+
+/* The cream slabs inside the report, and the footer, are part of
+   the same sheet. */
+:root .dashboard-section,
+:root .site-footer {
+    background-image: var(--cg-grain);
+    background-repeat: repeat;
+    background-size: 128px 128px;
+}
+
+/* =========================================================
+   22. THE SECOND NAV AS A SIDE RAIL
+
+   He asked for the six-button analysis nav as a big slim
+   rounded rectangle attached to the side, not a horizontal
+   strip. The rail is one switch wide: craft.js sets
+   data-layout="side" or "top" from a single constant, and
+   every rule below hangs off that attribute. Nothing here
+   depends on a breakpoint, so moving the rail back to the top
+   on a phone is one number in one place.
+========================================================= */
+
+:root {
+    --cg-rail-w: 86px;
+    --cg-rail-gap: 22px;
+}
+
+@media (max-width: 700px) {
+    :root {
+        --cg-rail-w: 84px;
+        --cg-rail-gap: 18px;
+    }
+}
+
+.analysis-subnav[data-layout="side"] {
+    position: fixed;
+    top: calc(var(--navbar-offset) + 16px);
+    left: 14px;
+    z-index: 60;
+    width: var(--cg-rail-w);
+    margin: 0;
+    padding: 0;
+}
+
+/* The full-bleed shelf bar belongs to the horizontal strip only. */
+.analysis-subnav[data-layout="side"]::before {
+    display: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-inner {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--cg-hairline);
+    border-radius: 26px;
+    background-color: var(--cg-shelf-bg);
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    box-shadow: var(--cg-frost-edge), var(--cg-shadow-md);
+    background-image: var(--cg-grain);
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    max-height: calc(100vh - var(--navbar-offset) - 40px);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-heading,
+.analysis-subnav[data-layout="side"] .analysis-subnav-hint {
+    display: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+    scroll-snap-type: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tabs::after {
+    display: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab {
+    width: 100%;
+    padding: 9px 7px;
+    border-radius: 13px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: left;
+    white-space: normal;
+    scroll-snap-align: none;
+}
+
+/* The horizontal shelf used to occupy the top of the report and
+   the app offsets its section jumps by that height. The rail
+   occupies none of it, so the offset goes to zero. */
+html:has(.analysis-subnav[data-layout="side"]) {
+    --subnav-offset: 0px !important;
+}
+
+/* The rail is fixed to the viewport, so the report steps aside
+   instead of running underneath it. */
+body:has(.analysis-subnav[data-layout="side"]) .results-container {
+    padding-left: calc(var(--cg-rail-w) + var(--cg-rail-gap));
+}
+
+/* On a phone the centred 90% column plus a rail would overflow the
+   right edge, so the column keeps its own gutter instead. */
+@media (max-width: 700px) {
+    body:has(.analysis-subnav[data-layout="side"]) .results-container {
+        width: auto;
+        margin-left: 0;
+        margin-right: 10px;
+        padding-left: calc(var(--cg-rail-w) + var(--cg-rail-gap));
+    }
+
+    /* The narrower column has to be allowed to shrink: grid items
+       default to min-content, which pushed the project cards past
+       the right edge once the rail took its width. */
+    body:has(.analysis-subnav[data-layout="side"]) .project-results-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body:has(.analysis-subnav[data-layout="side"]) .project-result-card,
+    body:has(.analysis-subnav[data-layout="side"]) .dashboard-card {
+        min-width: 0;
     }
 }
