@@ -189,6 +189,24 @@ function initSubnavGuard() {
 --------------------------------------------------------- */
 var SUBNAV_RAIL_MIN_WIDTH = 0;
 
+/* The rail is icon-led: the label is a span so it can come in
+   on hover, focus or press without touching the markup. */
+function wrapRailLabels() {
+    Array.prototype.forEach.call(
+        document.querySelectorAll(".analysis-subnav-tab"),
+        function (tab) {
+            if (tab.querySelector(".cg-rail-label")) {
+                return;
+            }
+            var label = document.createElement("span");
+            label.className = "cg-rail-label";
+            label.textContent = tab.textContent.trim();
+            tab.textContent = "";
+            tab.appendChild(label);
+        }
+    );
+}
+
 function applySubnavLayout() {
     var subnav = document.querySelector(".analysis-subnav");
     if (!subnav) {
@@ -205,6 +223,7 @@ function queueSubnavLayout() {
 }
 
 function boot() {
+        wrapRailLabels();
         applySubnavLayout();
         window.addEventListener("resize", queueSubnavLayout);
 

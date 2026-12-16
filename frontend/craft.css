@@ -102,20 +102,20 @@
     --cg-ring: rgba(46, 96, 56, 0.14);
 
     /* ---- Frost: translucent glass over the ambient wash ---- */
-    --cg-frost-bg: rgba(255, 255, 255, 0.5);
-    --cg-frost-bg-strong: rgba(255, 255, 255, 0.66);
-    --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-    --cg-frost-blur: blur(18px) saturate(165%);
+    --cg-frost-bg: rgba(255, 255, 255, 0.26);
+    --cg-frost-bg-strong: rgba(255, 255, 255, 0.4);
+    --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --cg-frost-blur: blur(26px) saturate(185%);
     --cg-frost-solid: #FCFBF7;
-    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4zJy8+PGZlRnVuY0cgdHlwZT0nbGluZWFyJyBzbG9wZT0nMCcgaW50ZXJjZXB0PScwLjMnLz48ZmVGdW5jQiB0eXBlPSdsaW5lYXInIHNsb3BlPScwJyBpbnRlcmNlcHQ9JzAuMycvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuNTUnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
-    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC4yOCcvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
-    --cg-shelf-bg: rgba(250, 249, 245, 0.86);
+    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMScvPjwvZmVDb21wb25lbnRUcmFuc2Zlcj48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTI4JyBoZWlnaHQ9JzEyOCcgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+")
+    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDYnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==")
+    --cg-shelf-bg: rgba(250, 249, 245, 0.45);
 }
 
 [data-theme="dark"] {
     /* The results shelf keeps the dark navbar fill, so the structural
        fix never lightens a dark surface. */
-    --cg-shelf-bg: rgba(26, 31, 24, 0.92);
+    --cg-shelf-bg: rgba(26, 31, 24, 0.55);
     --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTMnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTcnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
 
@@ -1243,7 +1243,7 @@ a:focus:not(:focus-visible) {
     --shadow-soft: 0 10px 24px rgba(26, 28, 24, 0.06);
     --shadow-pop: 0 16px 40px rgba(26, 28, 24, 0.1);
 
-    --navbar-bg: rgba(250, 249, 245, 0.8);
+    --navbar-bg: rgba(250, 249, 245, 0.52);
     --navbar-shadow: 0 6px 20px rgba(26, 28, 24, 0.06);
     --nav-pill-shadow: 0 4px 12px rgba(34, 36, 30, 0.18);
 
@@ -1359,7 +1359,7 @@ a:focus:not(:focus-visible) {
 :root:not([data-theme="dark"]) .project-result-card,
 :root:not([data-theme="dark"]) .upgrade-item,
 :root:not([data-theme="dark"]) .results-quote {
-    background-color: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.32);
     border: 1px solid var(--cg-hairline);
     box-shadow: var(--cg-frost-edge), var(--cg-shadow-xs);
 }
@@ -1400,7 +1400,7 @@ a:focus:not(:focus-visible) {
 :root:not([data-theme="dark"]) .resource-card,
 :root:not([data-theme="dark"]) .project-result-card,
 :root:not([data-theme="dark"]) .skill-card {
-    background-color: rgba(255, 255, 255, 0.82);
+    background-color: rgba(255, 255, 255, 0.6);
 }
 
 :root:not([data-theme="dark"]) .resources-section .resource-description,
@@ -1420,6 +1420,59 @@ a:focus:not(:focus-visible) {
 .analysis-subnav.cg-shelf-off,
 :root:has(#results.hidden) .analysis-subnav {
     display: none;
+}
+
+/* Dark glass. Same material, its own fill: the surfaces were
+   opaque here, which is why the glass never read in dark. The
+   palette is untouched - this is the fill, not a hue. */
+:root[data-theme="dark"] .navbar {
+    background-color: rgba(26, 31, 24, 0.5);
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+}
+
+:root[data-theme="dark"] .analysis-card,
+:root[data-theme="dark"] .resume-list-panel,
+:root[data-theme="dark"] .resume-editor-panel,
+:root[data-theme="dark"] .pillar-card,
+:root[data-theme="dark"] .profile-menu,
+:root[data-theme="dark"] .interview-modal-content,
+:root[data-theme="dark"] .ats-modal-content,
+:root[data-theme="dark"] .custom-select-options {
+    background-color: rgba(38, 44, 33, 0.42);
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    box-shadow: var(--cg-frost-edge), var(--cg-shadow-md);
+}
+
+:root[data-theme="dark"] .profile-menu,
+:root[data-theme="dark"] .custom-select-options {
+    background-color: rgba(38, 44, 33, 0.62);
+}
+
+/* The small tiles that sit on the green panels keep their own
+   dark fill: a translucent fill there drops their muted copy
+   under 4.5:1, and they are not the surfaces that carry the
+   glass read. */
+:root[data-theme="dark"] .analysis-history-item,
+:root[data-theme="dark"] .resume-list-item,
+:root[data-theme="dark"] .upgrade-item,
+:root[data-theme="dark"] .results-quote {
+    background-color: rgba(38, 44, 33, 0.5);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root[data-theme="dark"] .navbar,
+    :root[data-theme="dark"] .analysis-card,
+    :root[data-theme="dark"] .resume-list-panel,
+    :root[data-theme="dark"] .resume-editor-panel,
+    :root[data-theme="dark"] .pillar-card,
+    :root[data-theme="dark"] .profile-menu,
+    :root[data-theme="dark"] .interview-modal-content,
+    :root[data-theme="dark"] .ats-modal-content,
+    :root[data-theme="dark"] .custom-select-options {
+        background-color: #23281E;
+    }
 }
 
 /* ---------------------------------------------------------
@@ -1757,23 +1810,28 @@ a:focus:not(:focus-visible) {
 ========================================================= */
 
 :root {
-    --cg-rail-w: 86px;
-    --cg-rail-gap: 22px;
+    --cg-rail-w: 76px;
+    --cg-rail-gap: 14px;
 }
 
 @media (max-width: 700px) {
     :root {
-        --cg-rail-w: 84px;
-        --cg-rail-gap: 18px;
+        --cg-rail-w: 64px;
+        --cg-rail-gap: 12px;
     }
 }
 
+/* Docked to the display edge: the rail runs from just under the
+   navbar to the bottom of the viewport, square where it meets the
+   screen and rounded on the inner side, so it reads as attached. */
 .analysis-subnav[data-layout="side"] {
     position: fixed;
-    top: calc(var(--navbar-offset) + 16px);
-    left: 14px;
+    top: var(--navbar-offset);
+    bottom: 0;
+    left: 0;
     z-index: 60;
     width: var(--cg-rail-w);
+    display: flex;
     margin: 0;
     padding: 0;
 }
@@ -1784,11 +1842,15 @@ a:focus:not(:focus-visible) {
 }
 
 .analysis-subnav[data-layout="side"] .analysis-subnav-inner {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     width: 100%;
-    padding: 9px;
+    height: 100%;
+    padding: 20px 10px;
     border: 1px solid var(--cg-hairline);
-    border-radius: 26px;
+    border-left: none;
+    border-radius: 0 32px 32px 0;
     background-color: var(--cg-shelf-bg);
     -webkit-backdrop-filter: var(--cg-frost-blur);
     backdrop-filter: var(--cg-frost-blur);
@@ -1796,7 +1858,6 @@ a:focus:not(:focus-visible) {
     background-image: var(--cg-grain);
     background-repeat: repeat;
     background-size: 128px 128px;
-    max-height: calc(100vh - var(--navbar-offset) - 40px);
     overflow-y: auto;
     scrollbar-width: none;
 }
@@ -1811,9 +1872,11 @@ a:focus:not(:focus-visible) {
 }
 
 .analysis-subnav[data-layout="side"] .analysis-subnav-tabs {
+    flex: 1;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
+    justify-content: space-evenly;
+    gap: 6px;
     width: 100%;
     margin: 0;
     padding: 0;
@@ -1832,9 +1895,9 @@ a:focus:not(:focus-visible) {
 
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab {
     width: 100%;
-    padding: 9px 7px;
-    border-radius: 13px;
-    font-size: 0.7rem;
+    padding: 12px 10px;
+    border-radius: 14px;
+    font-size: 0.72rem;
     line-height: 1.2;
     letter-spacing: 0;
     text-align: left;
@@ -1877,3 +1940,170 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
         min-width: 0;
     }
 }
+
+/* =========================================================
+   23. THE RAIL, ICON-LED
+
+   He asked for icons on the six rail items and a dock-style
+   hover: the hovered item magnifies, its neighbours lift a
+   little, and its label comes in with it. On touch there is no
+   hover, so the press does the same thing before the section
+   opens. Line icons, one family, drawn to the page's weight.
+========================================================= */
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 52px;
+    padding: 9px 4px;
+    text-align: center;
+    transform-origin: left center;
+    transition:
+        transform 170ms cubic-bezier(0.2, 0, 0, 1),
+        background 170ms cubic-bezier(0.2, 0, 0, 1),
+        color 170ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px 22px;
+    transition: transform 170ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The label is the reveal: folded away at rest, in on hover,
+   focus or press. The active item keeps its own, so the current
+   section is never an unlabelled icon. */
+.analysis-subnav[data-layout="side"] .cg-rail-label {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-size: 0.6rem;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    transition:
+        max-height 170ms cubic-bezier(0.2, 0, 0, 1),
+        opacity 170ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover .cg-rail-label,
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:focus-visible .cg-rail-label,
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:active .cg-rail-label,
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab.active .cg-rail-label {
+    max-height: 2.4em;
+    opacity: 1;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:not(.active) {
+    color: var(--olive-soft);
+}
+
+/* Dock magnification. Only the hovered item grows, its two
+   neighbours lift a step, and nothing overshoots. */
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover {
+    transform: scale(1.1);
+    z-index: 2;
+    color: var(--olive-dark);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover::before {
+    transform: scale(1.08);
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover + .analysis-subnav-tab,
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:has(+ .analysis-subnav-tab:hover) {
+    transform: scale(1.04);
+}
+
+/* Touch: the press is the magnification, and the item stays put
+   so the target is never lost under the finger. */
+@media (hover: none) {
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:active {
+        transform: scale(1.08);
+        background: rgba(255, 255, 255, 0.5);
+    }
+}
+
+:root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover,
+:root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:active {
+    background: rgba(198, 216, 167, 0.14);
+    color: var(--ref-green-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab,
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px 22px;
+    transition: transform 170ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover,
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:active,
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover + .analysis-subnav-tab,
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:has(+ .analysis-subnav-tab:hover) {
+        transform: none;
+    }
+}
+
+#subnav-overview::before {
+    -webkit-mask-image: <rect x='3.2' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='3.2' y='13.6' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='13.6' width='7.2' height='7.2' rx='2.2'/>;
+    mask-image: <rect x='3.2' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='3.2' y='13.6' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='13.6' width='7.2' height='7.2' rx='2.2'/>;
+}
+#subnav-skills::before {
+    -webkit-mask-image: <rect x='3.5' y='12.5' width='4' height='8' rx='1.6'/><rect x='10' y='8' width='4' height='12.5' rx='1.6'/><rect x='16.5' y='4' width='4' height='16.5' rx='1.6'/>;
+    mask-image: <rect x='3.5' y='12.5' width='4' height='8' rx='1.6'/><rect x='10' y='8' width='4' height='12.5' rx='1.6'/><rect x='16.5' y='4' width='4' height='16.5' rx='1.6'/>;
+}
+#subnav-projects::before {
+    -webkit-mask-image: <path d='M3 7.2a2.2 2.2 0 0 1 2.2-2.2h3.6l2 2h8a2.2 2.2 0 0 1 2.2 2.2v9.4a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 18.6z'/><path d='M3 9.8h18'/>;
+    mask-image: <path d='M3 7.2a2.2 2.2 0 0 1 2.2-2.2h3.6l2 2h8a2.2 2.2 0 0 1 2.2 2.2v9.4a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 18.6z'/><path d='M3 9.8h18'/>;
+}
+#subnav-keywords::before {
+    -webkit-mask-image: <path d='M20.2 12.9 12.9 20.2a2 2 0 0 1-2.8 0L3 13.1V4.2h8.9l8.3 8.3a.4.4 0 0 1 0 .4z'/><circle cx='8.1' cy='8.1' r='1.5'/>;
+    mask-image: <path d='M20.2 12.9 12.9 20.2a2 2 0 0 1-2.8 0L3 13.1V4.2h8.9l8.3 8.3a.4.4 0 0 1 0 .4z'/><circle cx='8.1' cy='8.1' r='1.5'/>;
+}
+#subnav-resources::before {
+    -webkit-mask-image: <path d='M4 5.6A2.6 2.6 0 0 1 6.6 3H19v15.4H6.6A2.6 2.6 0 0 0 4 21z'/><path d='M4 5.6V21'/><path d='M8.2 7.6h7'/>;
+    mask-image: <path d='M4 5.6A2.6 2.6 0 0 1 6.6 3H19v15.4H6.6A2.6 2.6 0 0 0 4 21z'/><path d='M4 5.6V21'/><path d='M8.2 7.6h7'/>;
+}
+#subnav-ai-advice::before {
+    -webkit-mask-image: <path d='M12 3.4l2 4.9 4.9 2-4.9 2-2 4.9-2-4.9-4.9-2 4.9-2z'/><circle cx='18.4' cy='17.8' r='1.2'/>;
+    mask-image: <path d='M12 3.4l2 4.9 4.9 2-4.9 2-2 4.9-2-4.9-4.9-2 4.9-2z'/><circle cx='18.4' cy='17.8' r='1.2'/>;
+}
+
+#subnav-overview::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyMzQTNEMzMnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxyZWN0IHg9JzMuMicgeT0nMy4yJyB3aWR0aD0nNy4yJyBoZWlnaHQ9JzcuMicgcng9JzIuMicvPjxyZWN0IHg9JzEzLjYnIHk9JzMuMicgd2lkdGg9JzcuMicgaGVpZ2h0PSc3LjInIHJ4PScyLjInLz48cmVjdCB4PSczLjInIHk9JzEzLjYnIHdpZHRoPSc3LjInIGhlaWdodD0nNy4yJyByeD0nMi4yJy8+PHJlY3QgeD0nMTMuNicgeT0nMTMuNicgd2lkdGg9JzcuMicgaGVpZ2h0PSc3LjInIHJ4PScyLjInLz48L3N2Zz4="); }
+#subnav-skills::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyMzQTNEMzMnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxyZWN0IHg9JzMuNScgeT0nMTIuNScgd2lkdGg9JzQnIGhlaWdodD0nOCcgcng9JzEuNicvPjxyZWN0IHg9JzEwJyB5PSc4JyB3aWR0aD0nNCcgaGVpZ2h0PScxMi41JyByeD0nMS42Jy8+PHJlY3QgeD0nMTYuNScgeT0nNCcgd2lkdGg9JzQnIGhlaWdodD0nMTYuNScgcng9JzEuNicvPjwvc3ZnPg=="); }
+#subnav-projects::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyMzQTNEMzMnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00zIDcuMmEyLjIgMi4yIDAgMCAxIDIuMi0yLjJoMy42bDIgMmg4YTIuMiAyLjIgMCAwIDEgMi4yIDIuMnY5LjRhMi4yIDIuMiAwIDAgMS0yLjIgMi4ySDUuMkEyLjIgMi4yIDAgMCAxIDMgMTguNnonLz48cGF0aCBkPSdNMyA5LjhoMTgnLz48L3N2Zz4="); }
+#subnav-keywords::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyMzQTNEMzMnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00yMC4yIDEyLjkgMTIuOSAyMC4yYTIgMiAwIDAgMS0yLjggMEwzIDEzLjFWNC4yaDguOWw4LjMgOC4zYS40LjQgMCAwIDEgMCAuNHonLz48Y2lyY2xlIGN4PSc4LjEnIGN5PSc4LjEnIHI9JzEuNScvPjwvc3ZnPg=="); }
+#subnav-resources::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyMzQTNEMzMnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J000IDUuNkEyLjYgMi42IDAgMCAxIDYuNiAzSDE5djE1LjRINi42QTIuNiAyLjYgMCAwIDAgNCAyMXonLz48cGF0aCBkPSdNNCA1LjZWMjEnLz48cGF0aCBkPSdNOC4yIDcuNmg3Jy8+PC9zdmc+"); }
+#subnav-ai-advice::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyMzQTNEMzMnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00xMiAzLjRsMiA0LjkgNC45IDItNC45IDItMiA0LjktMi00LjktNC45LTIgNC45LTJ6Jy8+PGNpcmNsZSBjeD0nMTguNCcgY3k9JzE3LjgnIHI9JzEuMicvPjwvc3ZnPg=="); }
+
+/* Dark rests on light icons; the active pill is white on green. */
+:root[data-theme="dark"] #subnav-overview::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxyZWN0IHg9JzMuMicgeT0nMy4yJyB3aWR0aD0nNy4yJyBoZWlnaHQ9JzcuMicgcng9JzIuMicvPjxyZWN0IHg9JzEzLjYnIHk9JzMuMicgd2lkdGg9JzcuMicgaGVpZ2h0PSc3LjInIHJ4PScyLjInLz48cmVjdCB4PSczLjInIHk9JzEzLjYnIHdpZHRoPSc3LjInIGhlaWdodD0nNy4yJyByeD0nMi4yJy8+PHJlY3QgeD0nMTMuNicgeT0nMTMuNicgd2lkdGg9JzcuMicgaGVpZ2h0PSc3LjInIHJ4PScyLjInLz48L3N2Zz4="); }
+:root[data-theme="dark"] #subnav-skills::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxyZWN0IHg9JzMuNScgeT0nMTIuNScgd2lkdGg9JzQnIGhlaWdodD0nOCcgcng9JzEuNicvPjxyZWN0IHg9JzEwJyB5PSc4JyB3aWR0aD0nNCcgaGVpZ2h0PScxMi41JyByeD0nMS42Jy8+PHJlY3QgeD0nMTYuNScgeT0nNCcgd2lkdGg9JzQnIGhlaWdodD0nMTYuNScgcng9JzEuNicvPjwvc3ZnPg=="); }
+:root[data-theme="dark"] #subnav-projects::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00zIDcuMmEyLjIgMi4yIDAgMCAxIDIuMi0yLjJoMy42bDIgMmg4YTIuMiAyLjIgMCAwIDEgMi4yIDIuMnY5LjRhMi4yIDIuMiAwIDAgMS0yLjIgMi4ySDUuMkEyLjIgMi4yIDAgMCAxIDMgMTguNnonLz48cGF0aCBkPSdNMyA5LjhoMTgnLz48L3N2Zz4="); }
+:root[data-theme="dark"] #subnav-keywords::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00yMC4yIDEyLjkgMTIuOSAyMC4yYTIgMiAwIDAgMS0yLjggMEwzIDEzLjFWNC4yaDguOWw4LjMgOC4zYS40LjQgMCAwIDEgMCAuNHonLz48Y2lyY2xlIGN4PSc4LjEnIGN5PSc4LjEnIHI9JzEuNScvPjwvc3ZnPg=="); }
+:root[data-theme="dark"] #subnav-resources::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J000IDUuNkEyLjYgMi42IDAgMCAxIDYuNiAzSDE5djE1LjRINi42QTIuNiAyLjYgMCAwIDAgNCAyMXonLz48cGF0aCBkPSdNNCA1LjZWMjEnLz48cGF0aCBkPSdNOC4yIDcuNmg3Jy8+PC9zdmc+"); }
+:root[data-theme="dark"] #subnav-ai-advice::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00xMiAzLjRsMiA0LjkgNC45IDItNC45IDItMiA0LjktMi00LjktNC45LTIgNC45LTJ6Jy8+PGNpcmNsZSBjeD0nMTguNCcgY3k9JzE3LjgnIHI9JzEuMicvPjwvc3ZnPg=="); }
+
+#subnav-overview.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxyZWN0IHg9JzMuMicgeT0nMy4yJyB3aWR0aD0nNy4yJyBoZWlnaHQ9JzcuMicgcng9JzIuMicvPjxyZWN0IHg9JzEzLjYnIHk9JzMuMicgd2lkdGg9JzcuMicgaGVpZ2h0PSc3LjInIHJ4PScyLjInLz48cmVjdCB4PSczLjInIHk9JzEzLjYnIHdpZHRoPSc3LjInIGhlaWdodD0nNy4yJyByeD0nMi4yJy8+PHJlY3QgeD0nMTMuNicgeT0nMTMuNicgd2lkdGg9JzcuMicgaGVpZ2h0PSc3LjInIHJ4PScyLjInLz48L3N2Zz4="); }
+#subnav-skills.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxyZWN0IHg9JzMuNScgeT0nMTIuNScgd2lkdGg9JzQnIGhlaWdodD0nOCcgcng9JzEuNicvPjxyZWN0IHg9JzEwJyB5PSc4JyB3aWR0aD0nNCcgaGVpZ2h0PScxMi41JyByeD0nMS42Jy8+PHJlY3QgeD0nMTYuNScgeT0nNCcgd2lkdGg9JzQnIGhlaWdodD0nMTYuNScgcng9JzEuNicvPjwvc3ZnPg=="); }
+#subnav-projects.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00zIDcuMmEyLjIgMi4yIDAgMCAxIDIuMi0yLjJoMy42bDIgMmg4YTIuMiAyLjIgMCAwIDEgMi4yIDIuMnY5LjRhMi4yIDIuMiAwIDAgMS0yLjIgMi4ySDUuMkEyLjIgMi4yIDAgMCAxIDMgMTguNnonLz48cGF0aCBkPSdNMyA5LjhoMTgnLz48L3N2Zz4="); }
+#subnav-keywords.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00yMC4yIDEyLjkgMTIuOSAyMC4yYTIgMiAwIDAgMS0yLjggMEwzIDEzLjFWNC4yaDguOWw4LjMgOC4zYS40LjQgMCAwIDEgMCAuNHonLz48Y2lyY2xlIGN4PSc4LjEnIGN5PSc4LjEnIHI9JzEuNScvPjwvc3ZnPg=="); }
+#subnav-resources.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J000IDUuNkEyLjYgMi42IDAgMCAxIDYuNiAzSDE5djE1LjRINi42QTIuNiAyLjYgMCAwIDAgNCAyMXonLz48cGF0aCBkPSdNNCA1LjZWMjEnLz48cGF0aCBkPSdNOC4yIDcuNmg3Jy8+PC9zdmc+"); }
+#subnav-ai-advice.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00xMiAzLjRsMiA0LjkgNC45IDItNC45IDItMiA0LjktMi00LjktNC45LTIgNC45LTJ6Jy8+PGNpcmNsZSBjeD0nMTguNCcgY3k9JzE3LjgnIHI9JzEuMicvPjwvc3ZnPg=="); }
