@@ -1,0 +1,1648 @@
+/* =========================================================
+   CAREERGAP CRAFT LAYER
+
+   One token set and one motion language. The tokens are the
+   source of truth for spacing, type, radius, borders, shadows
+   and timing; components below consume them instead of
+   carrying their own numbers.
+
+   Motion rule: four moves only, each one explaining a state.
+     1. state change   (a control turning on or off)
+     2. origin reveal  (a menu growing out of its trigger)
+     3. content arrival(a loaded region settling in)
+     4. progress       (a long-running action showing itself)
+   Nothing else moves. No overshoot anywhere.
+========================================================= */
+
+:root {
+    /* ---- Spacing: 8px rhythm, 4px half step ---- */
+    --cg-0: 0;
+    --cg-05: 4px;
+    --cg-1: 8px;
+    --cg-2: 16px;
+    --cg-3: 24px;
+    --cg-4: 32px;
+    --cg-5: 40px;
+    --cg-6: 48px;
+    --cg-8: 64px;
+    --cg-10: 80px;
+
+    /* ---- Type scale ---- */
+    --cg-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --cg-display-size: clamp(2.25rem, 7.4vw, 3.5rem);
+    --cg-display-line: 1.02;
+    --cg-display-track: -0.032em;
+
+    --cg-h1-size: 2rem;
+    --cg-h1-line: 1.1;
+    --cg-h1-track: -0.024em;
+
+    --cg-h2-size: 1.5rem;
+    --cg-h2-line: 1.2;
+    --cg-h2-track: -0.016em;
+
+    --cg-h3-size: 1.125rem;
+    --cg-h3-line: 1.3;
+    --cg-h3-track: -0.01em;
+
+    --cg-body-size: 1rem;
+    --cg-body-line: 1.6;
+    --cg-body-track: 0;
+
+    --cg-sm-size: 0.875rem;
+    --cg-sm-line: 1.5;
+    --cg-sm-track: 0.002em;
+
+    --cg-xs-size: 0.75rem;
+    --cg-xs-line: 1.45;
+    --cg-xs-track: 0.02em;
+
+    /* ---- Radius scale ---- */
+    --cg-r-xs: 6px;
+    --cg-r-sm: 10px;
+    --cg-r-md: 14px;
+    --cg-r-lg: 20px;
+    --cg-r-xl: 28px;
+    --cg-r-pill: 999px;
+
+    /* ---- Borders: hairlines, never heavy strokes ---- */
+    --cg-hairline: rgba(34, 36, 30, 0.1);
+    --cg-hairline-strong: rgba(34, 36, 30, 0.16);
+
+    /* ---- Shadows: layered, low contrast, neutral ---- */
+    --cg-shadow-xs: 0 1px 2px rgba(26, 28, 24, 0.05);
+    --cg-shadow-sm:
+        0 1px 2px rgba(26, 28, 24, 0.04),
+        0 2px 8px rgba(26, 28, 24, 0.05);
+    --cg-shadow-md:
+        0 1px 2px rgba(26, 28, 24, 0.04),
+        0 4px 12px rgba(26, 28, 24, 0.06),
+        0 12px 32px rgba(26, 28, 24, 0.07);
+    --cg-shadow-lg:
+        0 2px 4px rgba(26, 28, 24, 0.04),
+        0 8px 20px rgba(26, 28, 24, 0.06),
+        0 24px 48px rgba(26, 28, 24, 0.08);
+
+    /* ---- Motion: one curve, three durations ---- */
+    --cg-ease: cubic-bezier(0.2, 0, 0, 1);
+    --cg-dur-1: 140ms;
+    --cg-dur-2: 160ms;
+    --cg-dur-3: 200ms;
+
+    /* ---- One accent, used where it carries meaning ---- */
+    --cg-accent: var(--ref-green-primary);
+    --cg-accent-ink: #ffffff;
+    --cg-on: #2f5a3a;
+
+    /* ---- Surfaces: page, card, recessed ---- */
+    --cg-input-bg: rgba(34, 36, 30, 0.035);
+    --cg-surface-2: rgba(34, 36, 30, 0.045);
+    --cg-ring: rgba(46, 96, 56, 0.14);
+
+    /* ---- Frost: translucent glass over the ambient wash ---- */
+    --cg-frost-bg: rgba(255, 255, 255, 0.62);
+    --cg-frost-bg-strong: rgba(255, 255, 255, 0.76);
+    --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    --cg-frost-blur: blur(18px) saturate(140%);
+    --cg-frost-solid: #FCFBF7;
+    --cg-shelf-bg: rgba(250, 249, 245, 0.86);
+}
+
+[data-theme="dark"] {
+    /* The results shelf keeps the dark navbar fill, so the structural
+       fix never lightens a dark surface. */
+    --cg-shelf-bg: rgba(26, 31, 24, 0.92);
+
+    --cg-hairline: rgba(198, 216, 167, 0.12);
+    --cg-hairline-strong: rgba(198, 216, 167, 0.2);
+
+    --cg-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --cg-shadow-sm:
+        0 1px 2px rgba(0, 0, 0, 0.24),
+        0 2px 8px rgba(0, 0, 0, 0.22);
+    --cg-shadow-md:
+        0 1px 2px rgba(0, 0, 0, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.26),
+        0 12px 32px rgba(0, 0, 0, 0.3);
+    --cg-shadow-lg:
+        0 2px 4px rgba(0, 0, 0, 0.24),
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        0 24px 48px rgba(0, 0, 0, 0.36);
+
+    --cg-accent: var(--pistachio);
+    --cg-accent-ink: #1a1f18;
+    --cg-on: #6f9a76;
+
+    --cg-input-bg: rgba(0, 0, 0, 0.22);
+    --cg-surface-2: rgba(198, 216, 167, 0.05);
+    --cg-ring: rgba(168, 196, 136, 0.2);
+}
+
+/* =========================================================
+   1. SWITCH
+   44x26 track, 2px inset, 22px knob with a hairline shadow.
+   The knob slides, nothing stretches, nothing bounces. The
+   hit area is padded to 44px so a thumb can find it.
+========================================================= */
+
+.cg-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 44px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: var(--cg-r-pill);
+    background: #dde1d4;
+    box-shadow: inset 0 0 0 1px var(--cg-hairline-strong);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color var(--cg-dur-2) var(--cg-ease),
+        box-shadow var(--cg-dur-2) var(--cg-ease);
+}
+
+/* 44px touch target without changing the drawn size. */
+.cg-switch::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+}
+
+.cg-switch:focus-visible {
+    outline: 2px solid var(--cg-accent);
+    outline-offset: 3px;
+}
+
+.cg-switch .cg-switch-knob {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--cg-r-pill);
+    background: #ffffff;
+    box-shadow:
+        0 1px 1px rgba(45, 60, 42, 0.16),
+        0 1px 3px rgba(45, 60, 42, 0.12);
+    transform: translate3d(0, 0, 0);
+    transition: transform var(--cg-dur-2) var(--cg-ease);
+}
+
+.cg-switch[aria-checked="true"] {
+    background: var(--cg-on);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.cg-switch[aria-checked="true"] .cg-switch-knob {
+    transform: translate3d(18px, 0, 0);
+}
+
+[data-theme="dark"] .cg-switch {
+    background: #333b2d;
+    box-shadow: inset 0 0 0 1px var(--cg-hairline-strong);
+}
+
+[data-theme="dark"] .cg-switch[aria-checked="true"] {
+    background: var(--cg-on);
+}
+
+.cg-switch-row {
+    display: flex;
+    align-items: center;
+    gap: var(--cg-3);
+}
+
+.cg-switch-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* =========================================================
+   2. ORIGIN REVEAL
+   Menus grow out of the control that opened them: 140ms,
+   scale from 0.96, opacity from 0, no overshoot, no stagger.
+========================================================= */
+
+.cg-popover {
+    transform-origin: top right;
+    will-change: transform, opacity;
+}
+
+/* =========================================================
+   3. CONTENT ARRIVAL
+   Skeleton rows exist only when the wait is long enough to
+   warrant them; the real content crossfades in, it does not
+   pop. No sweep animation, no shimmer.
+========================================================= */
+
+.cg-skel {
+    border-radius: var(--cg-r-sm);
+    background: rgba(75, 96, 67, 0.15);
+}
+
+[data-theme="dark"] .cg-skel {
+    background: rgba(198, 216, 167, 0.2);
+}
+
+.cg-skel-line {
+    height: 12px;
+    width: 78%;
+    margin-bottom: var(--cg-1);
+}
+
+/* Skeleton rows stack, so the bars keep the full card width. */
+.analysis-history-item.cg-skeleton-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--cg-2);
+}
+
+.analysis-history-item.cg-skeleton-row .analysis-history-content {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+.analysis-history-item.cg-skeleton-row .analysis-history-side {
+    flex: 0 0 auto;
+}
+
+.cg-skel-line.is-title {
+    height: 15px;
+    width: 46%;
+}
+
+.cg-skel-line.is-short {
+    width: 34%;
+}
+
+.cg-skel-score {
+    width: 56px;
+    height: 24px;
+    border-radius: var(--cg-r-pill);
+}
+
+.cg-arrive {
+    animation: cg-arrive var(--cg-dur-3) var(--cg-ease) both;
+}
+
+@keyframes cg-arrive {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   4. PROGRESS
+   A button that starts long work becomes the progress
+   indicator for that work. A hairline bar travels the bottom
+   edge; the label stays put so the button never resizes.
+========================================================= */
+
+.cg-progress {
+    position: relative;
+    overflow: hidden;
+}
+
+.cg-progress::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--cg-accent-ink);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: opacity var(--cg-dur-1) linear;
+}
+
+.cg-progress.is-progressing::after {
+    opacity: 0.55;
+    animation: cg-progress-run 1.6s var(--cg-ease) infinite;
+}
+
+@keyframes cg-progress-run {
+    0% {
+        transform: scaleX(0);
+    }
+    60% {
+        transform: scaleX(0.72);
+    }
+    100% {
+        transform: scaleX(1);
+        opacity: 0;
+    }
+}
+
+.cg-progress.is-progressing .spinner {
+    display: none;
+}
+
+/* =========================================================
+   5. CRAFT PASS ON THE SURFACES IN THIS CHECKPOINT
+   Settings list and account menus only. Colours, layout and
+   copy are unchanged; borders get thinner, shadows get
+   layered, and spacing follows the 8px rhythm.
+========================================================= */
+
+.account-page .profile-menu,
+.profile-menu {
+    padding: var(--cg-1);
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-md);
+    box-shadow: var(--cg-shadow-lg);
+    animation: none;
+}
+
+.profile-menu .profile-menu-item {
+    border-radius: var(--cg-r-sm);
+    transition:
+        background-color var(--cg-dur-1) var(--cg-ease),
+        color var(--cg-dur-1) var(--cg-ease);
+}
+
+.profile-menu .profile-menu-divider {
+    margin: var(--cg-1) var(--cg-1);
+    background: var(--cg-hairline);
+}
+
+/* Settings rows: hairline separators, consistent rhythm. */
+.account-page .account-row {
+    padding: var(--cg-3) 0;
+    border-top: 1px solid var(--cg-hairline);
+}
+
+.account-page .account-row--switch {
+    flex-wrap: nowrap;
+    gap: var(--cg-3);
+}
+
+.account-page .account-row--switch .cg-switch {
+    margin-left: auto;
+}
+
+.account-page .account-secondary-button,
+.account-page .account-danger-button {
+    box-shadow: var(--cg-shadow-xs);
+    transition:
+        background-color var(--cg-dur-1) var(--cg-ease),
+        border-color var(--cg-dur-1) var(--cg-ease),
+        box-shadow var(--cg-dur-1) var(--cg-ease);
+}
+
+/* Custom selects use the same reveal and the same surface. */
+.custom-select-options {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-md);
+    box-shadow: var(--cg-shadow-md);
+}
+
+/* =========================================================
+   REDUCED MOTION
+   State still changes; nothing travels.
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-switch,
+    .cg-switch .cg-switch-knob,
+    .cg-progress::after {
+        transition: none !important;
+    }
+
+    .cg-progress.is-progressing::after {
+        animation: none;
+        opacity: 0.55;
+        transform: scaleX(1);
+    }
+
+    .cg-arrive {
+        animation: none;
+    }
+}
+
+
+/* =========================================================
+   5. TYPE AND RHYTHM
+
+   One family, one scale, tighter display type. Sizes come from
+   the token block; nothing here invents its own number.
+========================================================= */
+
+body {
+    font-family: var(--cg-font);
+    line-height: var(--cg-body-line);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+    line-height: var(--cg-display-line);
+    letter-spacing: var(--cg-display-track);
+}
+
+h2 {
+    line-height: var(--cg-h2-line);
+    letter-spacing: var(--cg-h2-track);
+}
+
+h3 {
+    line-height: var(--cg-h3-line);
+    letter-spacing: var(--cg-h3-track);
+}
+
+.eyebrow {
+    font-size: var(--cg-xs-size);
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+}
+
+.hero-description,
+.analysis-intro > p,
+.results-header > div > p {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    letter-spacing: -0.003em;
+}
+
+
+/* =========================================================
+   6. NAVBAR AND TAB ROW
+
+   The bar becomes a hairline shelf. The tabs become one
+   segmented control instead of five separate bordered chips.
+========================================================= */
+
+.navbar {
+    border-bottom: 1px solid var(--cg-hairline);
+    box-shadow: none;
+}
+
+.nav-inner {
+    height: 68px;
+    gap: var(--cg-2);
+}
+
+.brand span {
+    letter-spacing: -0.022em;
+    font-weight: 800;
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-sm);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-xs);
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        border-color var(--cg-dur-2) var(--cg-ease);
+}
+
+.theme-toggle:hover {
+    background: var(--pistachio-soft);
+}
+
+.theme-halo {
+    display: none;
+}
+
+.theme-icon {
+    transform: none;
+    transition: opacity var(--cg-dur-2) var(--cg-ease);
+}
+
+.profile-trigger {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-sm);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-xs);
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        border-color var(--cg-dur-2) var(--cg-ease);
+}
+
+.profile-trigger:hover,
+.profile-trigger[aria-expanded="true"] {
+    background: var(--pistachio-soft);
+}
+
+.profile-caret {
+    transition: transform var(--cg-dur-2) var(--cg-ease);
+}
+
+.profile-trigger[aria-expanded="true"] .profile-caret {
+    transform: rotate(180deg);
+}
+
+.primary-nav {
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-pill);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-xs);
+}
+
+body:not(.account-page) .primary-nav .primary-nav-btn {
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--cg-r-pill);
+    background: transparent;
+    color: var(--olive-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.004em;
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        color var(--cg-dur-2) var(--cg-ease);
+}
+
+body:not(.account-page) .primary-nav .primary-nav-btn:hover {
+    border-color: transparent;
+    background: var(--pistachio-soft);
+}
+
+body:not(.account-page) .primary-nav .primary-nav-btn.active {
+    border-color: transparent;
+    background: var(--accent-solid);
+    color: var(--on-accent);
+    box-shadow: var(--cg-shadow-xs);
+}
+
+/* The results tab row follows the same control language. */
+.analysis-subnav-inner {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-lg);
+    box-shadow: var(--cg-shadow-sm);
+}
+
+.analysis-subnav-tabs {
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-pill);
+    background: var(--cg-surface-2);
+}
+
+.analysis-subnav-tab {
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--cg-r-pill);
+    background: transparent;
+    color: var(--olive-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        color var(--cg-dur-2) var(--cg-ease);
+}
+
+.analysis-subnav-tab:hover {
+    background: var(--pistachio-soft);
+}
+
+.analysis-subnav-tab.active {
+    background: var(--accent-solid);
+    border-color: transparent;
+    color: var(--on-accent);
+}
+
+
+/* =========================================================
+   7. FORM SURFACES
+
+   Inputs sit on their own surface with a hairline and a real
+   focus ring, so a field never looks like flat text.
+========================================================= */
+
+.analysis-card {
+    padding: var(--cg-4);
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-xl);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-md);
+}
+
+.input-group + .input-group {
+    margin-top: var(--cg-4);
+    padding-top: var(--cg-4);
+    border-top: 1px solid var(--cg-hairline);
+}
+
+.input-heading {
+    gap: var(--cg-2);
+    margin-bottom: var(--cg-2);
+}
+
+.input-heading h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.012em;
+}
+
+.input-heading span {
+    font-size: var(--cg-sm-size);
+    line-height: var(--cg-sm-line);
+    color: var(--olive);
+}
+
+.input-number {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--cg-r-pill);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: var(--cg-shadow-xs);
+}
+
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="search"],
+select {
+    padding: 13px 15px;
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-md);
+    background: var(--cg-input-bg);
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    letter-spacing: -0.002em;
+    box-shadow: var(--cg-shadow-xs);
+    transition:
+        border-color var(--cg-dur-2) var(--cg-ease),
+        box-shadow var(--cg-dur-2) var(--cg-ease),
+        background var(--cg-dur-2) var(--cg-ease);
+}
+
+textarea:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--cg-accent);
+    box-shadow: 0 0 0 3px var(--cg-ring);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1;
+}
+
+.upload-button,
+.add-project-button,
+.resume-add-section,
+.resume-add-link-btn {
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-sm);
+    background: transparent;
+    color: var(--olive-dark);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.004em;
+    box-shadow: none;
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        border-color var(--cg-dur-2) var(--cg-ease);
+}
+
+.upload-button:hover,
+.add-project-button:hover,
+.resume-add-section:hover,
+.resume-add-link-btn:hover {
+    background: var(--pistachio-soft);
+}
+
+.upload-hint,
+.input-note,
+.ats-field-hint,
+.resume-field-hint,
+.resume-section-hint {
+    font-size: var(--cg-xs-size);
+    line-height: var(--cg-xs-line);
+    letter-spacing: 0.004em;
+    color: var(--olive);
+}
+
+.analyze-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cg-2);
+    margin-top: var(--cg-4);
+    padding: 16px var(--cg-3);
+    border-radius: var(--cg-r-md);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.004em;
+    box-shadow: var(--cg-shadow-sm);
+}
+
+.analyze-button:hover {
+    box-shadow: var(--cg-shadow-md);
+}
+
+
+/* =========================================================
+   8. RESULTS SURFACES
+
+   Same card language everywhere: one hairline, one radius
+   step, one shadow step. No card competes with another.
+========================================================= */
+
+.results-header {
+    padding-bottom: var(--cg-3);
+    border-bottom: 1px solid var(--cg-hairline);
+    margin-bottom: var(--cg-4);
+}
+
+.results-quote {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-lg);
+    background: var(--cream);
+    box-shadow: var(--cg-shadow-xs);
+}
+
+.score-card {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-xl);
+    box-shadow: var(--cg-shadow-md);
+}
+
+.dashboard-card {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-lg);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-sm);
+}
+
+.dashboard-section {
+    padding: var(--cg-3);
+}
+
+.card-title {
+    gap: var(--cg-1);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+}
+
+.card-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--cg-r-sm);
+    background: var(--pistachio-light);
+}
+
+.skill-card {
+    padding: var(--cg-3);
+}
+
+.resource-card {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-md);
+    background: var(--pistachio-soft);
+    box-shadow: var(--cg-shadow-xs);
+}
+
+.project-result-card {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-lg);
+    box-shadow: var(--cg-shadow-xs);
+}
+
+.upgrade-item {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-md);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-xs);
+}
+
+.role-stat {
+    border-bottom: 1px solid var(--cg-hairline);
+}
+
+.section-action {
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-pill);
+    background: transparent;
+    color: var(--olive-dark);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.004em;
+    transition: background var(--cg-dur-2) var(--cg-ease);
+}
+
+.section-action:hover {
+    background: var(--pistachio-soft);
+}
+
+.improvement-number {
+    width: 20px;
+    height: 20px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+
+/* =========================================================
+   9. LISTS: SAVED ANALYSES AND RESUME BUILDER
+
+   Rows read as one system: hairline, one radius, a hover tint
+   instead of a lift.
+========================================================= */
+
+.analysis-history-item,
+.resume-list-item {
+    padding: var(--cg-2);
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-md);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-xs);
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        border-color var(--cg-dur-2) var(--cg-ease);
+}
+
+.analysis-history-item:hover,
+.resume-list-item:hover {
+    background: var(--pistachio-soft);
+    border-color: var(--cg-hairline-strong);
+}
+
+.resume-list-panel,
+.resume-editor-panel {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-lg);
+    background: var(--white);
+    box-shadow: var(--cg-shadow-sm);
+}
+
+.resume-list-header,
+.resume-editor-header {
+    padding-bottom: var(--cg-2);
+    border-bottom: 1px solid var(--cg-hairline);
+    margin-bottom: var(--cg-2);
+}
+
+.resume-action-btn,
+.resume-create-btn {
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-sm);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.004em;
+    box-shadow: var(--cg-shadow-xs);
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        border-color var(--cg-dur-2) var(--cg-ease);
+}
+
+.resume-action-btn.secondary:hover {
+    background: var(--pistachio-soft);
+}
+
+.resume-list-item-badge {
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-pill);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+}
+
+.resume-section {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-md);
+    background: var(--cg-surface-2);
+}
+
+.resume-section-header {
+    padding: var(--cg-2);
+    border-bottom: 1px solid var(--cg-hairline);
+}
+
+
+/* =========================================================
+   10. ICONS
+
+   One stroke weight and one optical size across the app, so
+   the toolbar, the menu and the cards look drawn by one hand.
+========================================================= */
+
+.primary-nav-icon,
+.menu-icon,
+.profile-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.profile-caret {
+    width: 12px;
+    height: 12px;
+}
+
+.primary-nav-icon *,
+.profile-icon *,
+.profile-caret *,
+.menu-icon *,
+.theme-icon *,
+.card-icon svg *,
+.rb-icon-btn svg *,
+.resume-action-btn svg *,
+.section-action svg *,
+.upload-button svg * {
+    stroke-width: 1.75;
+}
+
+
+/* =========================================================
+   11. FOCUS
+
+   Every control shows the same ring, and only for keyboard.
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--cg-accent);
+    outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.profile-menu-item:focus-visible {
+    outline-offset: -2px;
+}
+
+
+/* =========================================================
+   12. AMBIENT MOTION OFF
+
+   Nothing moves without carrying information. The hero
+   entrance, the pulsing rail and dot, the floating chips and
+   the orbiting diagram were decoration, so they are static.
+========================================================= */
+
+.hero h1 .w {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+}
+
+.hero-description,
+.hero-button {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+}
+
+.hero-illustration *,
+.hero-rail i,
+.hero-content::after {
+    animation: none !important;
+}
+
+.hero-content::after {
+    opacity: 1;
+}
+
+/* The theme swap is a state change, not a reveal: no circular
+   wipe, no halo, no spinning icons. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation: none !important;
+    clip-path: none !important;
+}
+
+.interview-modal-content,
+.ats-modal-content {
+    animation: cg-arrive var(--cg-dur-1) var(--cg-ease) both;
+}
+
+.interview-modal-backdrop {
+    animation: none;
+}
+
+
+/* =========================================================
+   13. DARK SURFACES OUTSIDE SETTINGS
+
+   In dark mode a card needs a slightly lighter fill than the
+   page and a hairline that survives the low contrast, so the
+   layers stay readable instead of turning into one slab.
+========================================================= */
+
+[data-theme="dark"] .analysis-card,
+[data-theme="dark"] .dashboard-card,
+[data-theme="dark"] .resume-list-panel,
+[data-theme="dark"] .resume-editor-panel,
+[data-theme="dark"] .analysis-history-item,
+[data-theme="dark"] .resume-list-item {
+    background: var(--white);
+}
+
+[data-theme="dark"] .primary-nav,
+[data-theme="dark"] .theme-toggle,
+[data-theme="dark"] .profile-trigger {
+    background: var(--white);
+}
+
+[data-theme="dark"] .analysis-subnav-inner {
+    background: var(--white);
+}
+
+[data-theme="dark"] .score-card {
+    background: linear-gradient(
+        135deg,
+        rgba(168, 196, 136, 0.1),
+        var(--cream)
+    );
+}
+
+[data-theme="dark"] .results-quote {
+    background: var(--cream);
+}
+
+[data-theme="dark"] .pillar-card {
+    background: var(--white);
+}
+
+
+/* =========================================================
+   14. SMALL SCREENS
+========================================================= */
+
+@media (max-width: 700px) {
+    .nav-inner {
+        height: auto;
+        padding: 10px 0;
+        gap: var(--cg-1);
+    }
+
+    .analysis-card {
+        padding: var(--cg-2);
+        border-radius: var(--cg-r-lg);
+    }
+
+    .input-group + .input-group {
+        margin-top: var(--cg-3);
+        padding-top: var(--cg-3);
+    }
+
+    .results-header {
+        margin-bottom: var(--cg-3);
+    }
+
+    .analyze-button {
+        margin-top: var(--cg-3);
+    }
+
+    /* The tab row scrolls on a phone, so the segmented shell would be
+       clipped mid-way. Drop the shell and let the pills scroll clean. */
+    .primary-nav {
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        gap: 4px;
+    }
+
+    .primary-nav-btn {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+}
+
+
+/* =========================================================
+   15. HISTORY ROW ACTIONS
+========================================================= */
+
+.history-view-button {
+    padding: 9px 14px;
+    border-radius: var(--cg-r-sm);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.004em;
+    box-shadow: var(--cg-shadow-xs);
+}
+
+.history-delete-button {
+    border-radius: var(--cg-r-sm);
+}
+
+.analysis-history-score {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.analysis-history-title {
+    font-size: 1.0625rem;
+    letter-spacing: -0.012em;
+}
+
+@media (max-width: 700px) {
+    /* The score and its actions share one line on a phone, so a saved
+       analysis reads as a compact row instead of a tall stack. */
+    .analysis-history-item {
+        gap: var(--cg-2);
+    }
+
+    .analysis-history-item .analysis-history-side {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: var(--cg-1);
+    }
+
+    .analysis-history-item .analysis-history-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--cg-1);
+    }
+}
+
+
+/* =========================================================
+   16. LIGHT PALETTE — GREEN AS ACCENT, NOT AS SURFACE
+
+   The light theme was olive-tinted: the page, cards and fields
+   all carried a green cast. Here the surfaces become warm
+   neutral and the green is demoted to accent only (buttons,
+   active states, focus rings). Dark mode is untouched: every
+   rule below is scoped to the light theme.
+========================================================= */
+
+:root:not([data-theme="dark"]) {
+    --ref-page: #F6F5F1;
+    --ref-green-dark: #23241E;
+    --ref-green-pale: #F1F1EC;
+    --ref-green-border: #E3E2DB;
+
+    --butter: #FBFAF6;
+    --butter-deep: #F1F0EA;
+
+    --pistachio: #DEDFD7;
+    --pistachio-light: #EDEDE7;
+    --pistachio-soft: #F2F2ED;
+
+    --olive: #5F6259;
+    --olive-dark: #22241E;
+    --olive-soft: #6B6E64;
+
+    --cream: #FBFAF6;
+    --white: #FFFFFF;
+
+    --border: rgba(34, 36, 30, 0.1);
+
+    --shadow-soft: 0 10px 24px rgba(26, 28, 24, 0.06);
+    --shadow-pop: 0 16px 40px rgba(26, 28, 24, 0.1);
+
+    --navbar-bg: rgba(250, 249, 245, 0.8);
+    --navbar-shadow: 0 6px 20px rgba(26, 28, 24, 0.06);
+    --nav-pill-shadow: 0 4px 12px rgba(34, 36, 30, 0.18);
+
+    --hero-glow: rgba(198, 216, 167, 0.16);
+    --hero-cta-shadow: 0 12px 26px rgba(26, 28, 24, 0.14);
+    --hero-cta-shadow-hover: 0 18px 34px rgba(26, 28, 24, 0.18);
+    --hero-description: #5A5D54;
+
+    /* His green, kept for the things that mean something. */
+    --accent-solid: #2E6038;
+    --on-accent: #FFFFFF;
+    --on-accent-muted: rgba(255, 255, 255, 0.82);
+    --on-accent-icon-bg: rgba(255, 255, 255, 0.16);
+    --on-accent-track: rgba(255, 255, 255, 0.24);
+
+    --error-red: #A45747;
+    --danger-soft: #FBEDEA;
+
+    --field-focus-ring: 0 0 0 4px rgba(46, 96, 56, 0.14);
+    --field-placeholder: #6E7168;
+    --resume-placeholder: #6E7168;
+}
+
+
+/* =========================================================
+   17. AMBIENT WASH
+
+   A near-neutral canvas with a soft wash, so the frost has
+   something to pick up. Light only.
+========================================================= */
+
+:root:not([data-theme="dark"]) body {
+    background-color: var(--ref-page);
+    background-image:
+        radial-gradient(
+            1200px 720px at 10% -12%,
+            rgba(198, 216, 167, 0.3),
+            rgba(198, 216, 167, 0) 62%
+        ),
+        radial-gradient(
+            900px 620px at 96% 2%,
+            rgba(214, 209, 196, 0.42),
+            rgba(214, 209, 196, 0) 58%
+        ),
+        radial-gradient(
+            820px 560px at 50% 108%,
+            rgba(198, 216, 167, 0.18),
+            rgba(198, 216, 167, 0) 60%
+        );
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================================
+   18. FROST
+
+   Glass on the surfaces that sit above content: the shelf,
+   the menus, the panels and the cards that carry structure.
+   List rows stay translucent without a blur, which keeps the
+   number of blurred layers low on a phone. Light only.
+========================================================= */
+
+:root:not([data-theme="dark"]) .navbar {
+    background: var(--navbar-bg);
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    border-bottom: 1px solid var(--cg-hairline);
+}
+
+:root:not([data-theme="dark"]) .analysis-card,
+:root:not([data-theme="dark"]) .dashboard-card,
+:root:not([data-theme="dark"]) .resume-list-panel,
+:root:not([data-theme="dark"]) .resume-editor-panel,
+:root:not([data-theme="dark"]) .pillar-card,
+:root:not([data-theme="dark"]) .profile-menu,
+:root:not([data-theme="dark"]) .interview-modal-content,
+:root:not([data-theme="dark"]) .ats-modal-content,
+:root:not([data-theme="dark"]) .custom-select-options {
+    background: var(--cg-frost-bg);
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    border: 1px solid var(--cg-hairline);
+    box-shadow: var(--cg-frost-edge), var(--cg-shadow-md);
+}
+
+:root:not([data-theme="dark"]) .profile-menu,
+:root:not([data-theme="dark"]) .custom-select-options {
+    background: var(--cg-frost-bg-strong);
+}
+
+/* The segmented shells are glass too, one step stronger. */
+:root:not([data-theme="dark"]) .primary-nav,
+:root:not([data-theme="dark"]) .analysis-subnav-tabs {
+    background: var(--cg-frost-bg-strong);
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    box-shadow: var(--cg-frost-edge), var(--cg-shadow-xs);
+}
+
+/* Rows and small tiles: translucent, no blur. */
+:root:not([data-theme="dark"]) .analysis-history-item,
+:root:not([data-theme="dark"]) .resume-list-item,
+:root:not([data-theme="dark"]) .resource-card,
+:root:not([data-theme="dark"]) .skill-card,
+:root:not([data-theme="dark"]) .project-result-card,
+:root:not([data-theme="dark"]) .upgrade-item,
+:root:not([data-theme="dark"]) .results-quote {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--cg-hairline);
+    box-shadow: var(--cg-frost-edge), var(--cg-shadow-xs);
+}
+
+/* Where the blur is unsupported, the same surfaces go opaque
+   and keep their edge and shadow. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root:not([data-theme="dark"]) .navbar,
+    :root:not([data-theme="dark"]) .analysis-card,
+    :root:not([data-theme="dark"]) .dashboard-card,
+    :root:not([data-theme="dark"]) .resume-list-panel,
+    :root:not([data-theme="dark"]) .resume-editor-panel,
+    :root:not([data-theme="dark"]) .pillar-card,
+    :root:not([data-theme="dark"]) .profile-menu,
+    :root:not([data-theme="dark"]) .interview-modal-content,
+    :root:not([data-theme="dark"]) .ats-modal-content,
+    :root:not([data-theme="dark"]) .custom-select-options,
+    :root:not([data-theme="dark"]) .primary-nav,
+    :root:not([data-theme="dark"]) .analysis-subnav-tabs {
+        background: var(--cg-frost-solid);
+    }
+
+    :root:not([data-theme="dark"]) .analysis-history-item,
+    :root:not([data-theme="dark"]) .resume-list-item,
+    :root:not([data-theme="dark"]) .resource-card,
+    :root:not([data-theme="dark"]) .skill-card,
+    :root:not([data-theme="dark"]) .project-result-card,
+    :root:not([data-theme="dark"]) .upgrade-item,
+    :root:not([data-theme="dark"]) .results-quote {
+        background: var(--cg-frost-solid);
+    }
+}
+
+
+/* Small tiles sit on the green panels, where a 55% white veil
+   leaves grey text short of 4.5:1. Lift the veil and take the
+   muted copy to near-ink so it reads at every scroll position. */
+:root:not([data-theme="dark"]) .resource-card,
+:root:not([data-theme="dark"]) .project-result-card,
+:root:not([data-theme="dark"]) .skill-card {
+    background: rgba(255, 255, 255, 0.82);
+}
+
+:root:not([data-theme="dark"]) .resources-section .resource-description,
+:root:not([data-theme="dark"]) .resources-section .resource-meta,
+:root:not([data-theme="dark"]) .resource-description,
+:root:not([data-theme="dark"]) .resource-meta {
+    color: rgba(34, 36, 30, 0.78);
+}
+
+:root:not([data-theme="dark"]) .compatibility.unknown {
+    background: #EFEFE9;
+    color: var(--olive);
+}
+
+/* The shelf belongs to the results view. Leaving the view keeps
+   the bar mounted, so pin it to the report's own visibility. */
+.analysis-subnav.cg-shelf-off,
+:root:has(#results.hidden) .analysis-subnav {
+    display: none;
+}
+
+/* =========================================================
+   19. RESULTS SUBNAV AS A SHELF
+
+   Six tabs, one shelf. It sits on the page grid, scrolls with
+   snap on a phone, fades its edges so the cut is honest, and
+   frosts so content passes under it cleanly.
+========================================================= */
+
+.analysis-subnav {
+    position: sticky;
+    top: var(--navbar-offset);
+    z-index: 50;
+    margin: 0 0 var(--cg-3);
+    padding: 0;
+}
+
+.analysis-subnav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: var(--cg-shelf-bg);
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    border-bottom: 1px solid var(--cg-hairline);
+    z-index: -1;
+}
+
+.analysis-subnav-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--cg-2);
+    width: min(1180px, 90%);
+    margin: auto;
+    padding: 10px 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.analysis-subnav-heading {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--olive);
+    flex-shrink: 0;
+}
+
+.analysis-subnav-tabs {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+    min-width: 0;
+    padding: 3px;
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-pill);
+    background: var(--cg-surface-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+}
+
+.analysis-subnav-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.analysis-subnav-tab {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    padding: 7px 13px;
+    border: 1px solid transparent;
+    border-radius: var(--cg-r-pill);
+    background: transparent;
+    color: var(--olive-dark);
+    font-size: 0.79rem;
+    font-weight: 600;
+    letter-spacing: -0.004em;
+    white-space: nowrap;
+    transition:
+        background var(--cg-dur-2) var(--cg-ease),
+        color var(--cg-dur-2) var(--cg-ease);
+}
+
+.analysis-subnav-tab:hover {
+    background: var(--pistachio-soft);
+}
+
+.analysis-subnav-tab.active {
+    background: var(--accent-solid);
+    border-color: transparent;
+    color: var(--on-accent);
+}
+
+:root:not([data-theme="dark"]) .analysis-subnav-tab.active {
+    box-shadow: var(--cg-shadow-xs);
+}
+
+.analysis-subnav-hint {
+    margin: 0;
+    flex: 1 0 100%;
+    font-size: var(--cg-xs-size);
+    line-height: var(--cg-xs-line);
+    color: var(--olive);
+}
+
+@media (max-width: 700px) {
+    .analysis-subnav-inner {
+        padding: 8px 0;
+        gap: var(--cg-1);
+    }
+
+    /* On a phone the shelf is the tabs, nothing else. The label and
+       the hint would eat the sticky height. */
+    .analysis-subnav-heading,
+    .analysis-subnav-hint {
+        display: none;
+    }
+
+    .analysis-subnav-tabs {
+        /* The row must shrink to the container and scroll inside it;
+           without min-width it overflows the page instead. */
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        /* The fade is the affordance: there is more to the right. */
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            #000 12px,
+            #000 calc(100% - 14px),
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            #000 12px,
+            #000 calc(100% - 14px),
+            transparent 100%
+        );
+    }
+
+    /* A flex spacer, because a scroll container ignores padding at the
+       end of its scroll range. Keeps the last tab clear of the fade. */
+    .analysis-subnav-tabs::after {
+        content: "";
+        flex: 0 0 18px;
+    }
+}
+
+
+/* =========================================================
+   20. NAV ICON MICRO-ANIMATIONS
+
+   One shot, 160-220ms, ease-out, no overshoot, no loop. The
+   icon lands back at rest. Silent under reduced motion.
+========================================================= */
+
+@keyframes cg-icon-sweep {
+    from {
+        transform: rotate(-42deg) scale(0.94);
+    }
+    to {
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+@keyframes cg-icon-page {
+    from {
+        transform: translateY(2px) scale(0.94);
+    }
+    to {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cg-icon-save {
+    0% {
+        transform: translateY(0) scaleY(1);
+    }
+    45% {
+        transform: translateY(1.5px) scaleY(0.84);
+    }
+    100% {
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+@keyframes cg-icon-pulse {
+    0% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.14);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.primary-nav-icon {
+    transform-origin: center;
+    will-change: auto;
+}
+
+.primary-nav-btn.cg-icon-run[data-view="analyze"] .primary-nav-icon {
+    animation: cg-icon-sweep 180ms var(--cg-ease);
+}
+
+.primary-nav-btn.cg-icon-run[data-view="resume-builder"] .primary-nav-icon {
+    animation: cg-icon-page 180ms var(--cg-ease);
+}
+
+.primary-nav-btn.cg-icon-run[data-view="saved-analyses"] .primary-nav-icon {
+    animation: cg-icon-save 200ms var(--cg-ease);
+}
+
+.primary-nav-btn.cg-icon-run[data-view="interview-studio"] .primary-nav-icon {
+    animation: cg-icon-pulse 190ms var(--cg-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primary-nav-btn.cg-icon-run .primary-nav-icon {
+        animation: none !important;
+    }
+}
