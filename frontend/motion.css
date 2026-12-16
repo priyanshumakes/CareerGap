@@ -1,0 +1,485 @@
+/* =========================================================
+   CAREERGAP MOTION LAYER
+   Hand-crafted interaction details that sit on top of the
+   existing design system. Nothing here changes colours,
+   layout or typography on its own; each rule only moves an
+   element that already exists, driven by the real state it
+   belongs to (open/closed, busy/idle, pressed/released).
+   Every animation is switched off under
+   prefers-reduced-motion.
+========================================================= */
+
+:root {
+    /* Pill tokens. In light mode the pill is the deep green with
+       warm white ink; in dark mode the pill is the pale sage with
+       dark ink so the label keeps its contrast. */
+    --cg-pill-bg: var(--ref-green-primary);
+    --cg-pill-ink: #FFFFFF;
+    --cg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --cg-glide: cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+[data-theme="dark"] {
+    --cg-pill-bg: var(--pistachio);
+    --cg-pill-ink: #1A1F18;
+}
+
+/* =========================================================
+   1. SQUASH PRESS
+   A press should feel like a physical object taking weight:
+   the control compresses on the way down and springs back
+   past its resting size on release.
+========================================================= */
+
+[data-squash] {
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform 0.42s var(--cg-spring),
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+[data-squash].is-squashing {
+    transform: scale(0.9, 0.84);
+    transition-duration: 0.09s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The theme toggle sits in the navbar; the hover lift is folded into
+   the squash transform so the two never fight each other. */
+.theme-toggle[data-squash]:hover {
+    transform: translate3d(0, -1px, 0);
+}
+
+.theme-toggle[data-squash].is-squashing:hover {
+    transform: translate3d(0, 0, 0) scale(0.9, 0.84);
+}
+
+/* =========================================================
+   2. SWITCH
+   The on/off control used on Settings. The knob stretches
+   while it travels and settles back to a circle, which is
+   what makes a switch feel like it has mass.
+========================================================= */
+
+.cg-switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 52px;
+    height: 30px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--pistachio);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        transform 0.42s var(--cg-spring);
+}
+
+.cg-switch:hover {
+    border-color: var(--pistachio);
+}
+
+.cg-switch:focus-visible {
+    outline: 3px solid var(--ref-green-primary);
+    outline-offset: 2px;
+}
+
+.cg-switch .cg-switch-knob {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    /* Literal white: the theme redefines --white, and the knob has to
+       stay the light element in both modes. */
+    background: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(75, 96, 67, 0.28);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.4s var(--cg-spring), width 0.2s ease;
+}
+
+.cg-switch[aria-checked="true"] {
+    background: var(--accent-solid);
+    border-color: var(--accent-solid);
+}
+
+/* In dark mode the accent surface is pale sage, so the on-state track
+   takes a deeper green to keep the white knob legible against it. */
+[data-theme="dark"] .cg-switch {
+    background: #3A4632;
+    border-color: #4C5A43;
+}
+
+[data-theme="dark"] .cg-switch[aria-checked="true"] {
+    background: #3C6B45;
+    border-color: #3C6B45;
+}
+
+.cg-switch[aria-checked="true"] .cg-switch-knob {
+    transform: translate3d(22px, 0, 0);
+}
+
+.cg-switch.is-squashing {
+    transform: scale(0.96, 0.92);
+    transition-duration: 0.09s;
+}
+
+/* The knob widens on the press, then lands and rounds off. */
+.cg-switch.is-squashing .cg-switch-knob {
+    width: 27px;
+}
+
+.cg-switch[aria-checked="true"].is-squashing .cg-switch-knob {
+    transform: translate3d(17px, 0, 0);
+}
+
+/* The Settings rows wrap by default; the switch row keeps its control
+   on the same line as its label, at the right edge like every other
+   control in that list. */
+.account-row.account-row--switch {
+    flex-wrap: nowrap;
+}
+
+.account-row--switch .cg-switch {
+    margin-left: auto;
+}
+
+/* =========================================================
+   3. HOLD TO CONFIRM
+   Destructive actions fill while the pointer stays down and
+   drain the moment it lifts. Nothing fires until the fill
+   reaches the end, so a stray tap can never delete.
+========================================================= */
+
+.cg-hold {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.cg-hold .cg-hold-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0.26;
+    transform: scaleX(var(--cg-hold, 0));
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+.cg-hold.is-holding {
+    cursor: progress;
+}
+
+.cg-hold .cg-hold-label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* =========================================================
+   4. TAB GLIDER
+   One pill that travels between tabs instead of each tab
+   fading its own background on and off.
+========================================================= */
+
+.cg-glider-host {
+    position: relative;
+}
+
+.cg-glider {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-radius: 10px;
+    background: var(--cg-pill-bg);
+    box-shadow: var(--nav-pill-shadow);
+    pointer-events: none;
+    z-index: 0;
+    transition:
+        left 0.34s var(--cg-glide),
+        top 0.34s var(--cg-glide),
+        width 0.34s var(--cg-glide),
+        height 0.34s var(--cg-glide),
+        opacity 0.2s ease;
+}
+
+.cg-glider.is-instant {
+    transition: none;
+}
+
+.cg-glider-host .analysis-subnav-tab,
+.cg-glider-host .analysis-tab {
+    position: relative;
+    z-index: 1;
+}
+
+/* The pill carries the active state now, so the flat active fill
+   steps back and the tab keeps only its ink colour. */
+.cg-glider-host .analysis-subnav-tab.active {
+    background: transparent;
+    border-color: transparent;
+    color: var(--cg-pill-ink);
+}
+
+.cg-glider-host .analysis-tab.active {
+    background: transparent;
+    border-color: transparent;
+    color: var(--cg-pill-ink);
+}
+
+/* =========================================================
+   5. SKELETON HANDOFF
+   The history list shows its own shape while it loads, then
+   the real cards rise into the same slots.
+========================================================= */
+
+.cg-skel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--pistachio-soft);
+}
+
+.cg-skel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 80%
+    );
+    transform: translate3d(-100%, 0, 0);
+    animation: cg-skel-sweep 1.35s ease-in-out infinite;
+}
+
+[data-theme="dark"] .cg-skel::after {
+    background: linear-gradient(
+        100deg,
+        transparent 20%,
+        rgba(198, 216, 167, 0.14) 50%,
+        transparent 80%
+    );
+}
+
+@keyframes cg-skel-sweep {
+    to {
+        transform: translate3d(100%, 0, 0);
+    }
+}
+
+.cg-skel-line {
+    height: 12px;
+    margin-bottom: 10px;
+}
+
+.cg-skel-line.is-title {
+    height: 16px;
+    width: 52%;
+}
+
+.cg-skel-line.is-short {
+    width: 38%;
+}
+
+.cg-skel-score {
+    width: 62px;
+    height: 26px;
+    border-radius: 999px;
+}
+
+/* The real rows arrive one after another, as if the skeleton
+   slots were filled in place. */
+.analysis-history-list.is-settled .analysis-history-item {
+    animation: cg-handoff 0.42s var(--cg-glide) both;
+}
+
+.analysis-history-list.is-settled .analysis-history-item:nth-child(2) {
+    animation-delay: 0.05s;
+}
+
+.analysis-history-list.is-settled .analysis-history-item:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+.analysis-history-list.is-settled .analysis-history-item:nth-child(4) {
+    animation-delay: 0.15s;
+}
+
+.analysis-history-list.is-settled .analysis-history-item:nth-child(n + 5) {
+    animation-delay: 0.2s;
+}
+
+@keyframes cg-handoff {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   6. MAGNETIC CTA
+   The primary button leans a few pixels toward the pointer
+   and springs home when it leaves. Fine pointers only, so a
+   thumb never sees a button move under it.
+========================================================= */
+
+.cg-magnetic {
+    transform: translate3d(var(--cg-mag-x, 0px), var(--cg-mag-y, 0px), 0);
+    transition: transform 0.45s var(--cg-spring), box-shadow 0.18s ease;
+}
+
+.cg-magnetic.is-tracking {
+    transition: transform 0.12s linear, box-shadow 0.18s ease;
+}
+
+/* =========================================================
+   7. BUTTON TO PROGRESS
+   A button that starts real work becomes the progress bar for
+   that work, instead of a spinner sitting next to it.
+========================================================= */
+
+.cg-progress {
+    position: relative;
+    overflow: hidden;
+}
+
+.cg-progress::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 40%;
+    border-radius: 999px;
+    background: var(--on-accent);
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+    pointer-events: none;
+}
+
+.cg-progress.is-progressing::after {
+    opacity: 0.9;
+    animation: cg-progress-sweep 1.25s ease-in-out infinite;
+}
+
+@keyframes cg-progress-sweep {
+    0% {
+        transform: translate3d(-100%, 0, 0);
+    }
+    100% {
+        transform: translate3d(350%, 0, 0);
+    }
+}
+
+.cg-progress.is-progressing {
+    cursor: progress;
+}
+
+/* The bar is the progress indicator now, so the spinner next to the
+   label would be a second, redundant one. */
+.cg-progress.is-progressing .spinner {
+    display: none;
+}
+
+/* =========================================================
+   8. VELOCITY TILT
+   Cards lean into the pointer's movement. The tilt is small
+   and the shadow shifts with it, so the card reads as a sheet
+   of paper rather than a spinning tile.
+========================================================= */
+
+.cg-tilt {
+    transform:
+        perspective(900px)
+        rotateX(var(--cg-tilt-x, 0deg))
+        rotateY(var(--cg-tilt-y, 0deg))
+        translate3d(0, 0, 0);
+    transform-style: preserve-3d;
+    transition: transform 0.5s var(--cg-spring), box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.cg-tilt.is-tilting {
+    transition: transform 0.1s linear, box-shadow 0.3s ease;
+}
+
+/* =========================================================
+   9. ORIGIN-AWARE POPOVERS
+   Menus grow out of the control that opened them. The
+   transform origin is measured in JS; these rules keep the
+   element from snapping while it animates.
+========================================================= */
+
+.cg-origin-popover {
+    transform-origin: top left;
+    will-change: transform, opacity;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   Everything above resolves instantly; states still change,
+   they just stop moving.
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    [data-squash],
+    [data-squash].is-squashing,
+    .theme-toggle[data-squash]:hover,
+    .theme-toggle[data-squash].is-squashing:hover,
+    .cg-switch,
+    .cg-switch.is-squashing,
+    .cg-switch .cg-switch-knob,
+    .cg-switch[aria-checked="true"] .cg-switch-knob,
+    .cg-switch[aria-checked="true"].is-squashing .cg-switch-knob,
+    .cg-glider,
+    .cg-magnetic,
+    .cg-magnetic.is-tracking,
+    .cg-tilt,
+    .cg-tilt.is-tilting {
+        transition: none !important;
+        animation: none !important;
+        transform: none;
+    }
+
+    .cg-switch[aria-checked="true"] .cg-switch-knob {
+        transform: translate3d(22px, 0, 0);
+    }
+
+    .cg-skel::after,
+    .cg-progress.is-progressing::after {
+        animation: none;
+    }
+
+    .cg-progress.is-progressing::after {
+        width: 100%;
+        transform: none;
+    }
+
+    .analysis-history-list.is-settled .analysis-history-item {
+        animation: none;
+    }
+
+    .cg-hold .cg-hold-fill {
+        transition: none;
+    }
+}

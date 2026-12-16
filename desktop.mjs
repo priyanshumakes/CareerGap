@@ -1,0 +1,40 @@
+import { startServer, launch, wire, delay } from './harness.mjs';
+const server = await startServer(8102);
+const { browser, page } = await launch({ width: 1280, height: 900, dsf: 1 });
+const log = await wire(page, { analyzeDelay: 1200, analysesDelay: 900 });
+const shot = (n) => page.screenshot({ path: `/tmp/cgh/d_${n}.png` });
+try {
+  await page.goto('http://127.0.0.1:8102/index.html', { waitUntil: 'networkidle2' });
+  await delay(1200);
+  await shot('hero');
+  await page.evaluate(() => {
+    document.getElementById('resume').value = 'Priyanshu Sharma\nBackend engineer. Python, FastAPI, PostgreSQL, JavaScript.';
+    document.getElementById('job-description').value = 'Backend Engineer\n\nPython, FastAPI, Docker, Kubernetes, PostgreSQL, CI.';
+    const pn=document.querySelector('.project-name'), pd=document.querySelector('.project-description');
+    if(pn) pn.value='CareerGap'; if(pd) pd.value='Resume to job gap analyzer built with Python and FastAPI.';
+  });
+  await page.evaluate(() => document.getElementById('analyze-button').scrollIntoView({block:'center',behavior:'instant'}));
+  await delay(400);
+  const b = await (await page.$('#analyze-button')).boundingBox();
+  await page.mouse.move(b.x + b.width*0.9, b.y + b.height*0.2, { steps: 10 });
+  await delay(400);
+  await shot('magnetic');
+  await page.mouse.click(b.x + b.width/2, b.y + b.height/2);
+  await page.waitForFunction(() => !document.getElementById('results').classList.contains('hidden'), { timeout: 15000 });
+  await delay(800);
+  await page.evaluate(() => document.getElementById('analysis-subnav').scrollIntoView({block:'center',behavior:'instant'}));
+  await delay(600);
+  await shot('subnav');
+  const c = await (await page.$('.project-result-card')).boundingBox();
+  await page.evaluate(() => document.querySelector('.project-result-card').scrollIntoView({block:'center',behavior:'instant'}));
+  await delay(400);
+  const c2 = await (await page.$('.project-result-card')).boundingBox();
+  await page.mouse.move(c2.x + c2.width*0.85, c2.y + c2.height*0.2, { steps: 12 });
+  await delay(500);
+  await shot('tilt');
+  await page.goto('http://127.0.0.1:8102/settings.html', { waitUntil: 'networkidle2' });
+  await delay(800);
+  await shot('settings');
+} catch (e) { log.push('FAIL ' + e.message); }
+console.log(log.join('\n') || 'no errors');
+await browser.close(); server.close();

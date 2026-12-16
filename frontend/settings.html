@@ -52,6 +52,11 @@
         href="brand-motion.css"
     >
 
+    <link
+        rel="stylesheet"
+        href="motion.css"
+    >
+
 </head>
 
 
@@ -176,6 +181,36 @@
              ACTIONS
         ========================================================= -->
 
+        <div class="account-row account-row--switch">
+
+            <div>
+                <p class="account-row-label">
+                    Dark mode
+                </p>
+
+                <p class="account-row-hint">
+                    Applies across CareerGap on this device.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="settings-theme-switch"
+                class="cg-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="Dark mode"
+            >
+                <span
+                    class="cg-switch-knob"
+                    aria-hidden="true"
+                ></span>
+            </button>
+
+        </div>
+
+
         <div class="account-row">
 
             <div>
@@ -291,6 +326,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="settings.js"></script>
+<script src="motion.js"></script>
 
 <script src="brand-motion.js" defer></script>
 

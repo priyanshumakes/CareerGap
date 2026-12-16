@@ -1490,6 +1490,14 @@ document.addEventListener(
                 return;
             }
 
+            // The list shows its own shape while the request is in
+            // flight, then the real rows replace it in place.
+            if (typeof window.careerGapHistorySkeleton === "function") {
+                analysisHistoryList.setAttribute("aria-busy", "true");
+                analysisHistoryList.innerHTML =
+                    window.careerGapHistorySkeleton(3);
+            }
+
             try {
 
                 const response =
@@ -6104,8 +6112,19 @@ analysisHistoryList.innerHTML =
                 return;
             }
 
-            const confirmed = window.confirm("Delete this resume? This cannot be undone.");
-            if (!confirmed) {
+            // The button's own press-and-hold is the confirmation, so a
+            // plain click must never reach the delete request. The flag is
+            // set only when the hold ran to the end.
+            const holdReady =
+                typeof window.careerGapHoldPassed === "function" &&
+                resumeElements.deleteBtn &&
+                resumeElements.deleteBtn.dataset.holdPrepared === "true";
+
+            if (holdReady) {
+                if (!window.careerGapHoldPassed(resumeElements.deleteBtn)) {
+                    return;
+                }
+            } else if (!window.confirm("Delete this resume? This cannot be undone.")) {
                 return;
             }
 
@@ -6130,6 +6149,15 @@ analysisHistoryList.innerHTML =
             } finally {
                 resumeElements.deleteBtn.disabled = false;
                 resumeElements.deleteBtn.textContent = "Delete";
+                // The busy label replaced the button's insides, so the
+                // hold gesture is rebuilt on the fresh markup.
+                if (typeof window.careerGapPrepareHold === "function") {
+                    resumeElements.deleteBtn.dataset.holdPrepared = "";
+                    window.careerGapPrepareHold(
+                        resumeElements.deleteBtn,
+                        "Press and hold to delete this resume"
+                    );
+                }
             }
         }
 
@@ -7623,6 +7651,11 @@ analysisHistoryList.innerHTML =
             function setButtonLoading(button, loading, textElement, loadingElement) {
                 if (!button) return;
                 button.disabled = loading;
+                // While the request runs, the button itself becomes the
+                // progress indicator for that work.
+                button.classList.toggle("cg-progress", loading);
+                button.classList.toggle("is-progressing", loading);
+                button.setAttribute("aria-busy", loading ? "true" : "false");
                 if (textElement) textElement.classList.toggle("hidden", loading);
                 if (loadingElement) loadingElement.classList.toggle("hidden", !loading);
             }

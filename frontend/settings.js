@@ -53,6 +53,72 @@ document.addEventListener(
                 "delete-confirm"
             );
 
+        // -----------------------------------------------------
+        // DARK MODE SWITCH
+        // The switch reads and writes the same stored theme the
+        // navbar toggle uses, so both stay one state, not two.
+        // -----------------------------------------------------
+
+        const themeSwitch =
+            document.getElementById(
+                "settings-theme-switch"
+            );
+
+        function readTheme() {
+            return document.documentElement.getAttribute(
+                "data-theme"
+            ) === "dark"
+                ? "dark"
+                : "light";
+        }
+
+        function paintThemeSwitch() {
+            if (!themeSwitch) {
+                return;
+            }
+            themeSwitch.setAttribute(
+                "aria-checked",
+                readTheme() === "dark"
+                    ? "true"
+                    : "false"
+            );
+        }
+
+        if (themeSwitch) {
+            paintThemeSwitch();
+
+            themeSwitch.addEventListener(
+                "click",
+                function () {
+                    const next =
+                        readTheme() === "dark"
+                            ? "light"
+                            : "dark";
+
+                    document.documentElement.setAttribute(
+                        "data-theme",
+                        next
+                    );
+
+                    try {
+                        localStorage.setItem(
+                            "theme",
+                            next
+                        );
+                    } catch (_) {
+                        // Storage unavailable - the page still switches.
+                    }
+
+                    paintThemeSwitch();
+                }
+            );
+
+            window.addEventListener(
+                "storage",
+                paintThemeSwitch
+            );
+        }
+
         // Same resolution as script.js: the meta tag override applies
         // only on localhost.
         const metaApiUrl =
