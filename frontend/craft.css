@@ -1710,21 +1710,13 @@ a:focus:not(:focus-visible) {
     will-change: auto;
 }
 
-.primary-nav-btn.cg-icon-run[data-view="analyze"] .primary-nav-icon {
-    animation: cg-icon-sweep 180ms var(--cg-ease);
-}
-
-.primary-nav-btn.cg-icon-run[data-view="resume-builder"] .primary-nav-icon {
-    animation: cg-icon-page 180ms var(--cg-ease);
-}
-
-.primary-nav-btn.cg-icon-run[data-view="saved-analyses"] .primary-nav-icon {
-    animation: cg-icon-save 200ms var(--cg-ease);
-}
-
-.primary-nav-btn.cg-icon-run[data-view="interview-studio"] .primary-nav-icon {
-    animation: cg-icon-pulse 190ms var(--cg-ease);
-}
+/* The four per-icon handover animations (cg-icon-sweep, cg-icon-page,
+   cg-icon-save, cg-icon-pulse) are no longer bound to the nav icons. They
+   were more specific than the tap pulse and replaced it 25-40ms into a tab
+   change, so the tap was never seen. One animation per tap now: the pulse
+   below is the icon's only motion, on a tab change and on a tap that stays
+   put. The keyframes stay defined in case they are wanted again. The pill
+   slide is untouched: it is the tab change, the icon is the acknowledgement. */
 
 @media (prefers-reduced-motion: reduce) {
     .primary-nav-btn.cg-icon-run .primary-nav-icon {
@@ -2457,10 +2449,8 @@ html.cg-wiping *::after {
     transform-origin: 50% 50%;
     will-change: transform;
 }
-/* The active tab keeps its own per-icon animation (cg-icon-sweep,
-   cg-icon-page, cg-icon-save, cg-icon-pulse); that rule is more
-   specific, so a tab change plays one animation, not two. This is
-   the tap pulse for the tab that does not change. */
+/* The only icon motion on a tap, whether the tap changes the tab or
+   not. The pill slide carries the tab change; this carries the press. */
 .primary-nav-btn.cg-nav-press .primary-nav-icon {
     animation: cg-nav-press 200ms cubic-bezier(0.22, 0.9, 0.24, 1);
 }
