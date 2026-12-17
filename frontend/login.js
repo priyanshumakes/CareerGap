@@ -284,6 +284,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 event.preventDefault();
 
+            clearLoginError();
+
                 showRecovery();
 
             }
@@ -426,6 +428,24 @@ document.addEventListener("DOMContentLoaded", function () {
     // LOGIN
     // =================================================
 
+    /* The service is unreachable, not the input. Shown in the card so the
+       form stays usable and the button comes out of its loading state. */
+    var loginError = document.getElementById("login-error");
+    function showLoginError(message) {
+        if (!loginError) { return; }
+        loginError.textContent = message;
+        loginError.hidden = false;
+    }
+    function clearLoginError() {
+        if (!loginError) { return; }
+        loginError.textContent = "";
+        loginError.hidden = true;
+    }
+    function isNetworkFailure(error) {
+        var text = String((error && error.message) || error || "");
+        return /NetworkError|Failed to fetch|fetch failed|Load failed|network|timed out/i.test(text);
+    }
+
     loginForm.addEventListener(
         "submit",
         async function (event) {
@@ -442,7 +462,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!email || !password) {
 
-                alert(
+                showLoginError(
                     "Please enter your email and password."
                 );
 
@@ -465,7 +485,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (!captchaToken) {
 
-                    alert("Please complete the bot check.");
+                    showLoginError("Please complete the bot check.");
 
                     return;
 
@@ -481,18 +501,30 @@ document.addEventListener("DOMContentLoaded", function () {
             loginButton.textContent = "Signing in...";
 
 
-            const { error } =
-                await careerGapSupabase.auth
-                    .signInWithPassword({
-                        email: email,
-                        password: password,
-                        options: signInOptions
-                    });
+            /* A dead network throws here rather than returning an error, so
+               the rejection is caught and shown, never left unhandled. */
+            let error = null;
+            try {
+                const result =
+                    await careerGapSupabase.auth
+                        .signInWithPassword({
+                            email: email,
+                            password: password,
+                            options: signInOptions
+                        });
+                error = result && result.error;
+            } catch (thrown) {
+                error = thrown;
+            }
 
 
             if (error) {
 
-                alert(error.message);
+                showLoginError(
+                    isNetworkFailure(error)
+                        ? "We cannot reach the sign-in service right now. This is not your input - please try again in a moment."
+                        : (error.message || "Sign-in failed. Please try again.")
+                );
 
                 careerGapTurnstileReset(
                     loginTurnstileWidgetId

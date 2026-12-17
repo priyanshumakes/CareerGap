@@ -861,3 +861,18 @@ a {
     text-decoration: underline;
 
 }
+
+/* Inline failure message for the sign-in form. The page used a blocking
+   alert() here, which froze the whole page and read as a browser error
+   rather than a message from CareerGap. */
+.login-error {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid rgba(164, 87, 71, 0.35);
+    border-radius: 12px;
+    background: #FBEDEA;
+    color: #7A3A2C;
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+.login-error[hidden] { display: none; }
