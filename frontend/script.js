@@ -136,6 +136,7 @@ document.addEventListener(
         const themeToggle = document.getElementById("theme-toggle");
 
         let currentTheme = "light";
+        let themeTransitionToken = 0;
 
         // Initialize theme before any rendering to avoid flash
         function initTheme() {
@@ -168,12 +169,98 @@ document.addEventListener(
             return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         }
 
-        /* The theme is a state change, not a reveal: swap it and let the
-           colour transition carry it. No view-transition sweep. */
-        function toggleTheme() {
+        function sweepThemeFromToggle(toggle, newTheme) {
+            const root = document.documentElement;
+            const rect = toggle.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const radius =
+                Math.hypot(
+                    Math.max(centerX, window.innerWidth - centerX),
+                    Math.max(centerY, window.innerHeight - centerY)
+                ) + 32;
+
+            const token = ++themeTransitionToken;
+
+            root.classList.remove("theme-to-dark", "theme-to-light");
+            root.classList.add(
+                newTheme === "dark" ? "theme-to-dark" : "theme-to-light"
+            );
+
+            let transition;
+            try {
+                transition = document.startViewTransition(function () {
+                    root.classList.add("theme-sweeping");
+                    applyTheme(newTheme);
+                });
+            } catch (_) {
+                root.classList.remove(
+                    "theme-sweeping",
+                    "theme-to-dark",
+                    "theme-to-light"
+                );
+                applyTheme(newTheme);
+                return;
+            }
+
+            transition.ready
+                .then(function () {
+                    if (token !== themeTransitionToken) {
+                        return;
+                    }
+                    root.animate(
+                        {
+                            clipPath: [
+                                "circle(0px at " + centerX + "px " + centerY + "px)",
+                                "circle(" + radius + "px at " + centerX + "px " + centerY + "px)"
+                            ]
+                        },
+                        {
+                            duration: 750,
+                            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+                            pseudoElement: "::view-transition-new(root)"
+                        }
+                    );
+                })
+                .catch(function () {
+                    // A skipped transition rejects ready; the theme is applied.
+                });
+
+            transition.updateCallbackDone.catch(function () {
+                // Keep an unlikely callback rejection from going unhandled.
+            });
+
+            function cleanUp() {
+                if (token !== themeTransitionToken) {
+                    return;
+                }
+                root.classList.remove(
+                    "theme-sweeping",
+                    "theme-to-dark",
+                    "theme-to-light"
+                );
+            }
+
+            transition.finished.then(cleanUp).catch(cleanUp);
+        }
+
+        function toggleTheme(event) {
             const newTheme = currentTheme === "dark" ? "light" : "dark";
             currentTheme = newTheme;
-            applyTheme(newTheme);
+
+            const toggle =
+                event && event.currentTarget ? event.currentTarget : themeToggle;
+
+            if (
+                !toggle ||
+                typeof document.startViewTransition !== "function" ||
+                prefersReducedMotion()
+            ) {
+                applyTheme(newTheme);
+                return;
+            }
+
+            sweepThemeFromToggle(toggle, newTheme);
         }
 
         // Initialize immediately

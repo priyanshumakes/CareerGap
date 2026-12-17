@@ -2446,3 +2446,31 @@ html.cg-wiping *::after {
     transition-duration: 0s !important;
     transition-delay: 0s !important;
 }
+
+/* ---------------------------------------------------------
+   Nav icon: a small settle. The icon scales to 1.10 and
+   returns over 180ms on a tap, and the icon that becomes
+   active settles in from 0.96 with the same curve. Transform
+   only, on the icon, so the label and the row never move.
+--------------------------------------------------------- */
+.primary-nav-icon {
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+/* The active tab already has its own per-icon animation from the earlier
+   nav work (cg-icon-sweep, cg-icon-page, cg-icon-save, cg-icon-pulse). The
+   handover stays theirs; adding a second settle here played two animations
+   in a row and read as busy, so this file only adds the tap pulse. */
+.primary-nav-btn.cg-nav-press .primary-nav-icon {
+    animation: cg-nav-press 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes cg-nav-press {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .primary-nav-btn.cg-nav-press .primary-nav-icon {
+        animation: none;
+    }
+}
