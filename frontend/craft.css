@@ -110,6 +110,12 @@
     --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTEnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDYnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-shelf-bg: rgba(250, 249, 245, 0.45);
+
+    /* Toast: the transient pill the motion layer puts above the page.
+       Tokens, not literals, so it follows the theme - and so the copy
+       the theme switch renders inherits the right pill. */
+    --cg-toast-bg: rgba(250, 249, 245, 0.94);
+    --cg-toast-ink: var(--olive-dark);
 }
 
 [data-theme="dark"] {
@@ -142,6 +148,9 @@
     --cg-input-bg: rgba(0, 0, 0, 0.22);
     --cg-surface-2: rgba(198, 216, 167, 0.05);
     --cg-ring: rgba(168, 196, 136, 0.2);
+
+    --cg-toast-bg: rgba(38, 44, 33, 0.94);
+    --cg-toast-ink: #F8F4E2;
 }
 
 /* =========================================================
@@ -2351,7 +2360,7 @@ html.cg-flat body::before {
 }
 
 .cg-toast {
-    background-color: rgba(250, 249, 245, 0.94);
+    background-color: var(--cg-toast-bg);
     background-image: var(--cg-grain);
     background-repeat: repeat;
     background-size: 128px 128px;
@@ -2363,7 +2372,7 @@ html.cg-flat body::before {
     font-size: 13px;
     font-weight: 600;
     line-height: 1.35;
-    color: var(--olive-dark);
+    color: var(--cg-toast-ink);
     text-align: center;
     box-shadow: var(--cg-glass-lift);
 }
@@ -2375,6 +2384,10 @@ html.cg-flat body::before {
 
 .analysis-history-item.cg-swiped {
     background-color: var(--cg-frost-bg-strong);
+}
+
+[data-theme="dark"] .analysis-history-item.cg-swiped {
+    background-color: rgba(198, 216, 167, 0.10);
 }
 
 /* 8. Checkmark draw. */
@@ -2390,11 +2403,6 @@ html.cg-flat body::before {
     transform-origin: center center;
 }
 
-
-:root[data-theme="dark"] .cg-toast {
-    background-color: rgba(38, 44, 33, 0.94);
-    color: #F8F4E2;
-}
 
 /* 4b. A drag must not paint a text selection across the panel
    behind it. The lock only exists while a gesture is a drag or a
