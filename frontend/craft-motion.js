@@ -187,10 +187,15 @@
         Array.prototype.forEach.call(columns, function (col, index) {
             var target = Number(targets[index].textContent);
             var strip = col.querySelector(".cg-od-strip");
-            strip.animate(
+            /* The reel blurs the digit that is moving and leaves the ones
+               already settled crisp, so the blur is tied to the roll and
+               clears the moment the column stops. */
+            strip.style.filter = "blur(0.9px)";
+            var roll = strip.animate(
                 [{ transform: "translateY(0)" }, { transform: "translateY(-" + target + "em)" }],
                 { duration: 200, delay: delay + index * 45, easing: EASE, fill: "forwards" }
             );
+            roll.onfinish = function () { strip.style.filter = "none"; };
         });
 
         node.setAttribute("data-cg-odometer", "done");
@@ -505,6 +510,11 @@
         var carousels = document.querySelectorAll("[data-carousel]");
         Array.prototype.forEach.call(carousels, function (strip) {
             if (strip.getAttribute("data-cg-depth") === "on") { return; }
+            /* Only a strip that actually scrolls sideways gets depth. The
+               page's [data-carousel] is a two-column grid, and shrinking
+               and blurring its cards by distance from the container's
+               centre just makes a grid look broken. */
+            if (strip.scrollWidth <= strip.clientWidth + 8) { return; }
             strip.setAttribute("data-cg-depth", "on");
             carouselStrips.push(strip);
             var frame = 0;
@@ -517,8 +527,13 @@
                 Array.prototype.forEach.call(strip.children, function (card) {
                     var r = card.getBoundingClientRect();
                     var distance = Math.min(1, Math.abs(r.left + r.width / 2 - centre) / (box.width * 0.8));
-                    card.style.transform = "scale(" + (1 - distance * 0.07).toFixed(3) + ")";
-                    card.style.opacity = String(1 - distance * 0.3);
+                    /* The reel's strip is a centre card at full size with
+                       the neighbours smaller, softer and tucked behind it,
+                       so the strip reads as depth rather than a flat zoom. */
+                    card.style.transform = "scale(" + (1 - distance * 0.16).toFixed(3) + ")";
+                    card.style.filter = distance > 0.02 ? "blur(" + (distance * 1.1).toFixed(2) + "px)" : "none";
+                    card.style.zIndex = String(10 - Math.round(distance * 8));
+                    card.style.opacity = String(1 - distance * 0.12);
                 });
             }
 
