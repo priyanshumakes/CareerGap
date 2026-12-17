@@ -1,0 +1,129 @@
+/* =========================================================
+   LIGHT MODE DIRECTIONS
+   Three surface-and-depth directions for the light theme.
+   Same glass, same layout, same type: only the ground, the
+   ink, the hairlines and the elevation change. Selected by
+   data-light-dir on <html>; nothing here touches dark mode.
+========================================================= */
+
+/* ---------- A. NEUTRAL: cool near-white, shadows do the work ---------- */
+:root[data-light-dir="neutral"]:not([data-theme="dark"]) {
+    --ref-page: #FAFBFD;
+    --cream: #FFFFFF;
+    --white: #FFFFFF;
+    --olive: #414A56;
+    --olive-dark: #131820;
+    --olive-soft: #5C6673;
+    --border: rgba(18, 26, 36, 0.08);
+    --shadow-soft: 0 1px 2px rgba(16, 24, 34, 0.05), 0 10px 28px rgba(16, 24, 34, 0.07);
+    --shadow-pop: 0 2px 4px rgba(16, 24, 34, 0.06), 0 18px 40px rgba(16, 24, 34, 0.10);
+    --navbar-bg: rgba(255, 255, 255, 0.62);
+    --cg-hairline: rgba(18, 26, 36, 0.08);
+    --cg-hairline-strong: rgba(18, 26, 36, 0.14);
+    --cg-shadow-xs: 0 1px 2px rgba(16, 24, 34, 0.05);
+    --cg-shadow-sm: 0 1px 2px rgba(16, 24, 34, 0.05), 0 2px 8px rgba(16, 24, 34, 0.06);
+    --cg-shadow-md: 0 1px 2px rgba(16, 24, 34, 0.05), 0 6px 16px rgba(16, 24, 34, 0.07), 0 16px 36px rgba(16, 24, 34, 0.08);
+    --cg-shadow-lg: 0 2px 4px rgba(16, 24, 34, 0.05), 0 10px 24px rgba(16, 24, 34, 0.07), 0 28px 56px rgba(16, 24, 34, 0.09);
+    --cg-input-bg: rgba(18, 26, 36, 0.035);
+    --cg-surface-2: rgba(18, 26, 36, 0.04);
+    --cg-frost-solid: #FFFFFF;
+    --cg-shelf-bg: rgba(255, 255, 255, 0.55);
+    --cg-toast-bg: rgba(255, 255, 255, 0.95);
+}
+
+:root[data-light-dir="neutral"]:not([data-theme="dark"]) body {
+    background-color: #FAFBFD;
+}
+
+:root[data-light-dir="neutral"]:not([data-theme="dark"]) body::before {
+    background-image:
+        var(--cg-grain-page),
+        linear-gradient(112deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 24%, rgba(255, 255, 255, 0) 40%),
+        radial-gradient(80% 54% at 0% 0%, rgba(208, 220, 236, 0.42), rgba(208, 220, 236, 0) 72%),
+        radial-gradient(64% 44% at 102% 14%, rgba(226, 234, 244, 0.55), rgba(226, 234, 244, 0) 74%),
+        radial-gradient(70% 46% at 80% 96%, rgba(214, 224, 234, 0.55), rgba(214, 224, 234, 0) 76%),
+        linear-gradient(180deg, #FDFDFE 0%, #F8FAFC 56%, #F2F5F9 100%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* ---------- B. PAPER: warm but clean, depth from layered surfaces ---------- */
+:root[data-light-dir="paper"]:not([data-theme="dark"]) {
+    --ref-page: #FBFAF7;
+    --cream: #FFFFFF;
+    --white: #FFFFFF;
+    --olive: #47433C;
+    --olive-dark: #191815;
+    --olive-soft: #6B665E;
+    --border: rgba(26, 23, 18, 0.075);
+    --shadow-soft: 0 1px 2px rgba(30, 26, 20, 0.05), 0 8px 24px rgba(30, 26, 20, 0.06);
+    --shadow-pop: 0 2px 4px rgba(30, 26, 20, 0.06), 0 16px 36px rgba(30, 26, 20, 0.09);
+    --navbar-bg: rgba(252, 251, 248, 0.64);
+    --cg-hairline: rgba(26, 23, 18, 0.075);
+    --cg-hairline-strong: rgba(26, 23, 18, 0.13);
+    --cg-shadow-xs: 0 1px 2px rgba(30, 26, 20, 0.05);
+    --cg-shadow-sm: 0 1px 2px rgba(30, 26, 20, 0.05), 0 2px 8px rgba(30, 26, 20, 0.05);
+    --cg-shadow-md: 0 1px 2px rgba(30, 26, 20, 0.05), 0 6px 16px rgba(30, 26, 20, 0.06), 0 14px 32px rgba(30, 26, 20, 0.07);
+    --cg-shadow-lg: 0 2px 4px rgba(30, 26, 20, 0.05), 0 10px 22px rgba(30, 26, 20, 0.06), 0 26px 52px rgba(30, 26, 20, 0.08);
+    --cg-input-bg: rgba(26, 23, 18, 0.03);
+    --cg-surface-2: rgba(26, 23, 18, 0.035);
+    --cg-frost-solid: #FFFFFF;
+    --cg-shelf-bg: rgba(255, 255, 255, 0.52);
+    --cg-toast-bg: rgba(255, 255, 255, 0.95);
+}
+
+:root[data-light-dir="paper"]:not([data-theme="dark"]) body {
+    background-color: #FBFAF7;
+}
+
+:root[data-light-dir="paper"]:not([data-theme="dark"]) body::before {
+    background-image:
+        var(--cg-grain-page),
+        linear-gradient(112deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.14) 22%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(76% 50% at 0% 0%, rgba(244, 240, 232, 0.75), rgba(244, 240, 232, 0) 72%),
+        radial-gradient(60% 42% at 100% 12%, rgba(250, 247, 240, 0.8), rgba(250, 247, 240, 0) 74%),
+        radial-gradient(66% 44% at 78% 96%, rgba(240, 235, 225, 0.55), rgba(240, 235, 225, 0) 76%),
+        linear-gradient(180deg, #FDFCFA 0%, #F9F7F3 58%, #F4F2ED 100%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* ---------- C. ELEVATED: recessed ground, surfaces that lift ---------- */
+:root[data-light-dir="elevate"]:not([data-theme="dark"]) {
+    --ref-page: #E2E5E3;
+    --cream: #F5F6F4;
+    --white: #FFFFFF;
+    --olive: #3C423F;
+    --olive-dark: #0F1311;
+    --olive-soft: #59615D;
+    --border: rgba(14, 20, 17, 0.06);
+    --shadow-soft: 0 1px 2px rgba(14, 20, 17, 0.07), 0 12px 32px rgba(14, 20, 17, 0.12);
+    --shadow-pop: 0 2px 6px rgba(14, 20, 17, 0.09), 0 22px 48px rgba(14, 20, 17, 0.16);
+    --navbar-bg: rgba(255, 255, 255, 0.74);
+    --cg-hairline: rgba(14, 20, 17, 0.06);
+    --cg-hairline-strong: rgba(14, 20, 17, 0.11);
+    --cg-shadow-xs: 0 1px 2px rgba(14, 20, 17, 0.07);
+    --cg-shadow-sm: 0 1px 2px rgba(14, 20, 17, 0.07), 0 3px 10px rgba(14, 20, 17, 0.08);
+    --cg-shadow-md: 0 1px 2px rgba(14, 20, 17, 0.07), 0 8px 20px rgba(14, 20, 17, 0.10), 0 18px 40px rgba(14, 20, 17, 0.12);
+    --cg-shadow-lg: 0 2px 6px rgba(14, 20, 17, 0.08), 0 14px 30px rgba(14, 20, 17, 0.12), 0 32px 64px rgba(14, 20, 17, 0.16);
+    --cg-input-bg: rgba(14, 20, 17, 0.045);
+    --cg-surface-2: rgba(14, 20, 17, 0.05);
+    --cg-frost-solid: #FFFFFF;
+    --cg-shelf-bg: rgba(255, 255, 255, 0.62);
+    --cg-toast-bg: rgba(255, 255, 255, 0.97);
+}
+
+:root[data-light-dir="elevate"]:not([data-theme="dark"]) body {
+    background-color: #E2E5E3;
+}
+
+:root[data-light-dir="elevate"]:not([data-theme="dark"]) body::before {
+    background-image:
+        var(--cg-grain-page),
+        linear-gradient(112deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.10) 26%, rgba(255, 255, 255, 0) 44%),
+        radial-gradient(90% 60% at 50% -10%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+        radial-gradient(80% 50% at 96% 100%, rgba(214, 218, 216, 0.6), rgba(214, 218, 216, 0) 76%),
+        linear-gradient(180deg, #EAECEA 0%, #E2E5E3 58%, #D9DDDA 100%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
