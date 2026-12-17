@@ -95,3 +95,25 @@
 :root:not([data-theme="dark"]) .project-name:focus {
     box-shadow: 0 0 0 4px rgba(27, 74, 55, 0.16);
 }
+/* ---------------------------------------------------------------------
+   Dark-on-dark sweep. These rules fill with --pistachio and put dark ink
+   on top of it. Under Plain those two were close in value, so they read
+   as a soft badge; under deep forest the fill is a dark green and the ink
+   is near-black, which is unreadable. The fill becomes the palette tint
+   and the ink stays where it was. Nothing else about them changes.
+   Rules that fill with --pistachio or --ref-green-primary and carry white
+   text were checked and left alone: they are dark green with white on it.
+--------------------------------------------------------------------- */
+:root:not([data-theme="dark"]) .profile-menu-avatar,
+:root:not([data-theme="dark"]) .profile-page-avatar,
+:root:not([data-theme="dark"]) .compatibility.already,
+:root:not([data-theme="dark"]) .next-number,
+:root:not([data-theme="dark"]) .resources-section .resource-skill,
+:root:not([data-theme="dark"]) .ats-badge--preferred,
+:root:not([data-theme="dark"]) .ats-job-badge,
+:root:not([data-theme="dark"]) .ats-dimension-score,
+:root:not([data-theme="dark"]) .resume-list-item-badge.updated,
+:root:not([data-theme="dark"]) .resume-preview-skill,
+:root:not([data-theme="dark"]) .resource-group-icon {
+    background: var(--pistachio-light);
+}
