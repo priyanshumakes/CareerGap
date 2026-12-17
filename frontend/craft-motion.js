@@ -112,18 +112,18 @@
         var keep = document.createElementNS(SVG_NS, "rect");
         keep.setAttribute("width", "100%");
         keep.setAttribute("height", "100%");
-        keep.setAttribute("fill", "white");
+        keep.setAttribute("fill", "black");
         /* filters inside a mask do not survive on HTML content, so the soft
            edge is a short stack of offset paths fading to solid */
         mask.appendChild(keep);
         var stack = [];
-        var GREYS = [255, 205, 160, 110, 58, 18, 0];
+        var GREYS = [0, 18, 58, 110, 160, 205, 255];
         for (var g = 0; g < GREYS.length; g++) {
             var band = document.createElementNS(SVG_NS, "path");
             var v = GREYS[g];
             band.setAttribute("fill", "rgb(" + v + "," + v + "," + v + ")");
             mask.appendChild(band);
-            stack.push({ node: band, offset: (3 - g) * 2.5 });
+            stack.push({ node: band, offset: (g - 3) * 2.5 });
         }
 
         defs.appendChild(mask);
@@ -251,6 +251,9 @@
                 for (var ri = 0; ri < rs.length; ri++) { css += rs[ri].cssText + "\n"; }
             } catch (e) {}
         }
+        /* root-scoped theme rules have to follow the copy's own attribute */
+        css = css.split('html[data-theme="dark"]').join('[data-theme="dark"]')
+                 .split('html[data-theme="light"]').join('[data-theme="light"]');
         sheet.replaceSync(css);
         shadow.adoptedStyleSheets = [sheet];
 
@@ -298,13 +301,14 @@
 
         inner.appendChild(copy);
         stage.appendChild(inner);
+        stage.appendChild(nightLayer(W, H));
         shadow.appendChild(stage);
         document.body.appendChild(host);
         var wrap = host;
 
         var maskDef = nightMask(W, H);
         function paint(p) {
-            maskDef.paint(1.15 * H * p);
+            maskDef.paint(-40 + (1.15 * H + 40) * p);
         }
         paint(0);
 
