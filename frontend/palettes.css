@@ -39,6 +39,7 @@
     --pistachio-light: #DDEDE8;
     --pistachio-soft: #F0F7F5;
     --ref-green-dark: #0E1512;
+    --ref-green-primary: #0C7C5C;
     --ref-green-pale: #F5FAF8;
     --ref-green-border: #E5E9E7;
     --butter: #FFFFFF;
@@ -101,6 +102,7 @@
     --pistachio-light: #DFE6E3;
     --pistachio-soft: #F1F4F3;
     --ref-green-dark: #0D1411;
+    --ref-green-primary: #1B4A37;
     --ref-green-pale: #F6F8F7;
     --ref-green-border: #E3E7E4;
     --butter: #FFFFFF;
@@ -163,6 +165,7 @@
     --pistachio-light: #E1EFEA;
     --pistachio-soft: #F2F8F6;
     --ref-green-dark: #0F1513;
+    --ref-green-primary: #2A8A6C;
     --ref-green-pale: #F6FAF9;
     --ref-green-border: #E4E8E6;
     --butter: #FFFFFF;
@@ -225,6 +228,7 @@
     --pistachio-light: #EFEAE4;
     --pistachio-soft: #F8F6F3;
     --ref-green-dark: #14120E;
+    --ref-green-primary: #8A6A3B;
     --ref-green-pale: #FAF9F7;
     --ref-green-border: #E7E2D8;
     --butter: #FFFFFF;
@@ -287,6 +291,7 @@
     --pistachio-light: #E3EAF0;
     --pistachio-soft: #F3F6F9;
     --ref-green-dark: #10151A;
+    --ref-green-primary: #3A6B93;
     --ref-green-pale: #F7F9FB;
     --ref-green-border: #E4E7EB;
     --butter: #FFFFFF;
@@ -317,4 +322,33 @@
 }
 :root[data-light-dir="plain"][data-palette="slate"]:not([data-theme="dark"]) body {
     background-color: #F7F8FA;
+}
+
+/* The hero card is the largest surface on the page. In Plain it carries a
+   fixed cream wash; in the colour round each palette gives it its own card
+   surface at the same weight, so the biggest surface moves with the palette. */
+:root[data-light-dir="plain"][data-palette="emerald"]:not([data-theme="dark"]) .hero-content {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(229, 233, 231, 0.9);
+    box-shadow: 0 18px 40px rgba(14, 21, 18, 0.1);
+}
+:root[data-light-dir="plain"][data-palette="forest"]:not([data-theme="dark"]) .hero-content {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(227, 231, 228, 0.9);
+    box-shadow: 0 18px 40px rgba(13, 20, 17, 0.1);
+}
+:root[data-light-dir="plain"][data-palette="jade"]:not([data-theme="dark"]) .hero-content {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(228, 232, 230, 0.9);
+    box-shadow: 0 18px 40px rgba(15, 21, 19, 0.1);
+}
+:root[data-light-dir="plain"][data-palette="bone"]:not([data-theme="dark"]) .hero-content {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(231, 226, 216, 0.9);
+    box-shadow: 0 18px 40px rgba(20, 18, 14, 0.1);
+}
+:root[data-light-dir="plain"][data-palette="slate"]:not([data-theme="dark"]) .hero-content {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(228, 231, 235, 0.9);
+    box-shadow: 0 18px 40px rgba(16, 21, 26, 0.1);
 }
