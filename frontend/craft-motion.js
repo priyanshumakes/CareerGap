@@ -83,35 +83,25 @@
        this listener is registered after script.js's, on the same
        element, so the attribute is new and the sheet has to paint the
        theme we just left. The hole then opens onto the new theme. */
-    /* The reference wipe is a blot, not a circle: a lumpy, soft-edged
-       mass that spreads out from the control with droplets breaking
-       ahead of it. The page underneath already carries the new theme,
-       so surfaces and text invert as the edge passes them. */
+    /* Night falls down the page. The page stays in the outgoing theme and a
+       second, fully rendered copy of it - scoped to the incoming theme - is
+       stacked on top and eaten away from the top by a scalloped cloud edge.
+       Both trees are real DOM, so the light page is genuinely visible under
+       the edge for the whole descent. The copy is inert and thrown away at
+       the end, so nothing is carried in normal use. */
     var SVG_NS = "http://www.w3.org/2000/svg";
 
-    /* night falls down the page: a full-width dark theme descends behind a
-       scalloped cloud edge, with a few stars and a small moon inside it */
-    function themeWipe(trigger) {
-        var W = innerWidth;
-        var H = innerHeight;
-        var dark = document.documentElement.getAttribute("data-theme") === "dark";
-        var from = dark ? "#F5F2E9" : "#1A1F18";
-        var rate = Number(window.cgWipeRate) > 0 ? Number(window.cgWipeRate) : 1;
-        var duration = 700 * rate;
-
-        var TOP = 0.012 * H;
-        var BOTTOM = 1.12 * H;
-
-        document.documentElement.classList.add("cg-wiping");
-
+    /* the mask lives in the document and its scalloped edge is moved by
+       rewriting the path each frame: a data-uri mask cannot be animated
+       reliably, and this way the edge is exact at every step */
+    function nightMask(W, H) {
         var svg = document.createElementNS(SVG_NS, "svg");
-        svg.setAttribute("class", "cg-wipe-svg");
-        svg.setAttribute("width", "100%");
-        svg.setAttribute("height", "100%");
+        svg.setAttribute("class", "cg-night-mask-defs");
+        svg.setAttribute("width", "0");
+        svg.setAttribute("height", "0");
+        svg.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;";
 
         var defs = document.createElementNS(SVG_NS, "defs");
-
-        /* the sheet that still shows the old theme, eaten away from the top */
         var mask = document.createElementNS(SVG_NS, "mask");
         mask.setAttribute("id", "cg-night-mask");
         mask.setAttribute("maskUnits", "userSpaceOnUse");
@@ -123,168 +113,234 @@
         keep.setAttribute("width", "100%");
         keep.setAttribute("height", "100%");
         keep.setAttribute("fill", "white");
+        /* filters inside a mask do not survive on HTML content, so the soft
+           edge is a short stack of offset paths fading to solid */
         mask.appendChild(keep);
+        var stack = [];
+        var GREYS = [255, 205, 160, 110, 58, 18, 0];
+        for (var g = 0; g < GREYS.length; g++) {
+            var band = document.createElementNS(SVG_NS, "path");
+            var v = GREYS[g];
+            band.setAttribute("fill", "rgb(" + v + "," + v + "," + v + ")");
+            mask.appendChild(band);
+            stack.push({ node: band, offset: (3 - g) * 2.5 });
+        }
 
-        var soft = document.createElementNS(SVG_NS, "g");
-        soft.setAttribute("filter", "url(#cg-cloud-soft)");
-        var holePath = document.createElementNS(SVG_NS, "path");
-        holePath.setAttribute("fill", "black");
-        soft.appendChild(holePath);
-        mask.appendChild(soft);
-
-        var filter = document.createElementNS(SVG_NS, "filter");
-        filter.setAttribute("id", "cg-cloud-soft");
-        filter.setAttribute("x", "-10%");
-        filter.setAttribute("y", "-10%");
-        filter.setAttribute("width", "120%");
-        filter.setAttribute("height", "120%");
-        var blur = document.createElementNS(SVG_NS, "feGaussianBlur");
-        blur.setAttribute("stdDeviation", "16");
-        filter.appendChild(blur);
-
-        /* everything that lives inside the dark: stars and a moon */
-        var clip = document.createElementNS(SVG_NS, "clipPath");
-        clip.setAttribute("id", "cg-night-clip");
-        clip.setAttribute("clipPathUnits", "userSpaceOnUse");
-        var clipPath = document.createElementNS(SVG_NS, "path");
-        clip.appendChild(clipPath);
-
-        var moonMask = document.createElementNS(SVG_NS, "mask");
-        moonMask.setAttribute("id", "cg-moon-mask");
-        moonMask.setAttribute("maskUnits", "userSpaceOnUse");
-        moonMask.setAttribute("x", "0");
-        moonMask.setAttribute("y", "0");
-        moonMask.setAttribute("width", W);
-        moonMask.setAttribute("height", H);
-        var mmBg = document.createElementNS(SVG_NS, "rect");
-        mmBg.setAttribute("width", "100%");
-        mmBg.setAttribute("height", "100%");
-        mmBg.setAttribute("fill", "black");
-        moonMask.appendChild(mmBg);
-
-        defs.appendChild(filter);
         defs.appendChild(mask);
-        defs.appendChild(clip);
-        defs.appendChild(moonMask);
         svg.appendChild(defs);
+        document.body.appendChild(svg);
 
-        var sheet = document.createElementNS(SVG_NS, "rect");
-        sheet.setAttribute("width", "100%");
-        sheet.setAttribute("height", "100%");
-        sheet.setAttribute("fill", from);
-        sheet.setAttribute("mask", "url(#cg-night-mask)");
-        svg.appendChild(sheet);
+        return {
+            node: svg,
+            paint: function (base) {
+                for (var s2 = 0; s2 < stack.length; s2++) {
+                    var off = stack[s2].offset;
+                    var pts = [];
+                    for (var x = -30; x <= W + 30; x += 12) {
+                        var t = Math.PI * 2;
+                        pts.push([x, base + off +
+                            18 * Math.sin(t * x / 150 + 1.1) +
+                            10 * Math.sin(t * x / 78 - 0.6) +
+                            6 * Math.sin(t * x / 39 + 2.0) +
+                            4 * Math.sin(t * x / 19 - 1.4)]);
+                    }
+                    var last = pts[pts.length - 1];
+                    var d = "M-30 -40 L" + last[0].toFixed(1) + " -40 L" + last[0].toFixed(1) + " " + last[1].toFixed(1);
+                    for (var i = pts.length - 1; i > 0; i--) {
+                        var mx = (pts[i][0] + pts[i - 1][0]) / 2;
+                        var my = (pts[i][1] + pts[i - 1][1]) / 2;
+                        d += "Q" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1);
+                    }
+                    d += "L-30 -40 Z";
+                    stack[s2].node.setAttribute("d", d);
+                }
+            }
+        };
+    }
 
-        var night = document.createElementNS(SVG_NS, "g");
-        night.setAttribute("clip-path", "url(#cg-night-clip)");
+    /* a few rules are written against the root element, so they would not reach
+       inside the copy; restate them against any themed ancestor */
+    function scopedThemeRules(theme) {
+        var out = "";
+        var needle = 'html[data-theme="' + theme + '"]';
+        var rootNeedle = ':root[data-theme="' + theme + '"]';
+        for (var i = 0; i < document.styleSheets.length; i++) {
+            var rules;
+            try { rules = document.styleSheets[i].cssRules; } catch (e) { continue; }
+            for (var j = 0; j < rules.length; j++) {
+                var sel = rules[j].selectorText;
+                if (!sel) { continue; }
+                if (sel.indexOf(needle) === -1 && sel.indexOf(rootNeedle) === -1) { continue; }
+                var scoped = sel.split(needle).join('[data-theme="' + theme + '"]')
+                                .split(rootNeedle).join('[data-theme="' + theme + '"]');
+                out += scoped + "{" + rules[j].style.cssText + "}";
+            }
+        }
+        return out;
+    }
 
-        /* deterministic scatter, restrained: texture, not decoration */
+    function nightLayer(W, H) {
+        var layer = document.createElement("div");
+        layer.className = "cg-night";
+        layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:5;";
         var seed = 20137;
         function rnd() {
             seed = (seed * 1103515245 + 12345) & 0x7fffffff;
             return seed / 0x7fffffff;
         }
-        var moonX = Math.round(W * 0.5);
-        var moonY = Math.round(H * 0.158);
-        var moonR = 11;
-        var stars = [];
+        var moonX = W * 0.5;
+        var moonY = H * 0.158;
         for (var i = 0; i < 30; i++) {
-            var sx = 8 + rnd() * (W - 16);
-            var sy = rnd() * H * 0.94;
-            if (Math.abs(sx - moonX) < 46 && Math.abs(sy - moonY) < 46) { continue; }
-            var star = document.createElementNS(SVG_NS, "circle");
-            star.setAttribute("cx", sx.toFixed(1));
-            star.setAttribute("cy", sy.toFixed(1));
-            star.setAttribute("r", (1 + rnd() * 1.5).toFixed(2));
-            star.setAttribute("fill", "#F2F5E9");
-            star.setAttribute("opacity", "0");
-            night.appendChild(star);
-            stars.push({ node: star, y: sy, max: 0.20 + rnd() * 0.26 });
+            var x = 8 + rnd() * (W - 16);
+            var y = rnd() * H * 0.94;
+            if (Math.abs(x - moonX) < 46 && Math.abs(y - moonY) < 46) { continue; }
+            var d = document.createElement("i");
+            var r = 1 + rnd() * 1.5;
+            d.style.cssText = "position:absolute;left:" + x.toFixed(1) + "px;top:" + y.toFixed(1) +
+                "px;width:" + (r * 2).toFixed(2) + "px;height:" + (r * 2).toFixed(2) +
+                "px;border-radius:50%;background:#F2F5E9;opacity:" + (0.20 + rnd() * 0.26).toFixed(2) + ";";
+            layer.appendChild(d);
+        }
+        var moon = document.createElement("i");
+        moon.style.cssText = "position:absolute;left:" + (moonX - 11) + "px;top:" + (moonY - 11) +
+            "px;width:22px;height:22px;border-radius:50%;opacity:.5;box-shadow:inset -4px 2px 0 0 #F2F5E9;";
+        layer.appendChild(moon);
+        return layer;
+    }
+
+    function themeWipe(from, to, setTheme) {
+        var W = innerWidth;
+        var H = innerHeight;
+        var rate = Number(window.cgWipeRate) > 0 ? Number(window.cgWipeRate) : 1;
+        var duration = 700 * rate;
+        if (window.cgWipeHold) { duration = Number(window.cgWipeHold); }
+
+        if (still() || !window.CSS || !CSS.supports("mask-image", "url(#x)")) {
+            setTheme(to);
+            return;
         }
 
-        var moon = document.createElementNS(SVG_NS, "circle");
-        moon.setAttribute("cx", moonX);
-        moon.setAttribute("cy", moonY);
-        moon.setAttribute("r", moonR);
-        moon.setAttribute("fill", "#F2F5E9");
-        moon.setAttribute("opacity", "0");
-        moon.setAttribute("mask", "url(#cg-moon-mask)");
-        var moonDisc = document.createElementNS(SVG_NS, "circle");
-        moonDisc.setAttribute("cx", moonX);
-        moonDisc.setAttribute("cy", moonY);
-        moonDisc.setAttribute("r", moonR);
-        moonDisc.setAttribute("fill", "white");
-        moonMask.appendChild(moonDisc);
-        var moonHole = document.createElementNS(SVG_NS, "circle");
-        moonHole.setAttribute("cx", moonX + 5.4);
-        moonHole.setAttribute("cy", moonY - 2.2);
-        moonHole.setAttribute("r", moonR - 1.4);
-        moonHole.setAttribute("fill", "black");
-        moonMask.appendChild(moonHole);
-        night.appendChild(moon);
-        svg.appendChild(night);
+        var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
 
-        document.body.appendChild(svg);
+        var patch = document.createElement("style");
+        patch.id = "cg-theme-scope";
+        patch.textContent = scopedThemeRules(to);
+        document.head.appendChild(patch);
 
-        function remove() {
-            svg.remove();
-            document.documentElement.classList.remove("cg-wiping");
+        /* The copy goes in a shadow root with the page's own stylesheets adopted
+           into it: inside there is no <html>, so rules written against the root
+           element cannot leak the outgoing theme into the copy, while rules
+           written against [data-theme] follow the copy's own attribute. */
+        var host = document.createElement("div");
+        host.className = "cg-night-copy";
+        host.setAttribute("aria-hidden", "true");
+        host.setAttribute("inert", "");
+        host.setAttribute("data-theme", to);
+        host.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;" +
+            "z-index:2147482900;mask-image:url(#cg-night-mask);mask-size:100% 100%;" +
+            "mask-position:0 0;mask-repeat:no-repeat;" +
+            "-webkit-mask-image:url(#cg-night-mask);-webkit-mask-size:100% 100%;" +
+            "-webkit-mask-position:0 0;-webkit-mask-repeat:no-repeat;";
+
+        var shadow = host.attachShadow({ mode: "open" });
+        var sheet = new CSSStyleSheet();
+        var css = "";
+        for (var si = 0; si < document.styleSheets.length; si++) {
+            try {
+                var rs = document.styleSheets[si].cssRules;
+                for (var ri = 0; ri < rs.length; ri++) { css += rs[ri].cssText + "\n"; }
+            } catch (e) {}
+        }
+        sheet.replaceSync(css);
+        shadow.adoptedStyleSheets = [sheet];
+
+        /* custom properties inherit into a shadow tree from its host, but the
+           page's token blocks are written against [data-theme]; copy the whole
+           resolved token set onto the stage so the copy cannot miss one */
+        var probe = document.createElement("div");
+        probe.setAttribute("data-theme", to);
+        probe.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;";
+        document.body.appendChild(probe);
+        var pcs = getComputedStyle(probe);
+        var tokenCss = "";
+        for (var vi = 0; vi < pcs.length; vi++) {
+            var pname = pcs[vi];
+            if (pname.indexOf("--") === 0) { tokenCss += pname + ":" + pcs.getPropertyValue(pname) + ";"; }
+        }
+        probe.remove();
+
+        var stage = document.createElement("div");
+        stage.style.cssText = tokenCss + "position:relative;min-height:100%;background:var(--ref-page);";
+
+        var inner = document.createElement("div");
+        inner.style.cssText = "position:absolute;left:0;top:" + (-scrollY) + "px;width:100%;";
+
+        var copy = document.body.cloneNode(true);
+        copy.removeAttribute("id");
+        var ids = copy.querySelectorAll("[id]");
+        for (var i = 0; i < ids.length; i++) { ids[i].removeAttribute("id"); }
+
+        var oIn = document.body.querySelectorAll("input,textarea,select");
+        var cIn = copy.querySelectorAll("input,textarea,select");
+        for (var k = 0; k < oIn.length && k < cIn.length; k++) {
+            try {
+                if (oIn[k].tagName === "SELECT") { cIn[k].selectedIndex = oIn[k].selectedIndex; }
+                else if (oIn[k].type === "checkbox" || oIn[k].type === "radio") { cIn[k].checked = oIn[k].checked; }
+                else { cIn[k].value = oIn[k].value; }
+            } catch (_) {}
+        }
+        var oScroll = document.body.querySelectorAll("*");
+        var cScroll = copy.querySelectorAll("*");
+        for (var m = 0; m < oScroll.length && m < cScroll.length; m++) {
+            if (oScroll[m].scrollLeft) { cScroll[m].scrollLeft = oScroll[m].scrollLeft; }
+            if (oScroll[m].scrollTop) { cScroll[m].scrollTop = oScroll[m].scrollTop; }
         }
 
-        function edgeAt(x, base, phase) {
-            var t = Math.PI * 2;
-            return base +
-                18 * Math.sin(t * x / 150 + 1.1 + phase) +
-                10 * Math.sin(t * x / 78 - 0.6 - phase * 0.7) +
-                6 * Math.sin(t * x / 39 + 2.0 + phase * 1.3) +
-                4 * Math.sin(t * x / 19 - 1.4);
-        }
+        inner.appendChild(copy);
+        stage.appendChild(inner);
+        shadow.appendChild(stage);
+        document.body.appendChild(host);
+        var wrap = host;
 
-        function nightPath(base, phase) {
-            var pts = [];
-            for (var x = -30; x <= W + 30; x += 12) { pts.push([x, edgeAt(x, base, phase)]); }
-            var last = pts[pts.length - 1];
-            var d = "M-30 -40 L" + (W + 30) + " -40 L" + last[0].toFixed(1) + " " + last[1].toFixed(1);
-            for (var i = pts.length - 1; i > 0; i--) {
-                var mx = (pts[i][0] + pts[i - 1][0]) / 2;
-                var my = (pts[i][1] + pts[i - 1][1]) / 2;
-                d += "Q" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1);
-            }
-            d += "L-30 " + pts[0][1].toFixed(1) + " L-30 -40 Z";
-            return d;
-        }
-
+        var maskDef = nightMask(W, H);
         function paint(p) {
-            /* steady descent: the edge moves at one speed, no slow start */
-            var eased = 1 - Math.pow(1 - p, 1.15);
-            var base = TOP + (BOTTOM - TOP) * eased;
-            var phase = eased * 0.9;
-            var d = nightPath(base, phase);
-            holePath.setAttribute("d", d);
-            clipPath.setAttribute("d", d);
-            for (var i = 0; i < stars.length; i++) {
-                var st = stars[i];
-                var tp = (st.y - TOP) / (BOTTOM - TOP);
-                var a = (eased - tp) / 0.06;
-                a = a < 0 ? 0 : a > 1 ? 1 : a;
-                st.node.setAttribute("opacity", (st.max * a * a * (3 - 2 * a)).toFixed(3));
-            }
-            var ma = (eased - 0.02) / 0.10;
-            ma = ma < 0 ? 0 : ma > 1 ? 1 : ma;
-            moon.setAttribute("opacity", (0.5 * ma * ma * (3 - 2 * ma)).toFixed(3));
+            maskDef.paint(1.15 * H * p);
+        }
+        paint(0);
+
+        function teardown() {
+            wrap.remove();
+            maskDef.node.remove();
+            patch.remove();
+            var tail = nightLayer(W, H);
+            tail.style.position = "fixed";
+            tail.style.zIndex = "2147482900";
+            tail.style.opacity = "1";
+            document.body.appendChild(tail);
+            requestAnimationFrame(function () {
+                tail.style.transition = "opacity 380ms ease";
+                tail.style.opacity = "0";
+                setTimeout(function () { tail.remove(); }, 420);
+            });
         }
 
         if (typeof window.cgWipeFreeze === "number") {
             paint(window.cgWipeFreeze);
+            window.cgWipeSet = paint;
             return;
         }
 
         var start = null;
-        function step(now) {
-            if (start === null) { start = now; }
-            var p = Math.min(1, (now - start) / duration);
+        function step(ts) {
+            if (start === null) { start = ts; }
+            var p = Math.min(1, (ts - start) / duration);
             paint(p);
-            if (p < 1) { requestAnimationFrame(step); } else { remove(); }
+            if (p < 1) {
+                requestAnimationFrame(step);
+            } else {
+                setTheme(to);
+                teardown();
+            }
         }
         requestAnimationFrame(step);
     }
@@ -292,12 +348,26 @@
     function initWipe() {
         var toggle = document.getElementById("theme-toggle");
         if (!toggle) { return; }
-        toggle.addEventListener("click", function () {
-            if (still()) { return; }
-            themeWipe(toggle);
-        });
-    }
 
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            try { localStorage.setItem("theme", theme); } catch (_) {}
+            toggle.setAttribute("aria-pressed", theme === "dark");
+            toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+        }
+
+        /* caught on the way down so the page's own handler cannot flip the
+           theme while the copy is being made from it */
+        document.addEventListener("click", function (e) {
+            var hit = e.target && e.target.closest ? e.target.closest("#theme-toggle") : null;
+            if (!hit) { return; }
+            e.stopPropagation();
+            e.preventDefault();
+            var from = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            var to = from === "dark" ? "light" : "dark";
+            themeWipe(from, to, setTheme);
+        }, true);
+    }
 
     /* -----------------------------------------------------
        2. NUMBER ODOMETER
