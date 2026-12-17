@@ -2117,14 +2117,17 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
 :root[data-theme="dark"] body::before {
     background-image:
         var(--cg-grain-page),
+        radial-gradient(1.3px 1.3px at 24px 32px, rgba(255, 255, 255, 0.62) 45%, rgba(255, 255, 255, 0) 52%),
+        radial-gradient(1px 1px at 96px 148px, rgba(255, 255, 255, 0.40) 45%, rgba(255, 255, 255, 0) 52%),
+        radial-gradient(1.7px 1.7px at 178px 74px, rgba(255, 255, 255, 0.52) 45%, rgba(255, 255, 255, 0) 52%),
         linear-gradient(112deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 24%, rgba(255, 255, 255, 0) 42%),
         radial-gradient(76% 48% at 2% -4%, rgba(138, 170, 108, 0.42), rgba(138, 170, 108, 0) 72%),
         radial-gradient(58% 40% at 100% 18%, rgba(96, 128, 82, 0.36), rgba(96, 128, 82, 0) 74%),
         radial-gradient(84% 56% at 34% 60%, rgba(52, 104, 62, 0.55), rgba(52, 104, 62, 0) 76%),
         radial-gradient(66% 42% at 82% 96%, rgba(150, 128, 88, 0.24), rgba(150, 128, 88, 0) 78%),
         linear-gradient(180deg, #212719 0%, #1A1F18 58%, #10140E 100%);
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 210px 210px, 290px 290px, 380px 380px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
 }
 
 /* The comparison switch: the same page with the field taken away,
