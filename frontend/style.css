@@ -4695,9 +4695,15 @@ textarea:focus,
 
     }
 
+    /* A single scrolling row, one card at a time: 78% of the strip,
+       so the next card always peeks and the strip reads as depth
+       rather than as a grid. */
+
     .resource-carousel > .resource-card {
 
-        flex-basis: 236px;
+        flex-basis: 78%;
+
+        max-width: 78%;
 
     }
 
