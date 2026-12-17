@@ -102,13 +102,13 @@
     --cg-ring: rgba(46, 96, 56, 0.14);
 
     /* ---- Frost: translucent glass over the ambient wash ---- */
-    --cg-frost-bg: rgba(255, 255, 255, 0.26);
-    --cg-frost-bg-strong: rgba(255, 255, 255, 0.4);
+    --cg-frost-bg: rgba(255, 255, 255, 0.14);
+    --cg-frost-bg-strong: rgba(255, 255, 255, 0.30);
     --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-    --cg-frost-blur: blur(26px) saturate(185%);
+    --cg-frost-blur: blur(28px) saturate(170%);
     --cg-frost-solid: #FCFBF7;
-    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMScvPjwvZmVDb21wb25lbnRUcmFuc2Zlcj48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTI4JyBoZWlnaHQ9JzEyOCcgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+")
-    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDYnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==")
+    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTEnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDYnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-shelf-bg: rgba(250, 249, 245, 0.45);
 }
 
@@ -116,8 +116,8 @@
     /* The results shelf keeps the dark navbar fill, so the structural
        fix never lightens a dark surface. */
     --cg-shelf-bg: rgba(26, 31, 24, 0.55);
-    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTMnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
-    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMjQnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTcnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+    --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDYnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDgnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
 
     --cg-hairline: rgba(198, 216, 167, 0.12);
     --cg-hairline-strong: rgba(198, 216, 167, 0.2);
@@ -1275,33 +1275,12 @@ a:focus:not(:focus-visible) {
    something to pick up. Light only.
 ========================================================= */
 
+/* The page keeps only its base colour here. The field the glass
+   refracts is a fixed layer in section 24, so it stays put while
+   the page scrolls and every surface passes the same colour. */
 :root:not([data-theme="dark"]) body {
     background-color: #F1EFE8;
-    background-image:
-        var(--cg-grain-page),
-        radial-gradient(
-            620px 520px at 2% -6%,
-            rgba(168, 194, 146, 0.62),
-            rgba(168, 194, 146, 0) 68%
-        ),
-        radial-gradient(
-            560px 520px at 104% 14%,
-            rgba(214, 194, 162, 0.66),
-            rgba(214, 194, 162, 0) 66%
-        ),
-        radial-gradient(
-            680px 540px at 46% 58%,
-            rgba(158, 184, 142, 0.3),
-            rgba(158, 184, 142, 0) 70%
-        ),
-        radial-gradient(
-            620px 460px at 22% 104%,
-            rgba(230, 226, 214, 0.8),
-            rgba(230, 226, 214, 0) 70%
-        );
-    background-attachment: fixed;
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 128px 128px, auto, auto, auto, auto;
+    background-image: none;
 }
 
 
@@ -1439,7 +1418,7 @@ a:focus:not(:focus-visible) {
 :root[data-theme="dark"] .interview-modal-content,
 :root[data-theme="dark"] .ats-modal-content,
 :root[data-theme="dark"] .custom-select-options {
-    background-color: rgba(38, 44, 33, 0.42);
+    background-color: rgba(38, 44, 33, 0.30);
     -webkit-backdrop-filter: var(--cg-frost-blur);
     backdrop-filter: var(--cg-frost-blur);
     box-shadow: var(--cg-frost-edge), var(--cg-shadow-md);
@@ -1759,26 +1738,7 @@ a:focus:not(:focus-visible) {
    lowest values that still give the slab any depth. */
 :root[data-theme="dark"] body {
     background-color: var(--ref-page);
-    background-image:
-        var(--cg-grain-page),
-        radial-gradient(
-            620px 520px at 2% -6%,
-            rgba(150, 178, 126, 0.1),
-            rgba(150, 178, 126, 0) 68%
-        ),
-        radial-gradient(
-            560px 520px at 104% 12%,
-            rgba(96, 108, 84, 0.16),
-            rgba(96, 108, 84, 0) 66%
-        ),
-        radial-gradient(
-            680px 540px at 50% 96%,
-            rgba(10, 13, 9, 0.5),
-            rgba(10, 13, 9, 0) 72%
-        );
-    background-attachment: fixed;
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 128px 128px, auto, auto, auto;
+    background-image: none;
 }
 
 /* The results panel paints its own opaque gradient, which would
@@ -2107,3 +2067,197 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
 #subnav-keywords.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00yMC4yIDEyLjkgMTIuOSAyMC4yYTIgMiAwIDAgMS0yLjggMEwzIDEzLjFWNC4yaDguOWw4LjMgOC4zYS40LjQgMCAwIDEgMCAuNHonLz48Y2lyY2xlIGN4PSc4LjEnIGN5PSc4LjEnIHI9JzEuNScvPjwvc3ZnPg=="); }
 #subnav-resources.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J000IDUuNkEyLjYgMi42IDAgMCAxIDYuNiAzSDE5djE1LjRINi42QTIuNiAyLjYgMCAwIDAgNCAyMXonLz48cGF0aCBkPSdNNCA1LjZWMjEnLz48cGF0aCBkPSdNOC4yIDcuNmg3Jy8+PC9zdmc+"); }
 #subnav-ai-advice.active::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyNGRkZGRkYnIHN0cm9rZS13aWR0aD0nMS43JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J00xMiAzLjRsMiA0LjkgNC45IDItNC45IDItMiA0LjktMi00LjktNC45LTIgNC45LTJ6Jy8+PGNpcmNsZSBjeD0nMTguNCcgY3k9JzE3LjgnIHI9JzEuMicvPjwvc3ZnPg=="); }
+
+
+/* =========================================================
+   24. THE MATERIAL
+
+   Glass reads as glass when there is something behind it to
+   bend. Three things do that work, in this order: a field of
+   colour under the page, an edge that catches light, and a
+   sheen across the surface. Fill and blur are the last 20%.
+
+   The field is a fixed layer, not a body background, so it
+   never scrolls with the content: a card travelling down the
+   page passes over new colour and the glass changes with it.
+========================================================= */
+
+:root body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 260ms var(--cg-ease);
+}
+
+:root:not([data-theme="dark"]) body::before {
+    background-image:
+        var(--cg-grain-page),
+        linear-gradient(112deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 20%, rgba(255, 255, 255, 0) 36%),
+        radial-gradient(86% 58% at 0% 0%, rgba(142, 174, 112, 0.82), rgba(142, 174, 112, 0) 74%),
+        radial-gradient(62% 44% at 102% 12%, rgba(220, 186, 134, 0.68), rgba(220, 186, 134, 0) 74%),
+        radial-gradient(82% 54% at 30% 56%, rgba(116, 150, 100, 0.52), rgba(116, 150, 100, 0) 74%),
+        radial-gradient(66% 42% at 78% 94%, rgba(240, 230, 200, 0.85), rgba(240, 230, 200, 0) 76%),
+        linear-gradient(180deg, #F5F2E9 0%, #EBE6D9 58%, #E4DECD 100%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+:root[data-theme="dark"] body::before {
+    background-image:
+        var(--cg-grain-page),
+        linear-gradient(112deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 24%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(76% 48% at 2% -4%, rgba(138, 170, 108, 0.42), rgba(138, 170, 108, 0) 72%),
+        radial-gradient(58% 40% at 100% 18%, rgba(96, 128, 82, 0.36), rgba(96, 128, 82, 0) 74%),
+        radial-gradient(84% 56% at 34% 60%, rgba(52, 104, 62, 0.55), rgba(52, 104, 62, 0) 76%),
+        radial-gradient(66% 42% at 82% 96%, rgba(150, 128, 88, 0.24), rgba(150, 128, 88, 0) 78%),
+        linear-gradient(180deg, #212719 0%, #1A1F18 58%, #10140E 100%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* The comparison switch: the same page with the field taken away,
+   so the difference the field makes can be seen side by side. */
+html.cg-flat body::before {
+    opacity: 0;
+}
+
+/* ---------------------------------------------------------
+   The surface: grain, a sheen that catches light across the
+   panel, and a rim that runs bright at the top-left and dark at
+   the bottom-right. The rim is a real 1px border painted with a
+   gradient (border-box clip, padding-box for everything else),
+   so it survives the border radius and never covers the text.
+--------------------------------------------------------- */
+
+:root:not([data-theme="dark"]) {
+    --cg-glass-img:
+        var(--cg-grain),
+        linear-gradient(118deg, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0.46) 32%, rgba(255, 255, 255, 0.14) 43%, rgba(255, 255, 255, 0) 57%),
+        linear-gradient(143deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.62) 12%, rgba(120, 112, 88, 0.14) 46%, rgba(84, 76, 58, 0.26) 74%, rgba(52, 46, 34, 0.42) 100%);
+    --cg-glass-lift:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 0 1px rgba(66, 60, 46, 0.09),
+        0 1px 1px rgba(26, 28, 24, 0.03),
+        0 10px 22px -12px rgba(26, 28, 24, 0.16),
+        0 32px 64px -36px rgba(26, 28, 24, 0.22);
+}
+
+:root[data-theme="dark"] {
+    --cg-glass-img:
+        var(--cg-grain),
+        linear-gradient(118deg, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0.16) 32%, rgba(255, 255, 255, 0.05) 43%, rgba(255, 255, 255, 0) 57%),
+        linear-gradient(143deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.16) 16%, rgba(255, 255, 255, 0.04) 44%, rgba(0, 0, 0, 0.24) 72%, rgba(0, 0, 0, 0.52) 100%);
+    --cg-glass-lift:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 0 1px rgba(0, 0, 0, 0.45),
+        0 1px 1px rgba(0, 0, 0, 0.28),
+        0 12px 28px -14px rgba(0, 0, 0, 0.5),
+        0 36px 70px -40px rgba(0, 0, 0, 0.6);
+}
+
+:root:not([data-theme="dark"]) .analysis-card,
+:root:not([data-theme="dark"]) .dashboard-card,
+:root:not([data-theme="dark"]) .resume-list-panel,
+:root:not([data-theme="dark"]) .resume-editor-panel,
+:root:not([data-theme="dark"]) .pillar-card,
+:root:not([data-theme="dark"]) .profile-menu,
+:root:not([data-theme="dark"]) .interview-modal-content,
+:root:not([data-theme="dark"]) .ats-modal-content,
+:root:not([data-theme="dark"]) .custom-select-options,
+:root[data-theme="dark"] .analysis-card,
+:root[data-theme="dark"] .dashboard-card,
+:root[data-theme="dark"] .resume-list-panel,
+:root[data-theme="dark"] .resume-editor-panel,
+:root[data-theme="dark"] .pillar-card,
+:root[data-theme="dark"] .profile-menu,
+:root[data-theme="dark"] .interview-modal-content,
+:root[data-theme="dark"] .ats-modal-content,
+:root[data-theme="dark"] .custom-select-options {
+    background-image: var(--cg-glass-img);
+    background-origin: border-box;
+    background-clip: padding-box, padding-box, border-box;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    box-shadow: var(--cg-glass-lift);
+}
+
+/* The rail is glass too, docked at the edge: square where it
+   meets the screen, rim on the inner side only. */
+:root .analysis-subnav[data-layout="side"] .analysis-subnav-inner {
+    background-image: var(--cg-glass-img);
+    background-origin: border-box;
+    background-clip: padding-box, padding-box, border-box;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%;
+    border: 1px solid transparent;
+    border-left: none;
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    box-shadow: var(--cg-glass-lift);
+}
+
+/* The navbar has no radius and no room for a rim on all four
+   sides: it gets the sheen and a bright top edge instead. */
+:root:not([data-theme="dark"]) .navbar {
+    background-image:
+        var(--cg-grain),
+        linear-gradient(118deg, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0.26) 40%, rgba(255, 255, 255, 0) 58%);
+    background-origin: border-box;
+    background-clip: padding-box, padding-box;
+    background-repeat: repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 1px 0 rgba(26, 28, 24, 0.05),
+        0 14px 30px -20px rgba(26, 28, 24, 0.3);
+}
+
+:root[data-theme="dark"] .navbar {
+    background-image:
+        var(--cg-grain),
+        linear-gradient(118deg, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0.09) 40%, rgba(255, 255, 255, 0) 58%);
+    background-origin: border-box;
+    background-clip: padding-box, padding-box;
+    background-repeat: repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 1px 0 rgba(0, 0, 0, 0.4),
+        0 16px 34px -22px rgba(0, 0, 0, 0.7);
+}
+
+
+/* The hero card is the largest surface on the page, so it is the
+   one that has to read as glass first. Its own dot in the corner
+   (::after) is untouched: the material is background and border. */
+:root:not([data-theme="dark"]) .hero-content {
+    background-color: rgba(255, 252, 242, 0.22);
+    background-image: var(--cg-glass-img);
+    background-origin: border-box;
+    background-clip: padding-box, padding-box, border-box;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    box-shadow: var(--cg-glass-lift);
+}
+
+:root[data-theme="dark"] .hero-content {
+    background-color: rgba(40, 46, 35, 0.30);
+    background-image: var(--cg-glass-img);
+    background-origin: border-box;
+    background-clip: padding-box, padding-box, border-box;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-size: 128px 128px, 100% 100%, 100% 100%;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    box-shadow: var(--cg-glass-lift);
+}
