@@ -219,35 +219,47 @@
                 c.maskDef.paint(-40 + (1.15 * c.H + 40) * c.q);
             }
         },
-        rain: {
-            duration: 850,
-            night: true,
-            mask: "svg",
+        stars: {
+            duration: 900,
+            night: false,
+            mask: "css",
             ease: easeInOutSine,
             build: function (c) {
+                /* the sky comes out over the light page first, so the stars are
+                   ink on cream here rather than light on dark; they fade as the
+                   night closes in, leaving the page where the real theme is */
                 var layer = document.createElement("div");
-                layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden;";
-                var seed = 7717;
+                layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147482902;opacity:0;";
+                var seed = 40151;
                 function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
-                for (var i = 0; i < 54; i++) {
-                    var x = rnd() * c.W;
-                    var len = 16 + rnd() * 34;
-                    var w = 1 + rnd() * 0.8;
-                    var st = document.createElement("i");
-                    st.style.cssText = "position:absolute;left:" + x.toFixed(1) + "px;top:" + (rnd() * c.H - len).toFixed(1) +
-                        "px;width:" + w.toFixed(2) + "px;height:" + len.toFixed(1) + "px;border-radius:2px;" +
-                        "background:linear-gradient(to bottom,rgba(226,238,206,0),rgba(226,238,206,0.55));" +
-                        "opacity:" + (0.18 + rnd() * 0.4).toFixed(2) + ";";
-                    layer.appendChild(st);
+                for (var i = 0; i < 36; i++) {
+                    var x = 10 + rnd() * (c.W - 20);
+                    var y = rnd() * c.H * 0.96;
+                    var r = 1.1 + rnd() * 1.4;
+                    var d = document.createElement("i");
+                    d.style.cssText = "position:absolute;left:" + x.toFixed(1) + "px;top:" + y.toFixed(1) +
+                        "px;width:" + (r * 2).toFixed(2) + "px;height:" + (r * 2).toFixed(2) +
+                        "px;border-radius:50%;background:rgba(52,64,48,0.62);opacity:" + (0.35 + rnd() * 0.5).toFixed(2) + ";";
+                    layer.appendChild(d);
                 }
-                c.stage.appendChild(layer);
-                return { streaks: layer };
+                var moon = document.createElement("i");
+                moon.style.cssText = "position:absolute;left:" + (c.W * 0.5 - 10) + "px;top:" + (c.H * 0.145 - 10) +
+                    "px;width:20px;height:20px;border-radius:50%;opacity:.55;box-shadow:inset -4px 2px 0 0 rgba(52,64,48,0.62);";
+                layer.appendChild(moon);
+                document.body.appendChild(layer);
+                return { stars: layer };
             },
             apply: function (c) {
-                c.maskDef.paint(-70 + (1.22 * c.H + 70) * c.q);
-                var s = c.extras.streaks;
-                s.style.transform = "translate3d(0," + (c.q * c.H * 0.62).toFixed(1) + "px,0)";
-                s.style.opacity = Math.min(1, c.p * 5).toFixed(3);
+                var R = Math.hypot(c.W, c.H) * 0.62;
+                var inner = R * Math.pow(1 - c.q, 1.35);
+                var band = (80 + 80 * (1 - c.q)) * (1 - Math.pow(c.q, 3.2));
+                var m = "radial-gradient(circle " + R.toFixed(1) + "px at " + (c.W * 0.5).toFixed(1) + "px " + (c.H * 0.45).toFixed(1) +
+                    "px,rgba(0,0,0,0) 0px,rgba(0,0,0,0) " + inner.toFixed(1) + "px,#000 " + (inner + band).toFixed(1) + "px)";
+                c.host.style.maskImage = m;
+                c.host.style.webkitMaskImage = m;
+                var up = Math.min(1, c.p / 0.28);
+                var down = c.p > 0.66 ? 1 - (c.p - 0.66) / 0.3 : 1;
+                c.extras.stars.style.opacity = (Math.max(0, Math.min(up, down))).toFixed(3);
             }
         },
         fog: {
@@ -295,25 +307,14 @@
             night: true,
             mask: "css",
             ease: easeInOutCubic,
-            build: function (c) {
-                var ring = document.createElement("div");
-                ring.style.cssText = "position:fixed;border-radius:50%;pointer-events:none;z-index:2147482901;" +
-                    "box-shadow:0 0 60px 10px rgba(26,31,24,0.10);opacity:0;";
-                document.body.appendChild(ring);
-                return { ring: ring, cx: c.cx, cy: c.cy };
-            },
+            build: function (c) { return {}; },
             apply: function (c) {
-                var max = Math.hypot(c.W, c.H);
+                var max = Math.hypot(c.W, c.H) * 1.3;
                 var r = 12 + (max - 12) * c.q;
                 var m = "radial-gradient(circle " + r.toFixed(1) + "px at " + c.cx.toFixed(1) + "px " + c.cy.toFixed(1) +
                     "px,#000 0px,#000 " + (r - 70).toFixed(1) + "px,rgba(0,0,0,0) " + r.toFixed(1) + "px)";
                 c.host.style.maskImage = m;
                 c.host.style.webkitMaskImage = m;
-                var ring = c.extras.ring;
-                ring.style.left = (c.cx - r).toFixed(1) + "px";
-                ring.style.top = (c.cy - r).toFixed(1) + "px";
-                ring.style.width = ring.style.height = (r * 2).toFixed(1) + "px";
-                ring.style.opacity = (Math.sin(Math.PI * Math.min(1, c.p)) * 0.7).toFixed(3);
             }
         }
     };
@@ -466,6 +467,7 @@
             wrap.remove();
             if (maskDef) { maskDef.node.remove(); }
             if (extras.ring) { extras.ring.remove(); }
+            if (extras.stars) { extras.stars.remove(); }
             patch.remove();
             if (!arrival.night) { return; }
             var tail = nightLayer(W, H);
