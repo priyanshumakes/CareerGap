@@ -88,41 +88,19 @@
        ahead of it. The page underneath already carries the new theme,
        so surfaces and text invert as the edge passes them. */
     var SVG_NS = "http://www.w3.org/2000/svg";
-    var WIPE_REF = 260;
 
-    function blotPath(radius, seed) {
-        var points = 72;
-        var pts = [];
-        for (var i = 0; i < points; i++) {
-            var a = (i / points) * Math.PI * 2;
-            var wobble =
-                0.10 * Math.sin(a * 3 + seed) +
-                0.06 * Math.sin(a * 5 - seed * 1.7) +
-                0.035 * Math.sin(a * 8 + seed * 2.3);
-            var r = radius * (1 + wobble);
-            pts.push([Math.cos(a) * r, Math.sin(a) * r]);
-        }
-        /* quadratic through the midpoints keeps the edge round rather than
-           faceted once the blob is scaled up to the size of the page */
-        var mid = function (u, v) { return [((u[0] + v[0]) / 2).toFixed(1), ((u[1] + v[1]) / 2).toFixed(1)]; };
-        var start = mid(pts[points - 1], pts[0]);
-        var d = "M" + start[0] + " " + start[1];
-        for (var j = 0; j < points; j++) {
-            var end = mid(pts[j], pts[(j + 1) % points]);
-            d += "Q" + pts[j][0].toFixed(1) + " " + pts[j][1].toFixed(1) + " " + end[0] + " " + end[1];
-        }
-        return d + "Z";
-    }
-
+    /* night falls down the page: a full-width dark theme descends behind a
+       scalloped cloud edge, with a few stars and a small moon inside it */
     function themeWipe(trigger) {
-        var box = trigger.getBoundingClientRect();
-        var cx = box.left + box.width / 2;
-        var cy = box.top + box.height / 2;
+        var W = innerWidth;
+        var H = innerHeight;
         var dark = document.documentElement.getAttribute("data-theme") === "dark";
         var from = dark ? "#F5F2E9" : "#1A1F18";
-        var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 70;
         var rate = Number(window.cgWipeRate) > 0 ? Number(window.cgWipeRate) : 1;
-        var duration = 640 * rate;
+        var duration = 700 * rate;
+
+        var TOP = 0.012 * H;
+        var BOTTOM = 1.12 * H;
 
         document.documentElement.classList.add("cg-wiping");
 
@@ -133,62 +111,118 @@
 
         var defs = document.createElementNS(SVG_NS, "defs");
 
-        var filter = document.createElementNS(SVG_NS, "filter");
-        filter.setAttribute("id", "cg-blot-soft");
-        filter.setAttribute("x", "-40%");
-        filter.setAttribute("y", "-40%");
-        filter.setAttribute("width", "180%");
-        filter.setAttribute("height", "180%");
-        var blur = document.createElementNS(SVG_NS, "feGaussianBlur");
-        blur.setAttribute("stdDeviation", "7");
-        filter.appendChild(blur);
-
+        /* the sheet that still shows the old theme, eaten away from the top */
         var mask = document.createElementNS(SVG_NS, "mask");
-        mask.setAttribute("id", "cg-blot-mask");
+        mask.setAttribute("id", "cg-night-mask");
+        mask.setAttribute("maskUnits", "userSpaceOnUse");
+        mask.setAttribute("x", "0");
+        mask.setAttribute("y", "0");
+        mask.setAttribute("width", W);
+        mask.setAttribute("height", H);
         var keep = document.createElementNS(SVG_NS, "rect");
         keep.setAttribute("width", "100%");
         keep.setAttribute("height", "100%");
         keep.setAttribute("fill", "white");
-
-        /* everything inside is a hole: the blob, then the droplets */
-        var soft = document.createElementNS(SVG_NS, "g");
-        soft.setAttribute("filter", "url(#cg-blot-soft)");
-        soft.setAttribute("fill", "black");
-
-        var shape = document.createElementNS(SVG_NS, "path");
-        shape.setAttribute("d", blotPath(WIPE_REF, 1.3));
-        soft.appendChild(shape);
-
-        /* droplets sit just outside the blob and swell as the edge reaches
-           them, so the spread breaks up instead of reading as one ring */
-        var drops = [];
-        for (var i = 0; i < 9; i++) {
-            var c = document.createElementNS(SVG_NS, "circle");
-            var angle = (i / 9) * Math.PI * 2 + 0.7;
-            var dist = WIPE_REF * (1.04 + 0.16 * (((i * 53) % 10) / 10));
-            c.setAttribute("cx", (Math.cos(angle) * dist).toFixed(1));
-            c.setAttribute("cy", (Math.sin(angle) * dist).toFixed(1));
-            c.setAttribute("r", "0");
-            soft.appendChild(c);
-            drops.push({ node: c, size: 5 + ((i * 29) % 7), at: 0.10 + i * 0.085 });
-        }
-
-        var grow = document.createElementNS(SVG_NS, "g");
-        grow.setAttribute("transform", "translate(" + cx + " " + cy + ") scale(0.001)");
-        grow.appendChild(soft);
-
         mask.appendChild(keep);
-        mask.appendChild(grow);
+
+        var soft = document.createElementNS(SVG_NS, "g");
+        soft.setAttribute("filter", "url(#cg-cloud-soft)");
+        var holePath = document.createElementNS(SVG_NS, "path");
+        holePath.setAttribute("fill", "black");
+        soft.appendChild(holePath);
+        mask.appendChild(soft);
+
+        var filter = document.createElementNS(SVG_NS, "filter");
+        filter.setAttribute("id", "cg-cloud-soft");
+        filter.setAttribute("x", "-10%");
+        filter.setAttribute("y", "-10%");
+        filter.setAttribute("width", "120%");
+        filter.setAttribute("height", "120%");
+        var blur = document.createElementNS(SVG_NS, "feGaussianBlur");
+        blur.setAttribute("stdDeviation", "16");
+        filter.appendChild(blur);
+
+        /* everything that lives inside the dark: stars and a moon */
+        var clip = document.createElementNS(SVG_NS, "clipPath");
+        clip.setAttribute("id", "cg-night-clip");
+        clip.setAttribute("clipPathUnits", "userSpaceOnUse");
+        var clipPath = document.createElementNS(SVG_NS, "path");
+        clip.appendChild(clipPath);
+
+        var moonMask = document.createElementNS(SVG_NS, "mask");
+        moonMask.setAttribute("id", "cg-moon-mask");
+        moonMask.setAttribute("maskUnits", "userSpaceOnUse");
+        moonMask.setAttribute("x", "0");
+        moonMask.setAttribute("y", "0");
+        moonMask.setAttribute("width", W);
+        moonMask.setAttribute("height", H);
+        var mmBg = document.createElementNS(SVG_NS, "rect");
+        mmBg.setAttribute("width", "100%");
+        mmBg.setAttribute("height", "100%");
+        mmBg.setAttribute("fill", "black");
+        moonMask.appendChild(mmBg);
+
         defs.appendChild(filter);
         defs.appendChild(mask);
+        defs.appendChild(clip);
+        defs.appendChild(moonMask);
         svg.appendChild(defs);
 
         var sheet = document.createElementNS(SVG_NS, "rect");
         sheet.setAttribute("width", "100%");
         sheet.setAttribute("height", "100%");
         sheet.setAttribute("fill", from);
-        sheet.setAttribute("mask", "url(#cg-blot-mask)");
+        sheet.setAttribute("mask", "url(#cg-night-mask)");
         svg.appendChild(sheet);
+
+        var night = document.createElementNS(SVG_NS, "g");
+        night.setAttribute("clip-path", "url(#cg-night-clip)");
+
+        /* deterministic scatter, restrained: texture, not decoration */
+        var seed = 20137;
+        function rnd() {
+            seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+            return seed / 0x7fffffff;
+        }
+        var moonX = Math.round(W * 0.5);
+        var moonY = Math.round(H * 0.158);
+        var moonR = 11;
+        var stars = [];
+        for (var i = 0; i < 30; i++) {
+            var sx = 8 + rnd() * (W - 16);
+            var sy = rnd() * H * 0.94;
+            if (Math.abs(sx - moonX) < 46 && Math.abs(sy - moonY) < 46) { continue; }
+            var star = document.createElementNS(SVG_NS, "circle");
+            star.setAttribute("cx", sx.toFixed(1));
+            star.setAttribute("cy", sy.toFixed(1));
+            star.setAttribute("r", (1 + rnd() * 1.5).toFixed(2));
+            star.setAttribute("fill", "#F2F5E9");
+            star.setAttribute("opacity", "0");
+            night.appendChild(star);
+            stars.push({ node: star, y: sy, max: 0.20 + rnd() * 0.26 });
+        }
+
+        var moon = document.createElementNS(SVG_NS, "circle");
+        moon.setAttribute("cx", moonX);
+        moon.setAttribute("cy", moonY);
+        moon.setAttribute("r", moonR);
+        moon.setAttribute("fill", "#F2F5E9");
+        moon.setAttribute("opacity", "0");
+        moon.setAttribute("mask", "url(#cg-moon-mask)");
+        var moonDisc = document.createElementNS(SVG_NS, "circle");
+        moonDisc.setAttribute("cx", moonX);
+        moonDisc.setAttribute("cy", moonY);
+        moonDisc.setAttribute("r", moonR);
+        moonDisc.setAttribute("fill", "white");
+        moonMask.appendChild(moonDisc);
+        var moonHole = document.createElementNS(SVG_NS, "circle");
+        moonHole.setAttribute("cx", moonX + 5.4);
+        moonHole.setAttribute("cy", moonY - 2.2);
+        moonHole.setAttribute("r", moonR - 1.4);
+        moonHole.setAttribute("fill", "black");
+        moonMask.appendChild(moonHole);
+        night.appendChild(moon);
+        svg.appendChild(night);
 
         document.body.appendChild(svg);
 
@@ -197,24 +231,47 @@
             document.documentElement.classList.remove("cg-wiping");
         }
 
-        function paint(p) {
-            /* constant travel with a gentle start and settle: the boundary
-               advances at a steady, legible speed instead of snapping out */
-            var eased = p * p * (3 - 2 * p);
-            var k = Math.max(0.001, (far / WIPE_REF) * eased);
-            var turn = -14 + 34 * eased;
-            grow.setAttribute("transform",
-                "translate(" + cx + " " + cy + ") rotate(" + turn.toFixed(2) + ") scale(" + k.toFixed(4) + ")");
-            /* the blur lives inside the scaled group, so divide it back out to
-               keep a constant on-screen softness of about 4px */
-            blur.setAttribute("stdDeviation", Math.min(60, 4 / k).toFixed(2));
-            for (var d = 0; d < drops.length; d++) {
-                var drop = drops[d];
-                var t = (p - drop.at) / 0.34;
-                t = t < 0 ? 0 : t > 1 ? 1 : t;
-                var swell = t * t * (3 - 2 * t);
-                drop.node.setAttribute("r", (drop.size * swell).toFixed(2));
+        function edgeAt(x, base, phase) {
+            var t = Math.PI * 2;
+            return base +
+                18 * Math.sin(t * x / 150 + 1.1 + phase) +
+                10 * Math.sin(t * x / 78 - 0.6 - phase * 0.7) +
+                6 * Math.sin(t * x / 39 + 2.0 + phase * 1.3) +
+                4 * Math.sin(t * x / 19 - 1.4);
+        }
+
+        function nightPath(base, phase) {
+            var pts = [];
+            for (var x = -30; x <= W + 30; x += 12) { pts.push([x, edgeAt(x, base, phase)]); }
+            var last = pts[pts.length - 1];
+            var d = "M-30 -40 L" + (W + 30) + " -40 L" + last[0].toFixed(1) + " " + last[1].toFixed(1);
+            for (var i = pts.length - 1; i > 0; i--) {
+                var mx = (pts[i][0] + pts[i - 1][0]) / 2;
+                var my = (pts[i][1] + pts[i - 1][1]) / 2;
+                d += "Q" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1);
             }
+            d += "L-30 " + pts[0][1].toFixed(1) + " L-30 -40 Z";
+            return d;
+        }
+
+        function paint(p) {
+            /* steady descent: the edge moves at one speed, no slow start */
+            var eased = 1 - Math.pow(1 - p, 1.15);
+            var base = TOP + (BOTTOM - TOP) * eased;
+            var phase = eased * 0.9;
+            var d = nightPath(base, phase);
+            holePath.setAttribute("d", d);
+            clipPath.setAttribute("d", d);
+            for (var i = 0; i < stars.length; i++) {
+                var st = stars[i];
+                var tp = (st.y - TOP) / (BOTTOM - TOP);
+                var a = (eased - tp) / 0.06;
+                a = a < 0 ? 0 : a > 1 ? 1 : a;
+                st.node.setAttribute("opacity", (st.max * a * a * (3 - 2 * a)).toFixed(3));
+            }
+            var ma = (eased - 0.02) / 0.10;
+            ma = ma < 0 ? 0 : ma > 1 ? 1 : ma;
+            moon.setAttribute("opacity", (0.5 * ma * ma * (3 - 2 * ma)).toFixed(3));
         }
 
         if (typeof window.cgWipeFreeze === "number") {
@@ -229,13 +286,6 @@
             paint(p);
             if (p < 1) { requestAnimationFrame(step); } else { remove(); }
         }
-        drops.forEach(function (d) {
-            var anim = d.node.animate(
-                [{ r: "0px" }, { r: d.size + "px" }],
-                { duration: 220 * rate, delay: duration * d.delay, easing: EASE, fill: "forwards" }
-            );
-            anim.onfinish = function () { d.node.style.r = d.size + "px"; };
-        });
         requestAnimationFrame(step);
     }
 
