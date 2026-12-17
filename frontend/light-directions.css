@@ -1,129 +1,169 @@
 /* =========================================================
-   LIGHT MODE DIRECTIONS
-   Three surface-and-depth directions for the light theme.
-   Same glass, same layout, same type: only the ground, the
-   ink, the hairlines and the elevation change. Selected by
-   data-light-dir on <html>; nothing here touches dark mode.
+   LIGHT MODE DIRECTIONS, SECOND ROUND
+   Three structural directions, not three tints. Selected by
+   data-light-dir on <html>. Dark mode is never touched: every
+   block is scoped to :not([data-theme="dark"]).
 ========================================================= */
 
-/* ---------- A. NEUTRAL: cool near-white, shadows do the work ---------- */
-:root[data-light-dir="neutral"]:not([data-theme="dark"]) {
-    --ref-page: #FAFBFD;
+/* ---------- 1. PLAIN: no ornament at all ---------- */
+/* Flat near-white ground, flat white cards, a crisp hairline, no grain,
+   no wash, no gradient inside the surface, almost no shadow. Colour only
+   in the small marks. This is the reel's own register. */
+:root[data-light-dir="plain"]:not([data-theme="dark"]) {
+    --ref-page: #FCFCFC;
     --cream: #FFFFFF;
     --white: #FFFFFF;
-    --olive: #414A56;
-    --olive-dark: #131820;
-    --olive-soft: #5C6673;
-    --border: rgba(18, 26, 36, 0.08);
-    --shadow-soft: 0 1px 2px rgba(16, 24, 34, 0.05), 0 10px 28px rgba(16, 24, 34, 0.07);
-    --shadow-pop: 0 2px 4px rgba(16, 24, 34, 0.06), 0 18px 40px rgba(16, 24, 34, 0.10);
-    --navbar-bg: rgba(255, 255, 255, 0.62);
-    --cg-hairline: rgba(18, 26, 36, 0.08);
-    --cg-hairline-strong: rgba(18, 26, 36, 0.14);
-    --cg-shadow-xs: 0 1px 2px rgba(16, 24, 34, 0.05);
-    --cg-shadow-sm: 0 1px 2px rgba(16, 24, 34, 0.05), 0 2px 8px rgba(16, 24, 34, 0.06);
-    --cg-shadow-md: 0 1px 2px rgba(16, 24, 34, 0.05), 0 6px 16px rgba(16, 24, 34, 0.07), 0 16px 36px rgba(16, 24, 34, 0.08);
-    --cg-shadow-lg: 0 2px 4px rgba(16, 24, 34, 0.05), 0 10px 24px rgba(16, 24, 34, 0.07), 0 28px 56px rgba(16, 24, 34, 0.09);
-    --cg-input-bg: rgba(18, 26, 36, 0.035);
-    --cg-surface-2: rgba(18, 26, 36, 0.04);
+    --olive: #3A3A3A;
+    --olive-dark: #111111;
+    --olive-soft: #6E6E6E;
+    --border: #E7E7E7;
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-pop: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --navbar-bg: rgba(255, 255, 255, 0.86);
+    --cg-hairline: #E7E7E7;
+    --cg-hairline-strong: #DCDCDC;
+    --cg-shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.03);
+    --cg-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --cg-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --cg-shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.05);
+    --cg-input-bg: #FFFFFF;
+    --cg-surface-2: #F6F6F6;
+    --cg-grain-page: none;
+    --cg-grain: none;
+    --cg-frost-bg: rgba(255, 255, 255, 0.92);
+    --cg-frost-bg-strong: #FFFFFF;
     --cg-frost-solid: #FFFFFF;
-    --cg-shelf-bg: rgba(255, 255, 255, 0.55);
-    --cg-toast-bg: rgba(255, 255, 255, 0.95);
+    --cg-frost-blur: blur(20px) saturate(100%);
+    --cg-frost-edge: inset 0 0 0 1px #E7E7E7;
+    --cg-glass-img: none;
+    --cg-glass-lift: 0 0 0 1px #E7E7E7;
+    --cg-shelf-bg: #FFFFFF;
+    --cg-toast-bg: #FFFFFF;
+}
+:root[data-light-dir="plain"]:not([data-theme="dark"]) body {
+    background-color: #FCFCFC;
+}
+:root[data-light-dir="plain"]:not([data-theme="dark"]) body::before {
+    opacity: 0;
 }
 
-:root[data-light-dir="neutral"]:not([data-theme="dark"]) body {
-    background-color: #FAFBFD;
-}
-
-:root[data-light-dir="neutral"]:not([data-theme="dark"]) body::before {
-    background-image:
-        var(--cg-grain-page),
-        linear-gradient(112deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 24%, rgba(255, 255, 255, 0) 40%),
-        radial-gradient(80% 54% at 0% 0%, rgba(208, 220, 236, 0.42), rgba(208, 220, 236, 0) 72%),
-        radial-gradient(64% 44% at 102% 14%, rgba(226, 234, 244, 0.55), rgba(226, 234, 244, 0) 74%),
-        radial-gradient(70% 46% at 80% 96%, rgba(214, 224, 234, 0.55), rgba(214, 224, 234, 0) 76%),
-        linear-gradient(180deg, #FDFDFE 0%, #F8FAFC 56%, #F2F5F9 100%);
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-}
-
-/* ---------- B. PAPER: warm but clean, depth from layered surfaces ---------- */
-:root[data-light-dir="paper"]:not([data-theme="dark"]) {
-    --ref-page: #FBFAF7;
+/* ---------- 2. CLEAR: the glass, but with nothing under it ---------- */
+/* Same frost material, on a neutral ground with no grain field and no
+   colour wash. Surfaces read as clear white glass over light. */
+:root[data-light-dir="clear"]:not([data-theme="dark"]) {
+    --ref-page: #F5F7F9;
     --cream: #FFFFFF;
     --white: #FFFFFF;
-    --olive: #47433C;
-    --olive-dark: #191815;
-    --olive-soft: #6B665E;
-    --border: rgba(26, 23, 18, 0.075);
-    --shadow-soft: 0 1px 2px rgba(30, 26, 20, 0.05), 0 8px 24px rgba(30, 26, 20, 0.06);
-    --shadow-pop: 0 2px 4px rgba(30, 26, 20, 0.06), 0 16px 36px rgba(30, 26, 20, 0.09);
-    --navbar-bg: rgba(252, 251, 248, 0.64);
-    --cg-hairline: rgba(26, 23, 18, 0.075);
-    --cg-hairline-strong: rgba(26, 23, 18, 0.13);
-    --cg-shadow-xs: 0 1px 2px rgba(30, 26, 20, 0.05);
-    --cg-shadow-sm: 0 1px 2px rgba(30, 26, 20, 0.05), 0 2px 8px rgba(30, 26, 20, 0.05);
-    --cg-shadow-md: 0 1px 2px rgba(30, 26, 20, 0.05), 0 6px 16px rgba(30, 26, 20, 0.06), 0 14px 32px rgba(30, 26, 20, 0.07);
-    --cg-shadow-lg: 0 2px 4px rgba(30, 26, 20, 0.05), 0 10px 22px rgba(30, 26, 20, 0.06), 0 26px 52px rgba(30, 26, 20, 0.08);
-    --cg-input-bg: rgba(26, 23, 18, 0.03);
-    --cg-surface-2: rgba(26, 23, 18, 0.035);
+    --olive: #3D454F;
+    --olive-dark: #14181D;
+    --olive-soft: #5E6771;
+    --border: rgba(16, 22, 28, 0.09);
+    --shadow-soft: 0 1px 2px rgba(16, 22, 28, 0.05), 0 10px 26px rgba(16, 22, 28, 0.07);
+    --shadow-pop: 0 2px 4px rgba(16, 22, 28, 0.06), 0 18px 40px rgba(16, 22, 28, 0.10);
+    --navbar-bg: rgba(255, 255, 255, 0.70);
+    --cg-hairline: rgba(16, 22, 28, 0.09);
+    --cg-hairline-strong: rgba(16, 22, 28, 0.15);
+    --cg-shadow-xs: 0 1px 2px rgba(16, 22, 28, 0.05);
+    --cg-shadow-sm: 0 1px 2px rgba(16, 22, 28, 0.05), 0 3px 10px rgba(16, 22, 28, 0.06);
+    --cg-shadow-md: 0 1px 2px rgba(16, 22, 28, 0.05), 0 8px 20px rgba(16, 22, 28, 0.07), 0 20px 44px rgba(16, 22, 28, 0.08);
+    --cg-shadow-lg: 0 2px 4px rgba(16, 22, 28, 0.05), 0 12px 28px rgba(16, 22, 28, 0.07), 0 30px 60px rgba(16, 22, 28, 0.09);
+    --cg-input-bg: rgba(255, 255, 255, 0.7);
+    --cg-surface-2: rgba(16, 22, 28, 0.03);
+    --cg-grain-page: none;
+    --cg-grain: none;
+    --cg-frost-bg: rgba(255, 255, 255, 0.52);
+    --cg-frost-bg-strong: rgba(255, 255, 255, 0.72);
     --cg-frost-solid: #FFFFFF;
-    --cg-shelf-bg: rgba(255, 255, 255, 0.52);
-    --cg-toast-bg: rgba(255, 255, 255, 0.95);
+    --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --cg-glass-img:
+        linear-gradient(118deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.42) 34%, rgba(255, 255, 255, 0.10) 44%, rgba(255, 255, 255, 0) 58%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 18%, rgba(255, 255, 255, 0.28) 60%, rgba(255, 255, 255, 0.34) 100%);
+    --cg-glass-lift:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 0 0 1px rgba(16, 22, 28, 0.07),
+        0 1px 1px rgba(16, 22, 28, 0.03),
+        0 12px 26px -14px rgba(16, 22, 28, 0.16),
+        0 34px 68px -38px rgba(16, 22, 28, 0.20);
+    --cg-shelf-bg: rgba(255, 255, 255, 0.6);
+    --cg-toast-bg: rgba(255, 255, 255, 0.96);
+}
+:root[data-light-dir="clear"]:not([data-theme="dark"]) body {
+    background-color: #F5F7F9;
+}
+:root[data-light-dir="clear"]:not([data-theme="dark"]) body::before {
+    background-image: linear-gradient(180deg, #FBFCFD 0%, #F5F7F9 60%, #EFF2F5 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
 }
 
-:root[data-light-dir="paper"]:not([data-theme="dark"]) body {
-    background-color: #FBFAF7;
-}
-
-:root[data-light-dir="paper"]:not([data-theme="dark"]) body::before {
-    background-image:
-        var(--cg-grain-page),
-        linear-gradient(112deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.14) 22%, rgba(255, 255, 255, 0) 38%),
-        radial-gradient(76% 50% at 0% 0%, rgba(244, 240, 232, 0.75), rgba(244, 240, 232, 0) 72%),
-        radial-gradient(60% 42% at 100% 12%, rgba(250, 247, 240, 0.8), rgba(250, 247, 240, 0) 74%),
-        radial-gradient(66% 44% at 78% 96%, rgba(240, 235, 225, 0.55), rgba(240, 235, 225, 0) 76%),
-        linear-gradient(180deg, #FDFCFA 0%, #F9F7F3 58%, #F4F2ED 100%);
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-}
-
-/* ---------- C. ELEVATED: recessed ground, surfaces that lift ---------- */
-:root[data-light-dir="elevate"]:not([data-theme="dark"]) {
-    --ref-page: #E2E5E3;
-    --cream: #F5F6F4;
+/* ---------- 3. ROOM: flat ground, cards carry all the depth ---------- */
+/* The ground is one flat tone with nothing on it. Every card is a white
+   object with a real shadow, there is more air between blocks, and the
+   type scale is larger, so the page reads designed rather than filled. */
+:root[data-light-dir="room"]:not([data-theme="dark"]) {
+    --ref-page: #F1F2F3;
+    --cream: #FFFFFF;
     --white: #FFFFFF;
-    --olive: #3C423F;
-    --olive-dark: #0F1311;
-    --olive-soft: #59615D;
-    --border: rgba(14, 20, 17, 0.06);
-    --shadow-soft: 0 1px 2px rgba(14, 20, 17, 0.07), 0 12px 32px rgba(14, 20, 17, 0.12);
-    --shadow-pop: 0 2px 6px rgba(14, 20, 17, 0.09), 0 22px 48px rgba(14, 20, 17, 0.16);
-    --navbar-bg: rgba(255, 255, 255, 0.74);
-    --cg-hairline: rgba(14, 20, 17, 0.06);
-    --cg-hairline-strong: rgba(14, 20, 17, 0.11);
-    --cg-shadow-xs: 0 1px 2px rgba(14, 20, 17, 0.07);
-    --cg-shadow-sm: 0 1px 2px rgba(14, 20, 17, 0.07), 0 3px 10px rgba(14, 20, 17, 0.08);
-    --cg-shadow-md: 0 1px 2px rgba(14, 20, 17, 0.07), 0 8px 20px rgba(14, 20, 17, 0.10), 0 18px 40px rgba(14, 20, 17, 0.12);
-    --cg-shadow-lg: 0 2px 6px rgba(14, 20, 17, 0.08), 0 14px 30px rgba(14, 20, 17, 0.12), 0 32px 64px rgba(14, 20, 17, 0.16);
-    --cg-input-bg: rgba(14, 20, 17, 0.045);
-    --cg-surface-2: rgba(14, 20, 17, 0.05);
+    --olive: #3B403F;
+    --olive-dark: #101413;
+    --olive-soft: #5C625F;
+    --border: rgba(12, 18, 16, 0.07);
+    --shadow-soft: 0 1px 2px rgba(12, 18, 16, 0.06), 0 14px 34px rgba(12, 18, 16, 0.10);
+    --shadow-pop: 0 2px 6px rgba(12, 18, 16, 0.08), 0 24px 52px rgba(12, 18, 16, 0.14);
+    --navbar-bg: rgba(255, 255, 255, 0.82);
+    --cg-hairline: rgba(12, 18, 16, 0.07);
+    --cg-hairline-strong: rgba(12, 18, 16, 0.12);
+    --cg-shadow-xs: 0 1px 2px rgba(12, 18, 16, 0.06);
+    --cg-shadow-sm: 0 1px 2px rgba(12, 18, 16, 0.06), 0 4px 12px rgba(12, 18, 16, 0.07);
+    --cg-shadow-md: 0 1px 2px rgba(12, 18, 16, 0.06), 0 10px 24px rgba(12, 18, 16, 0.09), 0 22px 48px rgba(12, 18, 16, 0.10);
+    --cg-shadow-lg: 0 2px 6px rgba(12, 18, 16, 0.07), 0 16px 36px rgba(12, 18, 16, 0.11), 0 36px 72px rgba(12, 18, 16, 0.14);
+    --cg-input-bg: #FFFFFF;
+    --cg-surface-2: rgba(12, 18, 16, 0.04);
+    --cg-grain-page: none;
+    --cg-grain: none;
+    --cg-frost-bg: #FFFFFF;
+    --cg-frost-bg-strong: #FFFFFF;
     --cg-frost-solid: #FFFFFF;
-    --cg-shelf-bg: rgba(255, 255, 255, 0.62);
-    --cg-toast-bg: rgba(255, 255, 255, 0.97);
+    --cg-frost-edge: inset 0 1px 0 #FFFFFF;
+    --cg-glass-img: none;
+    --cg-glass-lift:
+        0 1px 2px rgba(12, 18, 16, 0.06),
+        0 14px 34px -16px rgba(12, 18, 16, 0.16),
+        0 36px 72px -40px rgba(12, 18, 16, 0.20);
+    --cg-shelf-bg: #FFFFFF;
+    --cg-toast-bg: #FFFFFF;
 }
-
-:root[data-light-dir="elevate"]:not([data-theme="dark"]) body {
-    background-color: #E2E5E3;
+:root[data-light-dir="room"]:not([data-theme="dark"]) body {
+    background-color: #F1F2F3;
 }
-
-:root[data-light-dir="elevate"]:not([data-theme="dark"]) body::before {
-    background-image:
-        var(--cg-grain-page),
-        linear-gradient(112deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.10) 26%, rgba(255, 255, 255, 0) 44%),
-        radial-gradient(90% 60% at 50% -10%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
-        radial-gradient(80% 50% at 96% 100%, rgba(214, 218, 216, 0.6), rgba(214, 218, 216, 0) 76%),
-        linear-gradient(180deg, #EAECEA 0%, #E2E5E3 58%, #D9DDDA 100%);
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+:root[data-light-dir="room"]:not([data-theme="dark"]) body::before {
+    opacity: 0;
+}
+/* structure: more air, bigger type, cards as objects */
+:root[data-light-dir="room"]:not([data-theme="dark"]) .section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+}
+:root[data-light-dir="room"]:not([data-theme="dark"]) .pillar-card,
+:root[data-light-dir="room"]:not([data-theme="dark"]) .analysis-card,
+:root[data-light-dir="room"]:not([data-theme="dark"]) .dashboard-card {
+    padding: 32px;
+    border: none;
+    border-radius: 22px;
+}
+:root[data-light-dir="room"]:not([data-theme="dark"]) .hero h1,
+:root[data-light-dir="room"]:not([data-theme="dark"]) h1 {
+    font-size: 3.6rem;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+}
+:root[data-light-dir="room"]:not([data-theme="dark"]) .section-heading h2,
+:root[data-light-dir="room"]:not([data-theme="dark"]) h2 {
+    font-size: 2.35rem;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+:root[data-light-dir="room"]:not([data-theme="dark"]) .hero-description,
+:root[data-light-dir="room"]:not([data-theme="dark"]) p {
+    line-height: 1.65;
 }
