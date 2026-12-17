@@ -28,6 +28,46 @@
     }
 
     /* -----------------------------------------------------
+       SELECTION LOCK
+
+       A drag across text is also a text selection, so a drag
+       that lifts a card would smear a blue highlight over the
+       panel behind it. The lock is scoped to the gesture: it
+       goes on when the gesture becomes a drag or a swipe, and
+       comes off the moment the finger lifts. A plain tap never
+       touches it, so selecting and copying text still works.
+    ----------------------------------------------------- */
+
+    var lockDepth = 0;
+
+    function lockSelection() {
+        lockDepth += 1;
+        document.documentElement.classList.add("cg-drag-lock");
+        var selection = window.getSelection();
+        if (selection && selection.removeAllRanges) {
+            selection.removeAllRanges();
+        }
+    }
+
+    function unlockSelection() {
+        lockDepth = Math.max(0, lockDepth - 1);
+        if (!lockDepth) {
+            document.documentElement.classList.remove("cg-drag-lock");
+        }
+    }
+
+    /* The browser's own text drag would start before the pointer
+       moves far enough for us to notice; kill it while a gesture
+       of ours is live. */
+    document.addEventListener(
+        "dragstart",
+        function (event) {
+            if (lockDepth) { event.preventDefault(); }
+        },
+        true
+    );
+
+    /* -----------------------------------------------------
        1. DARK MODE WIPE
        The new theme opens from the control that was pressed
        instead of swapping everywhere at once. The old theme
@@ -197,6 +237,7 @@
                     if (!lifted && Math.hypot(dx, dy) > 6) {
                         lifted = true;
                         card.classList.add("cg-lifting");
+                        lockSelection();
                         try { card.setPointerCapture(id); } catch (_) {}
                     }
                     if (!lifted) { return; }
@@ -212,6 +253,7 @@
                     if (!lifted) { return; }
 
                     card.classList.remove("cg-lifting");
+                    unlockSelection();
                     var anim = card.animate(
                         [
                             { transform: card.style.transform },
@@ -354,6 +396,7 @@
                     if (decided === null) {
                         if (Math.abs(dx) < 8) { return; }
                         decided = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+                        if (decided === "x") { lockSelection(); }
                     }
                     if (decided !== "x") { return; }
 
@@ -368,6 +411,7 @@
                     document.removeEventListener("pointerup", up);
                     document.removeEventListener("pointercancel", up);
                     if (decided !== "x") { return; }
+                    unlockSelection();
 
                     var current = parseFloat((row.style.transform.match(/-?[\d.]+/) || [0])[0]) || 0;
                     var shouldOpen = current < -REVEAL / 2;

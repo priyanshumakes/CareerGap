@@ -2391,3 +2391,24 @@ html.cg-flat body::before {
     background-color: rgba(38, 44, 33, 0.94);
     color: #F8F4E2;
 }
+
+/* 4b. A drag must not paint a text selection across the panel
+   behind it. The lock only exists while a gesture is a drag or a
+   swipe, so tapping and copying text still behaves normally. */
+html.cg-drag-lock,
+html.cg-drag-lock * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none;
+}
+
+html.cg-drag-lock .cg-lifting {
+    cursor: grabbing;
+}
+
+/* The rail is a control, not copy: its labels never select. */
+.analysis-subnav,
+.analysis-subnav * {
+    -webkit-user-select: none;
+    user-select: none;
+}
