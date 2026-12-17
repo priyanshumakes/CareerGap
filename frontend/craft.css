@@ -2145,7 +2145,7 @@ html.cg-flat body::before {
     --cg-glass-img:
         var(--cg-grain),
         linear-gradient(118deg, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0.46) 32%, rgba(255, 255, 255, 0.14) 43%, rgba(255, 255, 255, 0) 57%),
-        linear-gradient(143deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.62) 12%, rgba(120, 112, 88, 0.14) 46%, rgba(84, 76, 58, 0.26) 74%, rgba(52, 46, 34, 0.42) 100%);
+        linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.58) 14%, rgba(28, 32, 28, 0.025) 54%, rgba(28, 32, 28, 0.055) 100%);
     --cg-glass-lift:
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
         0 0 0 1px rgba(66, 60, 46, 0.09),
