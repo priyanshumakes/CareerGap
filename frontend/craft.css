@@ -2261,3 +2261,133 @@ html.cg-flat body::before {
     backdrop-filter: var(--cg-frost-blur);
     box-shadow: var(--cg-glass-lift);
 }
+
+
+/* =========================================================
+   25. MOTION LAYER
+
+   Ten transitions from the reference reel, each one bound to
+   a state the page already has. Durations live in craft-motion.js:
+   140-200ms for anything a finger triggers, 340ms for the one
+   full-surface change (the theme wipe).
+========================================================= */
+
+/* 1. The theme wipe sheet: the old theme with a hole that opens
+   from the control that was pressed. */
+.cg-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    will-change: mask-size, opacity;
+}
+
+/* 2. Odometer: one clipped column per digit, the strip rolls. */
+.cg-od-col {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+    line-height: 1;
+    vertical-align: baseline;
+}
+
+.cg-od-strip {
+    display: block;
+}
+
+.cg-od-d {
+    display: block;
+    height: 1em;
+    line-height: 1;
+}
+
+.cg-od-stop {
+    display: inline;
+}
+
+.cg-od-target {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* 4. Drag lift. */
+.cg-lifting {
+    position: relative;
+    z-index: 6;
+    cursor: grabbing;
+    will-change: transform;
+    box-shadow:
+        0 1px 1px rgba(26, 28, 24, 0.05),
+        0 18px 40px -18px rgba(26, 28, 24, 0.32) !important;
+}
+
+:root[data-theme="dark"] .cg-lifting {
+    box-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.4),
+        0 20px 44px -18px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* 6. Toast stack. */
+.cg-toasts {
+    position: fixed;
+    top: calc(var(--navbar-offset, 84px) + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147482000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(340px, calc(100vw - 100px));
+    pointer-events: none;
+}
+
+.cg-toast {
+    background-color: rgba(250, 249, 245, 0.94);
+    background-image: var(--cg-grain);
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    -webkit-backdrop-filter: var(--cg-frost-blur);
+    backdrop-filter: var(--cg-frost-blur);
+    border: 1px solid var(--cg-hairline);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--olive-dark);
+    text-align: center;
+    box-shadow: var(--cg-glass-lift);
+}
+
+/* 7. Swipe actions: the row slides, the actions stay reachable. */
+.analysis-history-item {
+    position: relative;
+}
+
+.analysis-history-item.cg-swiped {
+    background-color: var(--cg-frost-bg-strong);
+}
+
+/* 8. Checkmark draw. */
+.cg-tick {
+    display: block;
+    width: 13px;
+    height: 13px;
+}
+
+/* 9. Carousel depth. */
+[data-carousel] > * {
+    transition: transform 160ms var(--cg-ease), opacity 160ms var(--cg-ease);
+    transform-origin: center center;
+}
+
+
+:root[data-theme="dark"] .cg-toast {
+    background-color: rgba(38, 44, 33, 0.94);
+    color: #F8F4E2;
+}
