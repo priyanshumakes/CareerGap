@@ -83,57 +83,160 @@
        this listener is registered after script.js's, on the same
        element, so the attribute is new and the sheet has to paint the
        theme we just left. The hole then opens onto the new theme. */
-    /* Registered so the wipe can animate the hole's radius directly.
-       Without this the only animatable handle is mask-size, which changes
-       the mask box as well as the hole and leaves a hard rectangular edge
-       where the box ends. */
-    var WIPE_R = "--cg-wipe-r";
-    try {
-        if (window.CSS && CSS.registerProperty) {
-            CSS.registerProperty({ name: WIPE_R, syntax: "<length>", inherits: false, initialValue: "0px" });
-        }
-    } catch (_) {}
+    /* The reference wipe is a blot, not a circle: a lumpy, soft-edged
+       mass that spreads out from the control with droplets breaking
+       ahead of it. The page underneath already carries the new theme,
+       so surfaces and text invert as the edge passes them. */
+    var SVG_NS = "http://www.w3.org/2000/svg";
+    var WIPE_REF = 260;
 
-    /* The toggle has already flipped the theme by the time this runs: this
-       listener is registered after script.js's, on the same element, so the
-       attribute is new and the sheet has to paint the theme we just left. */
+    function blotPath(radius, seed) {
+        var points = 72;
+        var pts = [];
+        for (var i = 0; i < points; i++) {
+            var a = (i / points) * Math.PI * 2;
+            var wobble =
+                0.10 * Math.sin(a * 3 + seed) +
+                0.06 * Math.sin(a * 5 - seed * 1.7) +
+                0.035 * Math.sin(a * 8 + seed * 2.3);
+            var r = radius * (1 + wobble);
+            pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+        }
+        /* quadratic through the midpoints keeps the edge round rather than
+           faceted once the blob is scaled up to the size of the page */
+        var mid = function (u, v) { return [((u[0] + v[0]) / 2).toFixed(1), ((u[1] + v[1]) / 2).toFixed(1)]; };
+        var start = mid(pts[points - 1], pts[0]);
+        var d = "M" + start[0] + " " + start[1];
+        for (var j = 0; j < points; j++) {
+            var end = mid(pts[j], pts[(j + 1) % points]);
+            d += "Q" + pts[j][0].toFixed(1) + " " + pts[j][1].toFixed(1) + " " + end[0] + " " + end[1];
+        }
+        return d + "Z";
+    }
+
     function themeWipe(trigger) {
         var box = trigger.getBoundingClientRect();
         var cx = box.left + box.width / 2;
         var cy = box.top + box.height / 2;
         var dark = document.documentElement.getAttribute("data-theme") === "dark";
         var from = dark ? "#F5F2E9" : "#1A1F18";
-        var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 24;
+        var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 70;
+        var rate = Number(window.cgWipeRate) > 0 ? Number(window.cgWipeRate) : 1;
+        var duration = 640 * rate;
 
         document.documentElement.classList.add("cg-wiping");
 
-        var sheet = document.createElement("div");
-        sheet.className = "cg-wipe";
-        sheet.style.background = from;
-        sheet.style.setProperty(WIPE_R, "0px");
+        var svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("class", "cg-wipe-svg");
+        svg.setAttribute("width", "100%");
+        svg.setAttribute("height", "100%");
 
-        var mask = "radial-gradient(circle " + Math.round(far) + "px at " + cx + "px " + cy + "px, " +
-            "transparent calc(var(" + WIPE_R + ") - 44px), #000 calc(var(" + WIPE_R + ") + 8px))";
-        sheet.style.webkitMaskImage = mask;
-        sheet.style.maskImage = mask;
-        sheet.style.webkitMaskRepeat = "no-repeat";
-        sheet.style.maskRepeat = "no-repeat";
-        document.body.appendChild(sheet);
+        var defs = document.createElementNS(SVG_NS, "defs");
 
-        var rate = Number(window.cgWipeRate) > 0 ? Number(window.cgWipeRate) : 1;
+        var filter = document.createElementNS(SVG_NS, "filter");
+        filter.setAttribute("id", "cg-blot-soft");
+        filter.setAttribute("x", "-40%");
+        filter.setAttribute("y", "-40%");
+        filter.setAttribute("width", "180%");
+        filter.setAttribute("height", "180%");
+        var blur = document.createElementNS(SVG_NS, "feGaussianBlur");
+        blur.setAttribute("stdDeviation", "7");
+        filter.appendChild(blur);
 
-        var anim = sheet.animate(
-            [
-                { offset: 0, opacity: 1, "--cg-wipe-r": "0px" },
-                { offset: 0.97, opacity: 1, "--cg-wipe-r": Math.round(far) + "px" },
-                { offset: 1, opacity: 0, "--cg-wipe-r": Math.round(far) + "px" }
-            ],
-            { duration: 600 * rate, easing: "cubic-bezier(0.33, 0, 0.28, 1)" }
-        );
-        anim.onfinish = function () {
-            sheet.remove();
+        var mask = document.createElementNS(SVG_NS, "mask");
+        mask.setAttribute("id", "cg-blot-mask");
+        var keep = document.createElementNS(SVG_NS, "rect");
+        keep.setAttribute("width", "100%");
+        keep.setAttribute("height", "100%");
+        keep.setAttribute("fill", "white");
+
+        /* everything inside is a hole: the blob, then the droplets */
+        var soft = document.createElementNS(SVG_NS, "g");
+        soft.setAttribute("filter", "url(#cg-blot-soft)");
+        soft.setAttribute("fill", "black");
+
+        var shape = document.createElementNS(SVG_NS, "path");
+        shape.setAttribute("d", blotPath(WIPE_REF, 1.3));
+        soft.appendChild(shape);
+
+        /* droplets sit just outside the blob and swell as the edge reaches
+           them, so the spread breaks up instead of reading as one ring */
+        var drops = [];
+        for (var i = 0; i < 9; i++) {
+            var c = document.createElementNS(SVG_NS, "circle");
+            var angle = (i / 9) * Math.PI * 2 + 0.7;
+            var dist = WIPE_REF * (1.04 + 0.16 * (((i * 53) % 10) / 10));
+            c.setAttribute("cx", (Math.cos(angle) * dist).toFixed(1));
+            c.setAttribute("cy", (Math.sin(angle) * dist).toFixed(1));
+            c.setAttribute("r", "0");
+            soft.appendChild(c);
+            drops.push({ node: c, size: 5 + ((i * 29) % 7), at: 0.10 + i * 0.085 });
+        }
+
+        var grow = document.createElementNS(SVG_NS, "g");
+        grow.setAttribute("transform", "translate(" + cx + " " + cy + ") scale(0.001)");
+        grow.appendChild(soft);
+
+        mask.appendChild(keep);
+        mask.appendChild(grow);
+        defs.appendChild(filter);
+        defs.appendChild(mask);
+        svg.appendChild(defs);
+
+        var sheet = document.createElementNS(SVG_NS, "rect");
+        sheet.setAttribute("width", "100%");
+        sheet.setAttribute("height", "100%");
+        sheet.setAttribute("fill", from);
+        sheet.setAttribute("mask", "url(#cg-blot-mask)");
+        svg.appendChild(sheet);
+
+        document.body.appendChild(svg);
+
+        function remove() {
+            svg.remove();
             document.documentElement.classList.remove("cg-wiping");
-        };
+        }
+
+        function paint(p) {
+            /* constant travel with a gentle start and settle: the boundary
+               advances at a steady, legible speed instead of snapping out */
+            var eased = p * p * (3 - 2 * p);
+            var k = Math.max(0.001, (far / WIPE_REF) * eased);
+            var turn = -14 + 34 * eased;
+            grow.setAttribute("transform",
+                "translate(" + cx + " " + cy + ") rotate(" + turn.toFixed(2) + ") scale(" + k.toFixed(4) + ")");
+            /* the blur lives inside the scaled group, so divide it back out to
+               keep a constant on-screen softness of about 4px */
+            blur.setAttribute("stdDeviation", Math.min(60, 4 / k).toFixed(2));
+            for (var d = 0; d < drops.length; d++) {
+                var drop = drops[d];
+                var t = (p - drop.at) / 0.34;
+                t = t < 0 ? 0 : t > 1 ? 1 : t;
+                var swell = t * t * (3 - 2 * t);
+                drop.node.setAttribute("r", (drop.size * swell).toFixed(2));
+            }
+        }
+
+        if (typeof window.cgWipeFreeze === "number") {
+            paint(window.cgWipeFreeze);
+            return;
+        }
+
+        var start = null;
+        function step(now) {
+            if (start === null) { start = now; }
+            var p = Math.min(1, (now - start) / duration);
+            paint(p);
+            if (p < 1) { requestAnimationFrame(step); } else { remove(); }
+        }
+        drops.forEach(function (d) {
+            var anim = d.node.animate(
+                [{ r: "0px" }, { r: d.size + "px" }],
+                { duration: 220 * rate, delay: duration * d.delay, easing: EASE, fill: "forwards" }
+            );
+            anim.onfinish = function () { d.node.style.r = d.size + "px"; };
+        });
+        requestAnimationFrame(step);
     }
 
     function initWipe() {
