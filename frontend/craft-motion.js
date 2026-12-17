@@ -128,7 +128,7 @@
                 { offset: 0.97, opacity: 1, "--cg-wipe-r": Math.round(far) + "px" },
                 { offset: 1, opacity: 0, "--cg-wipe-r": Math.round(far) + "px" }
             ],
-            { duration: 460 * rate, easing: "cubic-bezier(0.33, 0, 0.28, 1)" }
+            { duration: 600 * rate, easing: "cubic-bezier(0.33, 0, 0.28, 1)" }
         );
         anim.onfinish = function () {
             sheet.remove();
