@@ -94,7 +94,7 @@
     /* the mask lives in the document and its scalloped edge is moved by
        rewriting the path each frame: a data-uri mask cannot be animated
        reliably, and this way the edge is exact at every step */
-    function nightMask(W, H) {
+    function nightMask(W, H, shape, spread) {
         var svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("class", "cg-night-mask-defs");
         svg.setAttribute("width", "0");
@@ -123,12 +123,14 @@
             var v = GREYS[g];
             band.setAttribute("fill", "rgb(" + v + "," + v + "," + v + ")");
             mask.appendChild(band);
-            stack.push({ node: band, offset: (g - 3) * 2.5 });
+            stack.push({ node: band, offset: (g - 3) * (spread || 2.5) });
         }
 
         defs.appendChild(mask);
         svg.appendChild(defs);
         document.body.appendChild(svg);
+
+        if (!shape) { shape = cloudShape; }
 
         return {
             node: svg,
@@ -137,12 +139,7 @@
                     var off = stack[s2].offset;
                     var pts = [];
                     for (var x = -30; x <= W + 30; x += 12) {
-                        var t = Math.PI * 2;
-                        pts.push([x, base + off +
-                            18 * Math.sin(t * x / 150 + 1.1) +
-                            10 * Math.sin(t * x / 78 - 0.6) +
-                            6 * Math.sin(t * x / 39 + 2.0) +
-                            4 * Math.sin(t * x / 19 - 1.4)]);
+                        pts.push([x, base + off + shape(x)]);
                     }
                     var last = pts[pts.length - 1];
                     var d = "M-30 -40 L" + last[0].toFixed(1) + " -40 L" + last[0].toFixed(1) + " " + last[1].toFixed(1);
@@ -179,6 +176,148 @@
         return out;
     }
 
+    function cloudShape(x) {
+        var t = Math.PI * 2;
+        return 18 * Math.sin(t * x / 150 + 1.1) +
+            10 * Math.sin(t * x / 78 - 0.6) +
+            6 * Math.sin(t * x / 39 + 2.0) +
+            4 * Math.sin(t * x / 19 - 1.4);
+    }
+
+    /* a heavier, slower line: long swells with a short ripple riding on them */
+    function pourShape(x) {
+        var t = Math.PI * 2;
+        return 30 * Math.sin(t * x / 230 + 0.4) +
+            15 * Math.sin(t * x / 104 - 1.7) +
+            7 * Math.sin(t * x / 47 + 2.4);
+    }
+
+    var fogDrift = 0;
+    function fogShape(x) {
+        var t = Math.PI * 2;
+        var d = x + fogDrift;
+        return 34 * Math.sin(t * d / 260 + 0.9) +
+            16 * Math.sin(t * d / 120 - 2.1) +
+            9 * Math.sin(t * d / 58 + 0.2);
+    }
+
+    function easeInOutSine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function easeIn(t) { return t * t * (3 - 2 * t); }
+
+    /* Each arrival brings its own mask, its own timing and, where the idea
+       needs one, its own weather inside the copy. Everything the copy holds
+       is clipped by the same mask, so the weather can only exist where the
+       dark has already arrived. */
+    var ARRIVALS = {
+        nightfall: {
+            duration: 700,
+            night: true,
+            mask: "svg",
+            ease: function (t) { return t; },
+            apply: function (c) {
+                c.maskDef.paint(-40 + (1.15 * c.H + 40) * c.q);
+            }
+        },
+        rain: {
+            duration: 850,
+            night: true,
+            mask: "svg",
+            ease: easeInOutSine,
+            build: function (c) {
+                var layer = document.createElement("div");
+                layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden;";
+                var seed = 7717;
+                function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+                for (var i = 0; i < 54; i++) {
+                    var x = rnd() * c.W;
+                    var len = 16 + rnd() * 34;
+                    var w = 1 + rnd() * 0.8;
+                    var st = document.createElement("i");
+                    st.style.cssText = "position:absolute;left:" + x.toFixed(1) + "px;top:" + (rnd() * c.H - len).toFixed(1) +
+                        "px;width:" + w.toFixed(2) + "px;height:" + len.toFixed(1) + "px;border-radius:2px;" +
+                        "background:linear-gradient(to bottom,rgba(226,238,206,0),rgba(226,238,206,0.55));" +
+                        "opacity:" + (0.18 + rnd() * 0.4).toFixed(2) + ";";
+                    layer.appendChild(st);
+                }
+                c.stage.appendChild(layer);
+                return { streaks: layer };
+            },
+            apply: function (c) {
+                c.maskDef.paint(-70 + (1.22 * c.H + 70) * c.q);
+                var s = c.extras.streaks;
+                s.style.transform = "translate3d(0," + (c.q * c.H * 0.62).toFixed(1) + "px,0)";
+                s.style.opacity = Math.min(1, c.p * 5).toFixed(3);
+            }
+        },
+        fog: {
+            duration: 950,
+            night: false,
+            mask: "svg",
+            shape: fogShape,
+            spread: 26,
+            ease: easeInOutSine,
+            build: function (c) {
+                var layer = document.createElement("div");
+                layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden;";
+                var bands = [
+                    ["-10%", "rgba(214,228,199,0.055)", "58%", "0.9"],
+                    ["-30%", "rgba(198,216,167,0.035)", "84%", "1.6"]
+                ];
+                for (var i = 0; i < bands.length; i++) {
+                    var b = document.createElement("i");
+                    b.style.cssText = "position:absolute;left:-30%;width:160%;height:" + bands[i][2] +
+                        ";top:" + (i * 26) + "%;border-radius:50%;filter:blur(46px);" +
+                        "background:radial-gradient(closest-side," + bands[i][1] + ",rgba(0,0,0,0) 78%);";
+                    layer.appendChild(b);
+                }
+                c.stage.appendChild(layer);
+                return { mist: layer };
+            },
+            apply: function (c) {
+                fogDrift = -120 * c.p;
+                c.maskDef.paint(-300 + (1.42 * c.H + 300) * c.q);
+                c.extras.mist.style.transform = "translate3d(" + (c.q * 44).toFixed(1) + "px," + (c.q * c.H * 0.5).toFixed(1) + "px,0)";
+            }
+        },
+        ink: {
+            duration: 820,
+            night: false,
+            mask: "svg",
+            shape: pourShape,
+            ease: easeIn,
+            apply: function (c) {
+                c.maskDef.paint(-90 + (1.3 * c.H + 90) * c.q);
+            }
+        },
+        eclipse: {
+            duration: 780,
+            night: true,
+            mask: "css",
+            ease: easeInOutCubic,
+            build: function (c) {
+                var ring = document.createElement("div");
+                ring.style.cssText = "position:fixed;border-radius:50%;pointer-events:none;z-index:2147482901;" +
+                    "box-shadow:0 0 60px 10px rgba(26,31,24,0.10);opacity:0;";
+                document.body.appendChild(ring);
+                return { ring: ring, cx: c.cx, cy: c.cy };
+            },
+            apply: function (c) {
+                var max = Math.hypot(c.W, c.H);
+                var r = 12 + (max - 12) * c.q;
+                var m = "radial-gradient(circle " + r.toFixed(1) + "px at " + c.cx.toFixed(1) + "px " + c.cy.toFixed(1) +
+                    "px,#000 0px,#000 " + (r - 70).toFixed(1) + "px,rgba(0,0,0,0) " + r.toFixed(1) + "px)";
+                c.host.style.maskImage = m;
+                c.host.style.webkitMaskImage = m;
+                var ring = c.extras.ring;
+                ring.style.left = (c.cx - r).toFixed(1) + "px";
+                ring.style.top = (c.cy - r).toFixed(1) + "px";
+                ring.style.width = ring.style.height = (r * 2).toFixed(1) + "px";
+                ring.style.opacity = (Math.sin(Math.PI * Math.min(1, c.p)) * 0.7).toFixed(3);
+            }
+        }
+    };
+
     function nightLayer(W, H) {
         var layer = document.createElement("div");
         layer.className = "cg-night";
@@ -212,7 +351,8 @@
         var W = innerWidth;
         var H = innerHeight;
         var rate = Number(window.cgWipeRate) > 0 ? Number(window.cgWipeRate) : 1;
-        var duration = 700 * rate;
+        var arrival = ARRIVALS[window.cgThemeOption] || ARRIVALS.nightfall;
+        var duration = arrival.duration * rate;
         if (window.cgWipeHold) { duration = Number(window.cgWipeHold); }
 
         if (still() || !window.CSS || !CSS.supports("mask-image", "url(#x)")) {
@@ -236,11 +376,12 @@
         host.setAttribute("aria-hidden", "true");
         host.setAttribute("inert", "");
         host.setAttribute("data-theme", to);
-        host.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;" +
-            "z-index:2147482900;mask-image:url(#cg-night-mask);mask-size:100% 100%;" +
-            "mask-position:0 0;mask-repeat:no-repeat;" +
-            "-webkit-mask-image:url(#cg-night-mask);-webkit-mask-size:100% 100%;" +
-            "-webkit-mask-position:0 0;-webkit-mask-repeat:no-repeat;";
+        host.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147482900;" +
+            (arrival.mask === "svg"
+                ? "mask-image:url(#cg-night-mask);mask-size:100% 100%;mask-position:0 0;mask-repeat:no-repeat;" +
+                  "-webkit-mask-image:url(#cg-night-mask);-webkit-mask-size:100% 100%;" +
+                  "-webkit-mask-position:0 0;-webkit-mask-repeat:no-repeat;"
+                : "mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;");
 
         var shadow = host.attachShadow({ mode: "open" });
         var sheet = new CSSStyleSheet();
@@ -301,21 +442,32 @@
 
         inner.appendChild(copy);
         stage.appendChild(inner);
-        stage.appendChild(nightLayer(W, H));
+        if (arrival.night) { stage.appendChild(nightLayer(W, H)); }
         shadow.appendChild(stage);
         document.body.appendChild(host);
         var wrap = host;
 
-        var maskDef = nightMask(W, H);
+        var maskDef = arrival.mask === "svg" ? nightMask(W, H, arrival.shape || null, arrival.spread) : null;
+        var tRect = document.getElementById("theme-toggle");
+        var cx = W * 0.5, cy = H * 0.16;
+        if (tRect) {
+            var b = tRect.getBoundingClientRect();
+            cx = b.left + b.width / 2;
+            cy = b.top + b.height / 2;
+        }
+        var extras = arrival.build ? arrival.build({ stage: stage, W: W, H: H, cx: cx, cy: cy }) : {};
         function paint(p) {
-            maskDef.paint(-40 + (1.15 * H + 40) * p);
+            var q = arrival.ease ? arrival.ease(p) : p;
+            arrival.apply({ p: p, q: q, host: host, maskDef: maskDef, W: W, H: H, stage: stage, extras: extras, cx: cx, cy: cy });
         }
         paint(0);
 
         function teardown() {
             wrap.remove();
-            maskDef.node.remove();
+            if (maskDef) { maskDef.node.remove(); }
+            if (extras.ring) { extras.ring.remove(); }
             patch.remove();
+            if (!arrival.night) { return; }
             var tail = nightLayer(W, H);
             tail.style.position = "fixed";
             tail.style.zIndex = "2147482900";
