@@ -2412,3 +2412,25 @@ html.cg-drag-lock .cg-lifting {
     -webkit-user-select: none;
     user-select: none;
 }
+
+/* 1b. The theme wipe, done as a view transition so the boundary is
+   the real page crossing over, not a colour fade: the new theme is
+   clipped to a circle that grows out of the toggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    clip-path: circle(0px at 50% 50%);
+}
+
+/* The wipe paints the new theme under the sheet; colour transitions
+   would smear the reveal, so they are off for the length of the wipe. */
+html.cg-wiping *,
+html.cg-wiping *::before,
+html.cg-wiping *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+}

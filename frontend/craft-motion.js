@@ -17,6 +17,10 @@
     "use strict";
 
     var EASE = "cubic-bezier(0.2, 0, 0, 1)";
+    /* The wipe is the one motion that crosses a whole screen, so it
+       gets a curve that spends its time travelling instead of
+       arriving in the first quarter and crawling the rest. */
+    var WIPE_EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function still() {
@@ -75,33 +79,61 @@
        toggle. 340ms, decelerating, no bounce.
     ----------------------------------------------------- */
 
+    /* The toggle has already flipped the theme by the time this runs:
+       this listener is registered after script.js's, on the same
+       element, so the attribute is new and the sheet has to paint the
+       theme we just left. The hole then opens onto the new theme. */
+    /* Registered so the wipe can animate the hole's radius directly.
+       Without this the only animatable handle is mask-size, which changes
+       the mask box as well as the hole and leaves a hard rectangular edge
+       where the box ends. */
+    var WIPE_R = "--cg-wipe-r";
+    try {
+        if (window.CSS && CSS.registerProperty) {
+            CSS.registerProperty({ name: WIPE_R, syntax: "<length>", inherits: false, initialValue: "0px" });
+        }
+    } catch (_) {}
+
+    /* The toggle has already flipped the theme by the time this runs: this
+       listener is registered after script.js's, on the same element, so the
+       attribute is new and the sheet has to paint the theme we just left. */
     function themeWipe(trigger) {
-        var sheet = document.createElement("div");
         var box = trigger.getBoundingClientRect();
         var cx = box.left + box.width / 2;
         var cy = box.top + box.height / 2;
         var dark = document.documentElement.getAttribute("data-theme") === "dark";
-        var from = dark ? "#1A1F18" : "#F5F2E9";
+        var from = dark ? "#F5F2E9" : "#1A1F18";
+        var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 24;
 
+        document.documentElement.classList.add("cg-wiping");
+
+        var sheet = document.createElement("div");
         sheet.className = "cg-wipe";
         sheet.style.background = from;
-        sheet.style.webkitMaskImage =
-            "radial-gradient(circle at " + cx + "px " + cy + "px, transparent 0%, transparent 30%, #000 64%)";
-        sheet.style.maskImage = sheet.style.webkitMaskImage;
+        sheet.style.setProperty(WIPE_R, "0px");
+
+        var mask = "radial-gradient(circle " + Math.round(far) + "px at " + cx + "px " + cy + "px, " +
+            "transparent calc(var(" + WIPE_R + ") - 44px), #000 calc(var(" + WIPE_R + ") + 8px))";
+        sheet.style.webkitMaskImage = mask;
+        sheet.style.maskImage = mask;
+        sheet.style.webkitMaskRepeat = "no-repeat";
+        sheet.style.maskRepeat = "no-repeat";
         document.body.appendChild(sheet);
 
-        var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
-        var end = Math.round((far / 90) * 100) + "%";
+        var rate = Number(window.cgWipeRate) > 0 ? Number(window.cgWipeRate) : 1;
 
         var anim = sheet.animate(
             [
-                { webkitMaskSize: "0% 0%", maskSize: "0% 0%", opacity: 1 },
-                { webkitMaskSize: end + " " + end, maskSize: end + " " + end, opacity: 1, offset: 0.8 },
-                { webkitMaskSize: end + " " + end, maskSize: end + " " + end, opacity: 0 }
+                { offset: 0, opacity: 1, "--cg-wipe-r": "0px" },
+                { offset: 0.97, opacity: 1, "--cg-wipe-r": Math.round(far) + "px" },
+                { offset: 1, opacity: 0, "--cg-wipe-r": Math.round(far) + "px" }
             ],
-            { duration: 340, easing: EASE }
+            { duration: 460 * rate, easing: "cubic-bezier(0.33, 0, 0.28, 1)" }
         );
-        anim.onfinish = function () { sheet.remove(); };
+        anim.onfinish = function () {
+            sheet.remove();
+            document.documentElement.classList.remove("cg-wiping");
+        };
     }
 
     function initWipe() {
@@ -110,8 +142,9 @@
         toggle.addEventListener("click", function () {
             if (still()) { return; }
             themeWipe(toggle);
-        }, true);
+        });
     }
+
 
     /* -----------------------------------------------------
        2. NUMBER ODOMETER
