@@ -2559,16 +2559,6 @@ html.cg-wiping *::after {
     box-shadow: var(--cg-shadow-md);
 }
 
-@media (max-width: 700px) {
-    .analysis-subnav[data-layout="side"] .cg-rail-label {
-        display: none;
-    }
-
-    .analysis-subnav[data-layout="side"] .analysis-subnav-tab {
-        gap: 0;
-        padding: 10px 4px;
-    }
-}
 
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab[disabled].active {
     opacity: 1;
@@ -2577,15 +2567,6 @@ html.cg-wiping *::after {
     color: var(--on-accent);
 }
 
-/* On a phone the rail sits directly on the page, with no content behind
-   it to frost, so the glass layer only lightened it. Dark keeps the page
-   colour and the blur, and drops the image. */
-@media (max-width: 700px) {
-    :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-inner {
-        background-image: none;
-        background-color: rgba(26, 31, 24, 0.72);
-    }
-}
 
 
 /* ---------------------------------------------------------
@@ -2603,4 +2584,46 @@ html.cg-wiping *::after {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
+}
+
+
+/* ---------------------------------------------------------
+   The rail, matched to his reference.
+
+   The active item is the tab itself: a rounded square, the icon
+   on top and the label under it inside the fill, white on the
+   accent. The other five stay bare icons until hover or focus,
+   which is what his screenshots show. The square is 44px at both
+   widths so it reads the same on a phone and on desktop.
+--------------------------------------------------------- */
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab {
+    width: 44px;
+    margin: 0 auto;
+    padding: 8px 0;
+    min-height: 58px;
+    gap: 4px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+/* The label keeps its own line at rest, so the rail's rhythm never
+   shifts, and it fades in on the active, hovered or focused item
+   instead of folding. It is never clipped: the longest label,
+   Resources, is 44px wide and the square is 44px. */
+.analysis-subnav[data-layout="side"] .cg-rail-label {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    opacity: 0;
+    font-size: 8.5px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: opacity 150ms var(--cg-ease);
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab.active .cg-rail-label,
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover .cg-rail-label,
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:focus-visible .cg-rail-label {
+    opacity: 1;
 }
