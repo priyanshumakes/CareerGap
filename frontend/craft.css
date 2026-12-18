@@ -531,9 +531,8 @@ h3 {
     background: var(--pistachio-soft);
 }
 
-.theme-halo {
-    display: none;
-}
+/* The halo stays in the DOM: it is the ring that pulses around the
+   toggle during the theme sweep. It is opacity 0 at rest. */
 
 .theme-icon {
     transform: none;
@@ -1052,16 +1051,10 @@ a:focus:not(:focus-visible) {
     opacity: 1;
 }
 
-/* The theme swap is a state change, not a reveal: no circular
-   wipe, no halo, no spinning icons. */
-::view-transition-old(root),
-::view-transition-new(root),
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-    animation: none !important;
-    clip-path: none !important;
-}
+/* The theme swap keeps the pre-craft behaviour: script.js runs a
+   view transition and animates a circle out of the toggle, and the
+   rules for that live in style.css. Nothing here may override the
+   transition pseudo-elements, so this file leaves them alone. */
 
 .interview-modal-content,
 .ats-modal-content {
@@ -2420,15 +2413,8 @@ html.cg-drag-lock .cg-lifting {
 /* 1b. The theme wipe, done as a view transition so the boundary is
    the real page crossing over, not a colour fade: the new theme is
    clipped to a circle that grows out of the toggle. */
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-    clip-path: circle(0px at 50% 50%);
-}
+/* The nightfall wipe that used to start here is gone; the toggle's
+   own clip-path animation in script.js owns the reveal. */
 
 /* The wipe paints the new theme under the sheet; colour transitions
    would smear the reveal, so they are off for the length of the wipe. */
