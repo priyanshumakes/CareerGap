@@ -926,6 +926,59 @@ document.addEventListener(
                 }
             );
 
+            const allUnavailable =
+                resolvedTargets.every(
+                    function (resolved) {
+                        return !resolved;
+                    }
+                );
+
+            /* Nothing in this view can be jumped to: the saved-analysis
+               view holds no report. The rail stays and all six items dim,
+               and none of them reads as selected. The tab that was active
+               on the report is remembered and restored when a report is
+               back on screen. */
+            if (subnav && allUnavailable) {
+                const activeIndex = subnavTabs.findIndex(
+                    function (tab) {
+                        return tab.classList.contains("active");
+                    }
+                );
+
+                if (activeIndex > -1) {
+                    subnav.dataset.lastActiveTab =
+                        String(activeIndex);
+                    subnavTabs[activeIndex].classList.remove(
+                        "active"
+                    );
+                    subnavTabs[activeIndex].setAttribute(
+                        "aria-selected",
+                        "false"
+                    );
+                }
+            } else if (
+                subnav &&
+                !subnavTabs.some(
+                    function (tab) {
+                        return tab.classList.contains("active");
+                    }
+                )
+            ) {
+                const restoreIndex = Number(
+                    subnav.dataset.lastActiveTab || "0"
+                );
+                const restore =
+                    subnavTabs[restoreIndex] || subnavTabs[0];
+
+                if (restore) {
+                    restore.classList.add("active");
+                    restore.setAttribute(
+                        "aria-selected",
+                        "true"
+                    );
+                }
+            }
+
             const isAnalyzing =
                 loadingSection &&
                 !loadingSection.classList.contains(
@@ -936,11 +989,28 @@ document.addEventListener(
                screen whenever a report is on screen. A tab whose section
                is missing is disabled rather than taking the whole rail
                away - that is what hid it on the saved-analysis view. */
+            /* The rail belongs to any view that shows a report: the
+               current results, the previous-analyses list, or one saved
+               analysis. A view with no report still keeps the rail; its
+               tabs simply resolve to nothing and dim. */
+            const anyReportOnScreen = [
+                resultsSection,
+                analysisHistorySection,
+                savedAnalysisSection
+            ].some(
+                function (section) {
+                    return (
+                        section &&
+                        !section.classList.contains(
+                            "hidden"
+                        )
+                    );
+                }
+            );
+
             const hasNavigableSections =
                 !isAnalyzing &&
-                Boolean(
-                    container
-                );
+                anyReportOnScreen;
 
             if (subnav) {
                 subnav.classList.toggle(

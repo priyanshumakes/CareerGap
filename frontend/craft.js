@@ -166,15 +166,44 @@
    presence in the viewport. */
 function initSubnavGuard() {
     const subnav = document.querySelector('.analysis-subnav');
-    const results = document.getElementById('results');
-    if (!subnav || !results || typeof IntersectionObserver !== 'function') {
+    if (!subnav || typeof IntersectionObserver !== 'function') {
         return;
     }
+
+    /* The rail belongs to whichever report is on screen: the current
+       results or the saved-analysis view. Both are observed, and a
+       section that is hidden does not count, so switching to the saved
+       view keeps the rail instead of reading the hidden results as
+       "scrolled away". */
+    const sections = ['results', 'saved-analysis', 'analysis-history']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+    if (!sections.length) {
+        return;
+    }
+
+    const onScreen = new Map();
+    sections.forEach(function (section) { onScreen.set(section, true); });
+
+    const update = function () {
+        const anyVisible = sections.some(function (section) {
+            return (
+                !section.classList.contains('hidden') &&
+                onScreen.get(section)
+            );
+        });
+        subnav.classList.toggle('cg-shelf-off', !anyVisible);
+    };
+
     const io = new IntersectionObserver(function (entries) {
-        const entry = entries[entries.length - 1];
-        subnav.classList.toggle('cg-shelf-off', !entry.isIntersecting);
+        entries.forEach(function (entry) {
+            onScreen.set(entry.target, entry.isIntersecting);
+        });
+        update();
     }, { threshold: 0 });
-    io.observe(results);
+
+    sections.forEach(function (section) { io.observe(section); });
 }
 
 

@@ -1399,7 +1399,7 @@ a:focus:not(:focus-visible) {
 /* The shelf belongs to the results view. Leaving the view keeps
    the bar mounted, so pin it to the report's own visibility. */
 .analysis-subnav.cg-shelf-off,
-:root:has(#results.hidden) .analysis-subnav {
+:root:has(#results.hidden):has(#saved-analysis.hidden):has(#analysis-history.hidden) .analysis-subnav {
     display: none;
 }
 
