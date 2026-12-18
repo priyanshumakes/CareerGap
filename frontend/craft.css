@@ -1041,10 +1041,18 @@ a:focus:not(:focus-visible) {
     animation: none !important;
 }
 
-.hero-illustration *,
+/* The illustration moves: the orbit spins and the chips float, as
+   they did before this file existed. He asked for it back. The rail
+   pulse and the hero's corner dot stay still. */
 .hero-rail i,
 .hero-content::after {
     animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-illustration * {
+        animation: none !important;
+    }
 }
 
 .hero-content::after {
@@ -2771,3 +2779,45 @@ html.cg-wiping *::after {
     }
 }
 
+
+
+/* ---------------------------------------------------------
+   No tap highlight on the header's controls.
+
+   Android Chrome paints its own translucent blue square over a
+   tapped button (the default -webkit-tap-highlight-color), which is
+   the box he saw appear when pressing the nav pill items. It is not
+   our own focus style: the buttons carry no outline and no shadow on
+   focus. The highlight comes off; the keyboard ring stays, and the
+   nav items get one for the first time, since they had none.
+--------------------------------------------------------- */
+:root .brand,
+:root .theme-toggle,
+:root .profile-trigger,
+:root .primary-nav-btn,
+:root .primary-nav,
+:root .analysis-subnav-tab {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root .primary-nav-btn:focus-visible {
+    outline: 2px solid var(--accent-solid);
+    outline-offset: -2px;
+}
+
+:root[data-theme="dark"] .primary-nav-btn:focus-visible {
+    outline-color: #A8C488;
+}
+
+:root .brand:focus-visible,
+:root .theme-toggle:focus-visible,
+:root .profile-trigger:focus-visible {
+    outline: 2px solid var(--accent-solid);
+    outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .brand:focus-visible,
+:root[data-theme="dark"] .theme-toggle:focus-visible,
+:root[data-theme="dark"] .profile-trigger:focus-visible {
+    outline-color: #A8C488;
+}
