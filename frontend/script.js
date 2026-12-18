@@ -8624,3 +8624,28 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
+/* The header has no surface of its own. Once the page has scrolled,
+   a soft scrim fades in behind the logo row so the wordmark stays
+   readable over whatever passes under it; at rest there is nothing. */
+(function () {
+    const header = document.querySelector(".navbar");
+    if (!header) {
+        return;
+    }
+    let queued = false;
+    function apply() {
+        queued = false;
+        header.classList.toggle("cg-header-scrolled", window.scrollY > 4);
+    }
+    window.addEventListener(
+        "scroll",
+        function () {
+            if (!queued) {
+                queued = true;
+                window.requestAnimationFrame(apply);
+            }
+        },
+        { passive: true }
+    );
+    apply();
+})();

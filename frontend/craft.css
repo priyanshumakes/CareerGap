@@ -2689,7 +2689,7 @@ html.cg-wiping *::after {
    dark glass with a hairline rim in dark, grain in both, and a
    soft shadow so it reads as floating over the page. */
 :root:not([data-theme="dark"]) .primary-nav {
-    background-color: rgba(252, 251, 247, 0.72);
+    background-color: rgba(252, 251, 247, 0.95);
     background-image: var(--cg-grain);
     background-size: 128px 128px;
     background-repeat: repeat;
@@ -2702,7 +2702,7 @@ html.cg-wiping *::after {
 }
 
 :root[data-theme="dark"] .primary-nav {
-    background-color: rgba(38, 44, 33, 0.80);
+    background-color: rgba(38, 44, 33, 0.94);
     background-image: var(--cg-grain);
     background-size: 128px 128px;
     background-repeat: repeat;
@@ -2726,22 +2726,43 @@ html.cg-wiping *::after {
     }
 }
 
-/* The logo is the one piece of text in the row with no control of
-   its own, and page content now passes behind it: over a dark green
-   card the ink wordmark measures 1.0:1. So it gets the smallest
-   surface that solves that - the same chip the two controls beside
-   it already wear - rather than a bar or a scrim across the row. */
-:root .brand {
-    padding: 4px 12px 4px 7px;
-    border: 1px solid var(--cg-hairline-strong);
-    border-radius: var(--cg-r-sm);
-    background: var(--white);
-    box-shadow: var(--cg-shadow-xs);
+/* The logo sits bare on the page, as in his reference. What keeps it
+   readable is not a surface of its own but a soft scrim that only
+   exists once the page has scrolled: a gradient from the page colour
+   that fades out downward, with no edge, no rim and no fill at rest.
+   The scrolled class is set by script.js. */
+:root .navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms var(--cg-ease);
+    background: linear-gradient(
+        to bottom,
+        rgba(250, 249, 245, 0.94) 0%,
+        rgba(250, 249, 245, 0.88) 58%,
+        rgba(250, 249, 245, 0) 100%
+    );
 }
 
-:root[data-theme="dark"] .brand {
-    background: #2A3226;
-    border-color: rgba(198, 216, 167, 0.2);
-    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.8);
+:root[data-theme="dark"] .navbar::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(22, 27, 20, 0.94) 0%,
+        rgba(22, 27, 20, 0.88) 58%,
+        rgba(22, 27, 20, 0) 100%
+    );
+}
+
+:root .navbar.cg-header-scrolled::before {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root .navbar::before {
+        transition: none;
+    }
 }
 
