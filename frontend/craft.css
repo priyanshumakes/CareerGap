@@ -2737,7 +2737,9 @@ html.cg-wiping *::after {
 :root .navbar::before {
     content: "";
     position: absolute;
-    inset: 0 0 -28px 0;
+    /* 10px above the header's own top, so a fractional scroll offset
+       cannot leave a sliver of content above the band. */
+    inset: -10px 0 -28px 0;
     z-index: -1;
     pointer-events: none;
     opacity: 0;
@@ -2745,7 +2747,7 @@ html.cg-wiping *::after {
     background: linear-gradient(
         to bottom,
         rgb(250, 249, 245) 0,
-        rgb(250, 249, 245) calc(100% - 28px),
+        rgb(250, 249, 245) calc(100% - 38px),
         rgba(250, 249, 245, 0) 100%
     );
 }
@@ -2754,7 +2756,7 @@ html.cg-wiping *::after {
     background: linear-gradient(
         to bottom,
         rgb(26, 31, 24) 0,
-        rgb(26, 31, 24) calc(100% - 28px),
+        rgb(26, 31, 24) calc(100% - 38px),
         rgba(26, 31, 24, 0) 100%
     );
 }
