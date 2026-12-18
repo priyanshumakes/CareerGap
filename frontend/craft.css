@@ -2871,3 +2871,34 @@ html.cg-wiping *::after {
 :root[data-theme="dark"] .profile-trigger:focus-visible {
     outline-color: #A8C488;
 }
+
+
+/* =========================================================
+   24. THE SKILL BADGE STAYS IN ITS CARD
+
+   "ALREADY DEMONSTRATED" is a static flex item beside the
+   skill name. At phone width the name plus the badge is wider
+   than the card, so the badge was pushed across the card's
+   border and hung outside it. It never wraps now, and the
+   header wraps instead: the badge drops to its own line, still
+   inside the card's padding. On a phone its side padding and
+   tracking come in a little so the one-line badge fits the
+   narrower card; the type size does not change. Above 700px
+   the badge still fits beside the name, so nothing moves there.
+========================================================= */
+
+.compatibility {
+    white-space: nowrap;
+}
+
+.upgrade-item-header {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+    .compatibility {
+        padding-left: 4px;
+        padding-right: 4px;
+        letter-spacing: 0;
+    }
+}
