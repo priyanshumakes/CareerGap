@@ -2535,3 +2535,12 @@ html.cg-wiping *::after {
     transform: none;
     background: transparent;
 }
+
+/* With the rail on a phone, the Current / Previous switcher sits at the
+   left edge and would run under the rail. It keeps the same rail offset
+   the results container gets. */
+@media (max-width: 700px) {
+    body:has(.analysis-subnav[data-layout="side"]) .analysis-tabs {
+        padding-left: calc(var(--cg-rail-w) + var(--cg-rail-gap));
+    }
+}
