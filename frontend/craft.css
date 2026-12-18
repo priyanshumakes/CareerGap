@@ -2468,9 +2468,13 @@ html.cg-wiping *::after {
 }
 
 :root[data-theme="dark"] .navbar {
-    background-color: rgba(26, 31, 24, 0.92);
+    /* He objected to the green, not to the glass: the bar is see-through
+       again, with the week-ago dark colour and no wash or tint behind it. */
+    background-color: rgba(26, 31, 24, 0.55);
     background-image: none;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+    backdrop-filter: blur(14px) saturate(1.05);
 }
 
 :root[data-theme="dark"] .primary-nav,
@@ -2517,4 +2521,17 @@ html.cg-wiping *::after {
     background: transparent;
     color: #23281E;
     box-shadow: none;
+}
+
+/* A rail item whose section is not in this report: still visible, so
+   the rail keeps all six, but plainly not available. */
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab[disabled] {
+    opacity: 0.38;
+    cursor: default;
+    filter: saturate(0.4);
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab[disabled]:hover {
+    transform: none;
+    background: transparent;
 }

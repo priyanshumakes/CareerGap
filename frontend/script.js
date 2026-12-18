@@ -828,10 +828,28 @@ document.addEventListener(
                 tab.removeAttribute(
                     "disabled"
                 );
+                tab.removeAttribute(
+                    "aria-disabled"
+                );
+                tab.removeAttribute(
+                    "tabindex"
+                );
             } else {
+                /* A tab whose section is not in this report stays on
+                   screen so the rail does not lose an item: it is
+                   dimmed, out of the tab order and announced as
+                   unavailable. */
                 tab.setAttribute(
                     "disabled",
                     "disabled"
+                );
+                tab.setAttribute(
+                    "aria-disabled",
+                    "true"
+                );
+                tab.setAttribute(
+                    "tabindex",
+                    "-1"
                 );
             }
         }
@@ -914,17 +932,14 @@ document.addEventListener(
                     "hidden"
                 );
 
+            /* The rail is the results navigation, so it belongs on
+               screen whenever a report is on screen. A tab whose section
+               is missing is disabled rather than taking the whole rail
+               away - that is what hid it on the saved-analysis view. */
             const hasNavigableSections =
                 !isAnalyzing &&
                 Boolean(
                     container
-                ) &&
-                resolvedTargets.some(
-                    function (resolved) {
-
-                        return resolved;
-
-                    }
                 );
 
             if (subnav) {
