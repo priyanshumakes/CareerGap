@@ -1970,35 +1970,61 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
 
 /* Dock magnification. Only the hovered item grows, its two
    neighbours lift a step, and nothing overshoots. */
-.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover {
-    transform: scale(1.1);
-    z-index: 2;
-    color: var(--olive-dark);
-    background: rgba(255, 255, 255, 0.55);
-}
+/* Hover is a pointer thing. On a touch screen Chrome keeps :hover
+   after a tap, so these painted a translucent square that stayed on
+   the last tab he pressed. They only run where a pointer can hover. */
+@media (hover: hover) {
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover {
+        transform: scale(1.1);
+        z-index: 2;
+        color: var(--olive-dark);
+        background: rgba(255, 255, 255, 0.55);
+    }
 
-.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover::before {
-    transform: scale(1.08);
-}
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover::before {
+        transform: scale(1.08);
+    }
 
-.analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover + .analysis-subnav-tab,
-.analysis-subnav[data-layout="side"] .analysis-subnav-tab:has(+ .analysis-subnav-tab:hover) {
-    transform: scale(1.04);
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover + .analysis-subnav-tab,
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab:has(+ .analysis-subnav-tab:hover) {
+        transform: scale(1.04);
+    }
 }
 
 /* Touch: the press is the magnification, and the item stays put
    so the target is never lost under the finger. */
 @media (hover: none) {
+    /* The press is the magnification. It paints nothing: no fill, no
+       border, no ring. */
     .analysis-subnav[data-layout="side"] .analysis-subnav-tab:active {
         transform: scale(1.08);
-        background: rgba(255, 255, 255, 0.5);
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        outline: none;
     }
 }
 
-:root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover,
-:root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:active {
-    background: rgba(198, 216, 167, 0.14);
-    color: var(--ref-green-dark);
+@media (hover: hover) {
+    :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover {
+        background: rgba(198, 216, 167, 0.14);
+        color: var(--ref-green-dark);
+    }
+}
+
+/* Touch: nothing paints on the rail, whatever state the tap leaves
+   behind. The ring is keyboard-only. */
+@media (hover: none) {
+    :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover,
+    :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:active {
+        background: transparent;
+        color: var(--olive-soft);
+    }
+
+    :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab.active:hover,
+    :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab.active:active {
+        background: transparent;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
