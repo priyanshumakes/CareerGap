@@ -2796,52 +2796,27 @@ html.cg-wiping *::after {
     content: "";
     position: absolute;
     /* 10px above the header's own top, so a fractional scroll offset
-       cannot leave a sliver of content above the band, and 68px below
-       it so the blur has real content under the band's bottom edge to
-       sample. The mask, not the box, decides where the band ends. */
-    inset: -10px 0 -68px 0;
+       cannot leave a sliver of content above the band. */
+    inset: -10px 0 -28px 0;
     z-index: -1;
     pointer-events: none;
     opacity: 0;
     transition: opacity 160ms var(--cg-ease);
-    background-color: rgba(250, 249, 245, 0.34);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
-    backdrop-filter: blur(26px) saturate(150%);
-    /* The band ends 28px below the header: full glass until 40px from
-       the box's bottom, then a short fade so the edge reads soft. */
-    -webkit-mask-image: linear-gradient(
+    background: linear-gradient(
         to bottom,
-        #000 0,
-        #000 calc(100% - 52px),
-        rgba(0, 0, 0, 0.85) calc(100% - 46px),
-        rgba(0, 0, 0, 0.4) calc(100% - 42px),
-        transparent calc(100% - 40px)
-    );
-    mask-image: linear-gradient(
-        to bottom,
-        #000 0,
-        #000 calc(100% - 52px),
-        rgba(0, 0, 0, 0.85) calc(100% - 46px),
-        rgba(0, 0, 0, 0.4) calc(100% - 42px),
-        transparent calc(100% - 40px)
+        rgb(250, 249, 245) 0,
+        rgb(250, 249, 245) calc(100% - 38px),
+        rgba(250, 249, 245, 0) 100%
     );
 }
 
 :root[data-theme="dark"] .navbar::before {
-    background-color: rgba(26, 31, 24, 0.42);
-}
-
-/* No backdrop-filter, no glass: the band goes back to the opaque page
-   colour it was before. The mask above still fades its bottom edge, so
-   the band keeps the same geometry and the same soft end. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    :root .navbar::before {
-        background-color: rgb(250, 249, 245);
-    }
-
-    :root[data-theme="dark"] .navbar::before {
-        background-color: rgb(26, 31, 24);
-    }
+    background: linear-gradient(
+        to bottom,
+        rgb(26, 31, 24) 0,
+        rgb(26, 31, 24) calc(100% - 38px),
+        rgba(26, 31, 24, 0) 100%
+    );
 }
 
 :root .navbar.cg-header-scrolled::before {
