@@ -2588,16 +2588,19 @@ html.cg-wiping *::after {
 }
 
 
-/* A selected tab that is also disabled must still read as the selected
-   one, so the dimming never applies to .active. */
-.analysis-tab.active,
-.analysis-tab.active:disabled {
-    opacity: 1;
-    background: var(--accent-solid);
-    border-color: var(--accent-solid);
-    color: var(--on-accent);
-}
+/* ---------------------------------------------------------
+   Phone rail, second pass: the stray line inside the light rail.
 
-.analysis-tab:not(.active):disabled {
-    opacity: 0.55;
+   The tab column is styled as a glass segmented control in the light
+   theme (:root:not([data-theme="dark"]) .analysis-subnav-tabs), and its
+   frost edge is an inset 1px #E3E7E4 shadow. In the side rail the column
+   is already inside the panel, so that inset shadow paints a second
+   bordered box inside the rail: 1px at CSS x=10 and x=52 at 360, running
+   the full height. The panel owns the edge; the column keeps no box.
+--------------------------------------------------------- */
+:root:not([data-theme="dark"]) .analysis-subnav[data-layout="side"] .analysis-subnav-tabs {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
 }
