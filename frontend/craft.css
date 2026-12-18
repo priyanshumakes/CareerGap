@@ -2049,6 +2049,30 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
     }
 }
 
+/* The rail's keyboard ring. The tab itself is a 44px square with no
+   radius, so a ring on the tab is a hard box around the icon and the
+   label. The rounded shape on the rail is the 42px icon square, so the
+   ring follows that instead: 2px of rail colour as a gap, then 2px of
+   accent, both on the icon's 13px corner. The gap keeps the ring
+   readable when the item is active and the square is accent-filled.
+   Still keyboard only, so a tap or a click never draws it. */
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:focus-visible {
+    outline: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab:focus-visible::before {
+    box-shadow: inset 0 0 0 2px var(--cg-accent);
+}
+
+/* When the item is the current section its square is accent-filled, so
+   the ring flips to the ink colour on that fill and adds an accent line
+   outside the square, which keeps it readable against the rail. */
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab.active:focus-visible::before {
+    box-shadow:
+        inset 0 0 0 2px var(--cg-accent-ink),
+        0 0 0 2px var(--cg-accent);
+}
+
 #subnav-overview::before {
     -webkit-mask-image: <rect x='3.2' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='3.2' y='13.6' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='13.6' width='7.2' height='7.2' rx='2.2'/>;
     mask-image: <rect x='3.2' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='3.2' width='7.2' height='7.2' rx='2.2'/><rect x='3.2' y='13.6' width='7.2' height='7.2' rx='2.2'/><rect x='13.6' y='13.6' width='7.2' height='7.2' rx='2.2'/>;
