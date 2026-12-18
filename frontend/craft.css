@@ -2727,22 +2727,25 @@ html.cg-wiping *::after {
 }
 
 /* The logo sits bare on the page, as in his reference. What keeps it
-   readable is not a surface of its own but a soft scrim that only
-   exists once the page has scrolled: a gradient from the page colour
-   that fades out downward, with no edge, no rim and no fill at rest.
-   The scrolled class is set by script.js. */
+   readable is a scrim that only exists once the page has scrolled: the
+   page's own colour, opaque across the whole header band and past the
+   wordmark's glyphs, then fading out below it with no edge and no rim.
+   At rest there is nothing. The state is driven by an
+   IntersectionObserver sentinel in script.js, so it is right on load,
+   after a restored scroll, on resize and after a view change - not
+   only on a user scroll. */
 :root .navbar::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 0 0 -30px 0;
     z-index: -1;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 180ms var(--cg-ease);
+    transition: opacity 160ms var(--cg-ease);
     background: linear-gradient(
         to bottom,
-        rgba(250, 249, 245, 0.94) 0%,
-        rgba(250, 249, 245, 0.88) 58%,
+        rgba(250, 249, 245, 0.98) 0%,
+        rgba(250, 249, 245, 0.98) 74%,
         rgba(250, 249, 245, 0) 100%
     );
 }
@@ -2750,9 +2753,9 @@ html.cg-wiping *::after {
 :root[data-theme="dark"] .navbar::before {
     background: linear-gradient(
         to bottom,
-        rgba(22, 27, 20, 0.94) 0%,
-        rgba(22, 27, 20, 0.88) 58%,
-        rgba(22, 27, 20, 0) 100%
+        rgba(20, 25, 18, 0.98) 0%,
+        rgba(20, 25, 18, 0.98) 74%,
+        rgba(20, 25, 18, 0) 100%
     );
 }
 

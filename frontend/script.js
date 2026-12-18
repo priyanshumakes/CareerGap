@@ -8625,27 +8625,45 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 /* The header has no surface of its own. Once the page has scrolled,
-   a soft scrim fades in behind the logo row so the wordmark stays
-   readable over whatever passes under it; at rest there is nothing. */
+   a scrim fades in behind the logo row so the wordmark stays readable
+   over whatever passes under it; at rest there is nothing. The state
+   is read from a sentinel at the top of the document, so it is correct
+   on load, after a restored scroll, on resize and after a view change,
+   not only when the user scrolls. */
 (function () {
     const header = document.querySelector(".navbar");
     if (!header) {
         return;
     }
-    let queued = false;
-    function apply() {
-        queued = false;
-        header.classList.toggle("cg-header-scrolled", window.scrollY > 4);
+
+    const sentinel = document.createElement("div");
+    sentinel.setAttribute("aria-hidden", "true");
+    sentinel.style.cssText =
+        "position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;";
+    document.body.appendChild(sentinel);
+
+    function setState(scrolled) {
+        header.classList.toggle("cg-header-scrolled", scrolled);
     }
-    window.addEventListener(
-        "scroll",
-        function () {
-            if (!queued) {
-                queued = true;
-                window.requestAnimationFrame(apply);
-            }
-        },
-        { passive: true }
-    );
-    apply();
+
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+            setState(!entries[0].isIntersecting);
+        }).observe(sentinel);
+    }
+
+    function check() {
+        setState((window.scrollY || window.pageYOffset || 0) > 4);
+    }
+
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    window.addEventListener("load", check);
+    window.addEventListener("pageshow", check);
+    window.addEventListener("popstate", check);
+    document.addEventListener("click", function () {
+        requestAnimationFrame(check);
+        setTimeout(check, 120);
+    }, true);
 })();
