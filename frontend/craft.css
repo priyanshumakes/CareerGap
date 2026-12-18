@@ -2544,3 +2544,45 @@ html.cg-wiping *::after {
         padding-left: calc(var(--cg-rail-w) + var(--cg-rail-gap));
     }
 }
+
+/* ---------------------------------------------------------
+   Phone rail polish.
+   1. One panel: the inner container does not draw its own outline
+      inside the rail's edge.
+   2. Icon-only at phone width, so no label can clip against the
+      64px edge; the active tab is the pill, not a word.
+   3. The active tab is never dimmed, even when its neighbours are
+      unavailable in this report.
+--------------------------------------------------------- */
+.analysis-subnav[data-layout="side"] .analysis-subnav-inner {
+    border: none;
+    box-shadow: var(--cg-shadow-md);
+}
+
+@media (max-width: 700px) {
+    .analysis-subnav[data-layout="side"] .cg-rail-label {
+        display: none;
+    }
+
+    .analysis-subnav[data-layout="side"] .analysis-subnav-tab {
+        gap: 0;
+        padding: 10px 4px;
+    }
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab[disabled].active {
+    opacity: 1;
+    filter: none;
+    background: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+/* On a phone the rail sits directly on the page, with no content behind
+   it to frost, so the glass layer only lightened it. Dark keeps the page
+   colour and the blur, and drops the image. */
+@media (max-width: 700px) {
+    :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-inner {
+        background-image: none;
+        background-color: rgba(26, 31, 24, 0.72);
+    }
+}
