@@ -2747,27 +2747,29 @@ html.cg-wiping *::after {
    dark glass with a hairline rim in dark, grain in both, and a
    soft shadow so it reads as floating over the page. */
 :root:not([data-theme="dark"]) .primary-nav {
-    background-color: rgba(252, 251, 247, 0.95);
+    background-color: rgba(252, 251, 247, 0.42);
     background-image: var(--cg-grain);
     background-size: 128px 128px;
     background-repeat: repeat;
     background-origin: padding-box;
     background-clip: padding-box;
-    -webkit-backdrop-filter: var(--cg-frost-blur);
-    backdrop-filter: var(--cg-frost-blur);
+    /* The capsule is the glass, so it carries its own blur rather than
+       the shared frost token: at a 0.42 fill the shared one reads flat. */
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(26px) saturate(150%);
     border: 1px solid rgba(34, 36, 30, 0.10);
     box-shadow: var(--cg-frost-edge), 0 12px 28px -16px rgba(26, 28, 24, 0.38);
 }
 
 :root[data-theme="dark"] .primary-nav {
-    background-color: rgba(38, 44, 33, 0.94);
+    background-color: rgba(38, 44, 33, 0.48);
     background-image: var(--cg-grain);
     background-size: 128px 128px;
     background-repeat: repeat;
     background-origin: padding-box;
     background-clip: padding-box;
-    -webkit-backdrop-filter: var(--cg-frost-blur);
-    backdrop-filter: var(--cg-frost-blur);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(26px) saturate(150%);
     border: 1px solid rgba(198, 216, 167, 0.20);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 30px -16px rgba(0, 0, 0, 0.75);
 }
@@ -2776,6 +2778,50 @@ html.cg-wiping *::after {
    rule flattened it to nothing because the bar used to carry the
    surface. The bar does not any more, so the capsule keeps the glass,
    its rim and its own inner padding at both widths. */
+/* The glass has to sit on the scroll wrapper at phone widths: that
+   wrapper carries a mask for the right-edge fade, and a mask on an
+   ancestor becomes the backdrop root for everything inside it, which
+   left the capsule's own blur with nothing to sample. The wrapper has
+   the capsule's shape, so the glass looks the same; the capsule keeps
+   its rim, shadow and padding and goes transparent. */
+@media (max-width: 700px) {
+    .primary-nav-scroll {
+        background-color: rgba(252, 251, 247, 0.42);
+        background-image: var(--cg-grain);
+        background-size: 128px 128px;
+        background-repeat: repeat;
+        border-radius: var(--cg-r-pill);
+        -webkit-backdrop-filter: blur(26px) saturate(150%);
+        backdrop-filter: blur(26px) saturate(150%);
+    }
+
+    :root[data-theme="dark"] .primary-nav-scroll {
+        background-color: rgba(38, 44, 33, 0.48);
+    }
+
+    :root:not([data-theme="dark"]) .primary-nav,
+    :root[data-theme="dark"] .primary-nav {
+        background-color: transparent;
+        background-image: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* No backdrop-filter, no glass: the capsule and its phone wrapper go
+   back to the near-opaque fills they had before, so a label never sits
+   on live page content. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root:not([data-theme="dark"]) .primary-nav,
+    :root:not([data-theme="dark"]) .primary-nav-scroll {
+        background-color: rgba(252, 251, 247, 0.95);
+    }
+
+    :root[data-theme="dark"] .primary-nav,
+    :root[data-theme="dark"] .primary-nav-scroll {
+        background-color: rgba(38, 44, 33, 0.94);
+    }
+}
 @media (max-width: 700px) {
     :root:not([data-theme="dark"]) .primary-nav,
     :root[data-theme="dark"] .primary-nav {
@@ -2784,52 +2830,10 @@ html.cg-wiping *::after {
     }
 }
 
-/* The logo sits bare on the page, as in his reference. What keeps it
-   readable is a scrim that only exists once the page has scrolled: the
-   page's own colour, opaque across the whole header band and past the
-   wordmark's glyphs, then fading out below it with no edge and no rim.
-   At rest there is nothing. The state is driven by an
-   IntersectionObserver sentinel in script.js, so it is right on load,
-   after a restored scroll, on resize and after a view change - not
-   only on a user scroll. */
-:root .navbar::before {
-    content: "";
-    position: absolute;
-    /* 10px above the header's own top, so a fractional scroll offset
-       cannot leave a sliver of content above the band. */
-    inset: -10px 0 -28px 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 160ms var(--cg-ease);
-    background: linear-gradient(
-        to bottom,
-        rgb(250, 249, 245) 0,
-        rgb(250, 249, 245) calc(100% - 38px),
-        rgba(250, 249, 245, 0) 100%
-    );
-}
-
-:root[data-theme="dark"] .navbar::before {
-    background: linear-gradient(
-        to bottom,
-        rgb(26, 31, 24) 0,
-        rgb(26, 31, 24) calc(100% - 38px),
-        rgba(26, 31, 24, 0) 100%
-    );
-}
-
-:root .navbar.cg-header-scrolled::before {
-    opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    :root .navbar::before {
-        transition: none;
-    }
-}
-
-
+/* The header carries no band of its own any more: no scrim, no glass
+   layer, nothing behind the logo row. The one surface in the header is
+   the nav capsule, and it is the glass. Content scrolling behind the
+   logo is reported, not covered. */
 
 /* ---------------------------------------------------------
    No tap highlight on the header's controls.
