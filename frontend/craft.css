@@ -2586,3 +2586,18 @@ html.cg-wiping *::after {
         background-color: rgba(26, 31, 24, 0.72);
     }
 }
+
+
+/* A selected tab that is also disabled must still read as the selected
+   one, so the dimming never applies to .active. */
+.analysis-tab.active,
+.analysis-tab.active:disabled {
+    opacity: 1;
+    background: var(--accent-solid);
+    border-color: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+.analysis-tab:not(.active):disabled {
+    opacity: 0.55;
+}
