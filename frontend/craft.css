@@ -2563,8 +2563,7 @@ html.cg-wiping *::after {
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab[disabled].active {
     opacity: 1;
     filter: none;
-    background: var(--accent-solid);
-    color: var(--on-accent);
+    background: transparent;
 }
 
 
@@ -2587,29 +2586,50 @@ html.cg-wiping *::after {
 }
 
 
+
 /* ---------------------------------------------------------
    The rail, matched to his reference.
 
-   The active item is the tab itself: a rounded square, the icon
-   on top and the label under it inside the fill, white on the
-   accent. The other five stay bare icons until hover or focus,
-   which is what his screenshots show. The square is 44px at both
-   widths so it reads the same on a phone and on desktop.
+   The square is the icon's own box: 42px, accent filled when the
+   tab is active, white icon on top. The label sits below the
+   square, on the rail, in the theme's accent colour. The square is
+   never stretched to hold text.
 --------------------------------------------------------- */
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab {
     width: 44px;
     margin: 0 auto;
-    padding: 8px 0;
-    min-height: 58px;
+    padding: 0;
+    min-height: 0;
     gap: 4px;
-    border-radius: 14px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
     text-align: center;
 }
 
-/* The label keeps its own line at rest, so the rail's rhythm never
-   shifts, and it fades in on the active, hovered or focused item
-   instead of folding. It is never clipped: the longest label,
-   Resources, is 44px wide and the square is 44px. */
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab::before {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background-size: 22px 22px;
+    background-position: center;
+    background-color: transparent;
+    transition: background-color 170ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab.active,
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab.active:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+.analysis-subnav[data-layout="side"] .analysis-subnav-tab.active::before {
+    background-color: var(--accent-solid);
+}
+
+/* The label keeps its line at rest, so the rail's rhythm never
+   shifts, and it fades in on the active, hovered or focused item.
+   Nothing is clipped: the longest label, Resources, is 44px. */
 .analysis-subnav[data-layout="side"] .cg-rail-label {
     width: 100%;
     max-height: none;
@@ -2619,11 +2639,27 @@ html.cg-wiping *::after {
     line-height: 1.05;
     letter-spacing: 0.01em;
     white-space: nowrap;
+    color: var(--accent-solid);
     transition: opacity 150ms var(--cg-ease);
+}
+
+:root[data-theme="dark"] .analysis-subnav[data-layout="side"] .cg-rail-label {
+    color: #FFFFFF;
 }
 
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab.active .cg-rail-label,
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover .cg-rail-label,
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab:focus-visible .cg-rail-label {
     opacity: 1;
+}
+
+/* The rail's glass keeps the grain and drops the sheen: his
+   reference is one flat dark green-grey at every height, not a
+   panel that fades from silver at the top to black at the bottom. */
+:root .analysis-subnav[data-layout="side"] .analysis-subnav-inner {
+    background-image: var(--cg-grain);
+    background-size: 128px 128px;
+    background-repeat: repeat;
+    background-origin: padding-box;
+    background-clip: padding-box;
 }
