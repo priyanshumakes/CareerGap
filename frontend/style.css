@@ -10918,3 +10918,22 @@ html[data-theme="light"] .hero-illustration .orbit-dot { fill: #2E6038; }
     gap: 14px;
 
 }
+
+/* ---------------------------------------------------------
+   Dark CTA contrast. The dark theme's accent fill (#5A7650) sits
+   at 3.33:1 against the page (#1A1F18), so the primary action
+   recedes into the background, and its cream label is only
+   4.59:1 on that fill. The dark theme already carries a light
+   green (--pistachio, #A8C488); using it as the fill with a near
+   black label puts the button at 8.6:1 against the page and the
+   label at 8.6:1 on the fill. Light theme is untouched: it is
+   scoped to the dark attribute.
+--------------------------------------------------------- */
+:root[data-theme="dark"] .hero-button {
+    background: var(--pistachio);
+    color: #14201A;
+}
+
+:root[data-theme="dark"] .hero-button span {
+    color: #14201A;
+}

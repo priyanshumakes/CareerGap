@@ -2465,3 +2465,70 @@ html.cg-wiping *::after {
         animation: none;
     }
 }
+
+/* =========================================================
+   23. DARK KEEPS EVERY FEATURE, NOT THE GLASS
+
+   His instruction: dark goes back to what it looked like a week
+   ago, and nothing is removed. So the craft material - the page
+   wash, the grain, the see-through navbar, the glass slabs - is
+   taken off the dark side only, and every dark value below is the
+   one measured from 2f34b9e. The nav motion, the carousel, the
+   subnav shelf, the type scale and the layout are untouched in
+   both themes; light keeps the whole craft treatment.
+========================================================= */
+:root[data-theme="dark"] body::before {
+    background-image: none;
+}
+
+:root[data-theme="dark"] .navbar {
+    background-color: rgba(26, 31, 24, 0.92);
+    background-image: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .primary-nav,
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .profile-trigger {
+    background-color: #2A3226;
+    background-image: none;
+}
+
+:root[data-theme="dark"] .hero-content {
+    background: rgba(237, 240, 229, 0.043);
+    background-image: none;
+    border-color: rgba(168, 196, 136, 0.26);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .site-footer {
+    background: #5A7650;
+    background-image: none;
+}
+
+:root[data-theme="dark"] .dashboard-section {
+    background-image: none;
+}
+
+:root[data-theme="dark"] .analysis-card,
+:root[data-theme="dark"] .dashboard-card,
+:root[data-theme="dark"] .resume-list-panel,
+:root[data-theme="dark"] .resume-editor-panel,
+:root[data-theme="dark"] .analysis-history-item,
+:root[data-theme="dark"] .resume-list-item,
+:root[data-theme="dark"] .pillar-card,
+:root[data-theme="dark"] .score-card,
+:root[data-theme="dark"] .results-quote {
+    background-color: #23281E;
+    background-image: none;
+    border-color: rgba(198, 216, 167, 0.18);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+/* The active tab sits on the pistachio glider; it does not paint
+   its own fill. */
+:root[data-theme="dark"] body:not(.account-page) .primary-nav .primary-nav-btn.active {
+    background: transparent;
+    color: #23281E;
+    box-shadow: none;
+}

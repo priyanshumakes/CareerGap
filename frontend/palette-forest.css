@@ -117,3 +117,17 @@
 :root:not([data-theme="dark"]) .resource-group-icon {
     background: var(--pistachio-light);
 }
+
+/* ---------------------------------------------------------------------
+   The logo opts out of the palette. The mark is built from three tokens:
+   the C ring takes --olive-dark, the detached dash's edge takes --olive,
+   and its core takes --pistachio. The forest palette darkened all three,
+   which flattened the dash into the C: the pale green core that separated
+   them became forest green. These are the 2f34b9e light values, scoped to
+   the logo, so the mark keeps the contrast it was drawn with.
+--------------------------------------------------------------------- */
+:root:not([data-theme="dark"]) .brand-logo {
+    --olive-dark: #354832;
+    --olive: #4B6043;
+    --pistachio: #C6D8A7;
+}
