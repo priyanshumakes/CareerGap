@@ -2843,6 +2843,17 @@ html.cg-wiping *::after {
    the nav capsule, and it is the glass. Content scrolling behind the
    logo is reported, not covered. */
 
+/* So the logo row gets out of the way instead of sitting on the page:
+   the wordmark and the two controls in that row fade out over the first
+   40px of scroll and come back at the top. One value, --cg-head-fade,
+   set by script.js from the scroll position; nothing is drawn behind
+   them. Without JS the value stays 0 and the row simply stays visible. */
+:root .brand,
+:root .theme-toggle,
+:root .profile-trigger {
+    opacity: calc(1 - var(--cg-head-fade, 0));
+}
+
 /* ---------------------------------------------------------
    No tap highlight on the header's controls.
 

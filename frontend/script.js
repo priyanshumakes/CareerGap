@@ -8624,16 +8624,27 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-/* The header has no surface of its own. Once the page has scrolled,
-   a scrim fades in behind the logo row so the wordmark stays readable
-   over whatever passes under it; at rest there is nothing. The state
-   is read from a sentinel at the top of the document, so it is correct
-   on load, after a restored scroll, on resize and after a view change,
-   not only when the user scrolls. */
+/* The header has no surface of its own, so the logo row fades out as
+   the page scrolls instead of sitting on top of whatever passes under
+   it: gone by the time content reaches the wordmark, back at the top.
+   One number drives it - --cg-head-fade, 0 at the top and 1 after
+   HEAD_FADE_PX - and CSS turns that into the row's opacity. The state
+   is read from a sentinel at the top of the document plus the scroll
+   handlers below, so it is correct on load, after a restored scroll,
+   on resize and after a view change, not only when the user scrolls. */
 (function () {
     const header = document.querySelector(".navbar");
     if (!header) {
         return;
+    }
+
+    const HEAD_FADE_PX = 40;
+    const root = document.documentElement;
+
+    function setFade() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        const t = Math.min(1, Math.max(0, y / HEAD_FADE_PX));
+        root.style.setProperty("--cg-head-fade", t.toFixed(3));
     }
 
     const sentinel = document.createElement("div");
@@ -8654,6 +8665,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function check() {
         setState((window.scrollY || window.pageYOffset || 0) > 4);
+        setFade();
     }
 
     check();
