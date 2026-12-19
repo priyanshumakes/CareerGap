@@ -4297,13 +4297,462 @@ analysisHistoryList.innerHTML =
                 );
         }
 
+        // =================================================
+        // AI ADVICE SIGNAL CARDS
+        // =================================================
+
+// The advisor answers in fixed fields, so the section renders a
+        // verdict, a standing tile, a gap tile with two evidence bars, a
+        // checklist and a project note. Every number comes from the
+        // deterministic analysis the backend sends; this layer only
+        // formats it. A field the advisor omitted is dropped rather than
+        // filled in here, so a partial answer still tells the truth.
+        function adviceText(
+            value
+        ) {
+
+            return typeof value ===
+                "string"
+                ? value.trim()
+                : "";
+        }
+
+        function advicePercent(
+            value
+        ) {
+
+            // Number(null) is 0, which would draw an empty bar as a
+            // recorded zero. Unknown stays unknown.
+            if (
+                value === null ||
+                value === undefined ||
+                value === ""
+            ) {
+                return null;
+            }
+
+            const number =
+                Number(value);
+
+            if (!Number.isFinite(number)) {
+                return null;
+            }
+
+            return Math.max(
+                0,
+                Math.min(100, number)
+            );
+        }
+
+        function normalizeAdviceCards(
+            raw
+        ) {
+
+            if (
+                !raw ||
+                typeof raw !== "object" ||
+                Array.isArray(raw)
+            ) {
+                return null;
+            }
+
+            const verdict =
+                raw.verdict &&
+                typeof raw.verdict === "object"
+                    ? raw.verdict
+                    : {};
+
+            const standing =
+                raw.standing &&
+                typeof raw.standing === "object"
+                    ? raw.standing
+                    : {};
+
+            const gap =
+                raw.gap &&
+                typeof raw.gap === "object"
+                    ? raw.gap
+                    : null;
+
+            const project =
+                raw.project &&
+                typeof raw.project === "object"
+                    ? raw.project
+                    : null;
+
+            const cards = {
+                score: advicePercent(
+                    raw.score
+                ),
+                verdict: {
+                    headline: adviceText(
+                        verdict.headline
+                    ),
+                    summary: adviceText(
+                        verdict.summary
+                    ),
+                },
+                standing: {
+                    title: adviceText(
+                        standing.title
+                    ),
+                    body: adviceText(
+                        standing.body
+                    ),
+                },
+                gap:
+                    gap &&
+                    adviceText(gap.skill)
+                        ? {
+                              skill: adviceText(
+                                  gap.skill
+                              ),
+                              why: adviceText(
+                                  gap.why
+                              ),
+                              importance:
+                                  adviceText(
+                                      gap.importance
+                                  ),
+                              importancePercent:
+                                  advicePercent(
+                                      gap.importance_percent
+                                  ),
+                              demandPercent:
+                                  advicePercent(
+                                      gap.demand_percent
+                                  ),
+                          }
+                        : null,
+                moves: Array.isArray(
+                    raw.moves
+                )
+                    ? raw.moves
+                          .map(adviceText)
+                          .filter(Boolean)
+                          .slice(0, 3)
+                    : [],
+                project:
+                    project &&
+                    adviceText(project.name)
+                        ? {
+                              name: adviceText(
+                                  project.name
+                              ),
+                              note: adviceText(
+                                  project.note
+                              ),
+                          }
+                        : null,
+            };
+
+            const hasContent = Boolean(
+                cards.verdict.headline ||
+                    cards.verdict.summary ||
+                    cards.standing.title ||
+                    cards.standing.body ||
+                    cards.gap ||
+                    cards.moves.length ||
+                    (cards.project &&
+                        cards.project.note)
+            );
+
+            return hasContent
+                ? cards
+                : null;
+        }
+
+        function renderAdviceBar(
+            label,
+            percent,
+            valueLabel
+        ) {
+
+            const track =
+                percent === null
+                    ? '<div class="advice-bar advice-bar-empty"><i style="width: 0;"></i></div>'
+                    : '<div class="advice-bar"><i style="width: ' +
+                      percent +
+                      '%;"></i></div>';
+
+            // Label and value share the first line; the bar takes the
+            // full width underneath, so the track stays long enough to
+            // read on a phone.
+            return `
+                <div class="advice-bar-row">
+
+                    <span class="advice-bar-label">
+                        ${label}
+                    </span>
+
+                    <em class="advice-bar-value">
+                        ${escapeHTML(valueLabel)}
+                    </em>
+
+                    ${track}
+
+                </div>
+            `;
+        }
+
+        function renderAdviceCards(
+            cards
+        ) {
+
+            const ring =
+                cards.score === null
+                    ? ""
+                    : `
+                        <div
+                            class="advice-ring"
+                            style="--advice-score: ${cards.score}%;"
+                        >
+                            <b>
+                                ${Math.round(
+                                    cards.score
+                                )}
+                            </b>
+                        </div>
+                    `;
+
+            const verdict =
+                cards.verdict.headline ||
+                cards.verdict.summary
+                    ? `
+                        <div class="advice-verdict">
+
+                            ${ring}
+
+                            <div class="advice-verdict-copy">
+
+                                ${
+                                    cards.verdict
+                                        .headline
+                                        ? `
+                                            <div class="advice-headline">
+                                                ${escapeHTML(
+                                                    cards
+                                                        .verdict
+                                                        .headline
+                                                )}
+                                            </div>
+                                        `
+                                        : ""
+                                }
+
+                                ${
+                                    cards.verdict
+                                        .summary
+                                        ? `
+                                            <div class="advice-summary">
+                                                ${escapeHTML(
+                                                    cards
+                                                        .verdict
+                                                        .summary
+                                                )}
+                                            </div>
+                                        `
+                                        : ""
+                                }
+
+                            </div>
+
+                        </div>
+                    `
+                    : "";
+
+            const standing =
+                cards.standing.title ||
+                cards.standing.body
+                    ? `
+                        <div class="advice-tile">
+
+                            <div class="advice-label">
+                                Where you stand
+                            </div>
+
+                            ${
+                                cards.standing.title
+                                    ? `
+                                        <div class="advice-title">
+                                            ${escapeHTML(
+                                                cards
+                                                    .standing
+                                                    .title
+                                            )}
+                                        </div>
+                                    `
+                                    : ""
+                            }
+
+                            ${
+                                cards.standing.body
+                                    ? `
+                                        <div class="advice-body">
+                                            ${escapeHTML(
+                                                cards
+                                                    .standing
+                                                    .body
+                                            )}
+                                        </div>
+                                    `
+                                    : ""
+                            }
+
+                        </div>
+                    `
+                    : "";
+
+            const gap = cards.gap
+                ? `
+                    <div class="advice-tile">
+
+                        <div class="advice-label">
+                            Close this gap
+                        </div>
+
+                        <div class="advice-title">
+                            ${escapeHTML(
+                                cards.gap.skill
+                            )}
+                        </div>
+
+                        <div class="advice-bars">
+
+                            ${renderAdviceBar(
+                                "Job importance",
+                                cards.gap
+                                    .importancePercent,
+                                cards.gap
+                                    .importance ||
+                                    "Not stated"
+                            )}
+
+                            ${renderAdviceBar(
+                                "Recorded demand",
+                                cards.gap
+                                    .demandPercent,
+                                cards.gap
+                                    .demandPercent ===
+                                    null
+                                    ? "No data"
+                                    : Math.round(
+                                          cards
+                                              .gap
+                                              .demandPercent
+                                      ) + "%"
+                            )}
+
+                        </div>
+
+                        ${
+                            cards.gap.why
+                                ? `
+                                    <div class="advice-body">
+                                        ${escapeHTML(
+                                            cards
+                                                .gap
+                                                .why
+                                        )}
+                                    </div>
+                                `
+                                : ""
+                        }
+
+                    </div>
+                `
+                : "";
+
+            const moves = cards.moves.length
+                ? `
+                    <div class="advice-tile">
+
+                        <div class="advice-label">
+                            Do this week
+                        </div>
+
+                        <div class="advice-checks">
+
+                            ${cards.moves
+                                .map(
+                                    function (
+                                        move
+                                    ) {
+
+                                        return `
+                                            <div class="advice-check">
+
+                                                <i
+                                                    class="advice-box"
+                                                    aria-hidden="true"
+                                                ></i>
+
+                                                <span>
+                                                    ${escapeHTML(
+                                                        move
+                                                    )}
+                                                </span>
+
+                                            </div>
+                                        `;
+                                    }
+                                )
+                                .join("")}
+
+                        </div>
+
+                    </div>
+                `
+                : "";
+
+            const project =
+                cards.project &&
+                cards.project.note
+                    ? `
+                        <div class="advice-tile advice-tile-last">
+
+                            <div class="advice-label">
+                                In your projects
+                            </div>
+
+                            <div class="advice-title">
+                                ${escapeHTML(
+                                    cards.project
+                                        .name
+                                )}
+                            </div>
+
+                            <div class="advice-body">
+                                ${escapeHTML(
+                                    cards.project.note
+                                )}
+                            </div>
+
+                        </div>
+                    `
+                    : "";
+
+            return (
+                verdict +
+                standing +
+                gap +
+                moves +
+                project
+            );
+        }
+
         function createAICareerAdvice(
             result
         ) {
 
-// The advisor stores plain text. Blank or non-text values carry no
-            // advice. A recorded advisor failure is reported inside the
-            // section instead of making the section disappear silently.
+// The advisor answers in fixed fields. A saved analysis from
+            // before this change only carries the plain-text mirror, so
+            // the markdown renderer stays as the fallback path.
+            const cards =
+                normalizeAdviceCards(
+                    result.ai_advice_cards
+                );
+
             const advice =
                 typeof result.ai_advice ===
                     "string"
@@ -4316,7 +4765,7 @@ analysisHistoryList.innerHTML =
                     ? result.ai_advice_error.trim()
                     : "";
 
-            if (!advice && !unavailable) {
+            if (!cards && !advice && !unavailable) {
                 return "";
             }
 
@@ -4347,13 +4796,17 @@ analysisHistoryList.innerHTML =
                     </div>
 
                     <div
-                        class="ai-advice-content"
+                        class="ai-advice-content${cards ? " ai-advice-cards" : ""}"
                     >
                         ${
-                            advice
+                            cards
+                                ? renderAdviceCards(
+                                      cards
+                                  )
+                                : advice
                                 ? renderAdviceMarkdown(
-                                    advice
-                                )
+                                      advice
+                                  )
                                 : `
                                     <div class="empty-state">
                                         ${escapeHTML(

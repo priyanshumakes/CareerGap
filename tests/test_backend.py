@@ -43,6 +43,27 @@ def authenticated_user(monkeypatch):
         None,
     )
 
+def _advice_fields(**overrides):
+    """The fixed-field answer the advisor returns for these tests."""
+    fields = {
+        "verdict_headline": "Test AI career advice.",
+        "verdict_summary": "One gap is holding the score down.",
+        "standing_title": "Your projects are the stronger evidence.",
+        "standing_body": "Two projects already show the API work this role asks for.",
+        "gap_skill": "FastAPI",
+        "gap_why": "The job lists it as required.",
+        "moves": [
+            "Ship one endpoint this week",
+            "Write the tests for it",
+            "Record a short walkthrough",
+        ],
+        "project_name": "Test API",
+        "project_note": "Add the missing endpoint so the project proves it.",
+    }
+    fields.update(overrides)
+    return fields
+
+
 def test_home_endpoint():
     response = client.get("/")
 
@@ -66,13 +87,15 @@ def test_analyze_accepts_valid_request(monkeypatch):
     monkeypatch.setattr(
         backend,
         "run_careergap",
-        lambda resume, job_description, projects: expected_result,
+        # A copy, because the endpoint attaches the advice to the
+        # result it is given.
+        lambda resume, job_description, projects: dict(expected_result),
     )
 
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "Test AI career advice.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
     payload = {
@@ -90,10 +113,19 @@ def test_analyze_accepts_valid_request(monkeypatch):
 
     assert response.status_code == 200
 
-    assert response.json() == {
-        **expected_result,
-        "ai_advice": "Test AI career advice.",
-    }
+    data = response.json()
+
+    cards = data.pop("ai_advice_cards")
+
+    assert cards["verdict"]["headline"] == "Test AI career advice."
+    assert "Test AI career advice." in data["ai_advice"]
+
+    data.pop("ai_advice")
+
+    # The deterministic analysis is returned untouched; the endpoint
+    # attaches the advice and the ATS scorecard beside it.
+    for key, value in expected_result.items():
+        assert data[key] == value
 
 
 def test_analyze_returns_github_recommendations(monkeypatch):
@@ -117,8 +149,8 @@ def test_analyze_returns_github_recommendations(monkeypatch):
 
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "Test AI career advice.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
     payload = {
@@ -301,8 +333,8 @@ def test_analyze_rate_limit_blocks_excessive_requests(monkeypatch):
 
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "Test AI career advice.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
     # Reset the in-memory rate-limit storage so this test
@@ -426,8 +458,8 @@ def test_analyze_preserves_curated_resources(monkeypatch):
     )
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: None,
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
     backend.limiter._storage.reset()
@@ -481,7 +513,7 @@ def test_analyze_passes_job_keywords_to_ats_scorecard(monkeypatch):
 
     monkeypatch.setattr(backend, "run_careergap", mock_run_careergap)
     monkeypatch.setattr(backend, "calculate_ats_scorecard", mock_calculate_ats_scorecard)
-    monkeypatch.setattr(backend, "generate_career_advice", lambda x: None)
+    monkeypatch.setattr(backend, "generate_career_advice_fields", lambda x: _advice_fields())
 
     backend.limiter._storage.reset()
 

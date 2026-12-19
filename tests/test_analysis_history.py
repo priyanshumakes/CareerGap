@@ -29,6 +29,27 @@ def authenticated_user():
     )
 
 
+def _advice_fields(**overrides):
+    """The fixed-field answer the advisor returns for these tests."""
+    fields = {
+        "verdict_headline": "Test AI career advice.",
+        "verdict_summary": "One gap is holding the score down.",
+        "standing_title": "Your projects are the stronger evidence.",
+        "standing_body": "Two projects already show the API work this role asks for.",
+        "gap_skill": "FastAPI",
+        "gap_why": "The job lists it as required.",
+        "moves": [
+            "Ship one endpoint this week",
+            "Write the tests for it",
+            "Record a short walkthrough",
+        ],
+        "project_name": "Test API",
+        "project_note": "Add the missing endpoint so the project proves it.",
+    }
+    fields.update(overrides)
+    return fields
+
+
 def test_analyses_returns_history(
     authenticated_user,
     monkeypatch,
@@ -346,8 +367,8 @@ def analyze_client(monkeypatch):
 
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "Test AI career advice.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
     monkeypatch.setattr(

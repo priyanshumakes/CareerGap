@@ -42,7 +42,41 @@ EXPECTED_ANALYSIS = {
     "matched_skills": ["Python"],
     "missing_skills": ["FastAPI"],
     "score": 50.0,
+    # The card payload reads the gap and the project from the
+    # deterministic analysis, so the stub carries both.
+    "skill_priorities": [
+        {
+            "skill": "FastAPI",
+            "importance": "Required",
+            "market_demand": 54.0,
+            "priority": "HIGH",
+        }
+    ],
+    "project_analysis": [
+        {"name": "Test API", "skills": ["Python"]}
+    ],
 }
+
+
+def _advice_fields(**overrides):
+    """The fixed-field answer the advisor returns for these tests."""
+    fields = {
+        "verdict_headline": "Test AI career advice.",
+        "verdict_summary": "One gap is holding the score down.",
+        "standing_title": "Your projects are the stronger evidence.",
+        "standing_body": "Two projects already show the API work this role asks for.",
+        "gap_skill": "FastAPI",
+        "gap_why": "The job lists it as required.",
+        "moves": [
+            "Ship one endpoint this week",
+            "Write the tests for it",
+            "Record a short walkthrough",
+        ],
+        "project_name": "Test API",
+        "project_note": "Add the missing endpoint so the project proves it.",
+    }
+    fields.update(overrides)
+    return fields
 
 
 @pytest.fixture(autouse=True)
@@ -93,8 +127,8 @@ def analysis_environment(monkeypatch):
 def test_successful_advice_reaches_the_frontend(monkeypatch):
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "1. Close the Docker gap.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
     response = client.post("/analyze", json=PAYLOAD)
@@ -103,15 +137,22 @@ def test_successful_advice_reaches_the_frontend(monkeypatch):
 
     data = response.json()
 
-    assert data["ai_advice"] == "1. Close the Docker gap."
+    cards = data["ai_advice_cards"]
+
+    assert cards["verdict"]["headline"] == "Test AI career advice."
+    assert cards["gap"]["skill"] == "FastAPI"
+    assert len(cards["moves"]) == 3
+
+    # The plain-text mirror keeps older clients readable.
+    assert "Test AI career advice." in data["ai_advice"]
     assert "ai_advice_error" not in data
 
 
 def test_successful_advice_does_not_change_the_analysis(monkeypatch):
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "Advice.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
     data = client.post("/analyze", json=PAYLOAD).json()
@@ -126,8 +167,8 @@ def test_saved_record_keeps_the_advice(monkeypatch):
 
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "Stored advice.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(verdict_headline="Stored advice."),
     )
 
     def capture(**kwargs):
@@ -141,13 +182,17 @@ def test_saved_record_keeps_the_advice(monkeypatch):
 
     client.post("/analyze", json=PAYLOAD)
 
-    assert saved["analysis"]["ai_advice"] == "Stored advice."
+    assert (
+        saved["analysis"]["ai_advice_cards"]["verdict"]["headline"]
+        == "Stored advice."
+    )
+    assert "Stored advice." in saved["analysis"]["ai_advice"]
 
 
 def test_advisor_exception_is_reported(monkeypatch):
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
+        "generate_career_advice_fields",
         _raise(RuntimeError("quota exceeded")),
     )
 
@@ -164,7 +209,7 @@ def test_advisor_exception_is_reported(monkeypatch):
 def test_advisor_exception_does_not_change_the_analysis(monkeypatch):
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
+        "generate_career_advice_fields",
         _raise(RuntimeError("quota exceeded")),
     )
 
@@ -180,7 +225,7 @@ def test_advisor_exception_still_saves_the_analysis(monkeypatch):
 
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
+        "generate_career_advice_fields",
         _raise(RuntimeError("quota exceeded")),
     )
 
@@ -203,7 +248,7 @@ def test_advisor_exception_still_saves_the_analysis(monkeypatch):
 def test_advisor_failure_is_logged(monkeypatch, capsys):
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
+        "generate_career_advice_fields",
         _raise(RuntimeError("quota exceeded")),
     )
 
@@ -229,7 +274,7 @@ def test_advisor_failure_log_does_not_expose_the_api_key(
 
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
+        "generate_career_advice_fields",
         _raise(
             RuntimeError(
                 "request to https://generativelanguage.googleapis.com/"
@@ -252,7 +297,7 @@ def test_backend_no_longer_depends_on_the_advisor_at_import(
     """A missing advisor config must not stop analyses from running."""
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
+        "generate_career_advice_fields",
         _raise(
             RuntimeError("GROQ_API_KEY is not configured.")
         ),

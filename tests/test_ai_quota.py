@@ -88,14 +88,35 @@ def _mock_analyze(monkeypatch):
     )
     monkeypatch.setattr(
         backend,
-        "generate_career_advice",
-        lambda career_gap_data: "Advice.",
+        "generate_career_advice_fields",
+        lambda career_gap_data: _advice_fields(),
     )
 
 
 # ---------------------------------------------------------------------------
 # Unit tests: cap parsing and counters
 # ---------------------------------------------------------------------------
+
+def _advice_fields(**overrides):
+    """The fixed-field answer the advisor returns for these tests."""
+    fields = {
+        "verdict_headline": "Test AI career advice.",
+        "verdict_summary": "One gap is holding the score down.",
+        "standing_title": "Your projects are the stronger evidence.",
+        "standing_body": "Two projects already show the API work this role asks for.",
+        "gap_skill": "FastAPI",
+        "gap_why": "The job lists it as required.",
+        "moves": [
+            "Ship one endpoint this week",
+            "Write the tests for it",
+            "Record a short walkthrough",
+        ],
+        "project_name": "Test API",
+        "project_note": "Add the missing endpoint so the project proves it.",
+    }
+    fields.update(overrides)
+    return fields
+
 
 def test_missing_env_uses_defaults(monkeypatch):
     monkeypatch.delenv("AI_DAILY_USER_CAP", raising=False)
@@ -196,7 +217,7 @@ def test_analyze_429_does_not_call_the_ai(monkeypatch):
 
     monkeypatch.setattr(backend, "run_careergap", _counting_run)
     monkeypatch.setattr(
-        backend, "generate_career_advice", lambda data: "Advice."
+        backend, "generate_career_advice_fields", lambda data: _advice_fields()
     )
 
     assert client.post("/analyze", json=_analyze_payload()).status_code == 200

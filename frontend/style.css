@@ -125,43 +125,46 @@
    so cards and raised panels stay visible against the background (reference-site pattern
    of distinct bg/card/input layers), all built from the same olive/cream/sage hues. */
 [data-theme="dark"] {
-    --ref-page: #1A1F18;
-    --ref-green-dark: #C6D8A7;
-    --ref-green-primary: #A8C488;
-    --ref-green-pale: #2A3222;
-    --ref-green-border: #3E4A36;
-    --butter: #262D22;
-    --butter-deep: #1F251B;
-    --pistachio: #A8C488;
-    --pistachio-light: #303A28;
-    --pistachio-soft: #2E362A;
-    --olive: #C6D8A7;
-    --olive-dark: #F8F4E2;
-    --olive-soft: #A8C488;
-    --cream: #2A3226;
-    --white: #23281E;
-    --border: rgba(198, 216, 167, 0.18);
+    /* Forest night. The dark palette is one hue family - a green-black
+       page, two raised surfaces and a sage accent - so nothing warm or
+       olive-tinted is left to leak through. */
+    --ref-page: #0B120E;
+    --ref-green-dark: #E9F2E8;
+    --ref-green-primary: #7FB98A;
+    --ref-green-pale: #16211A;
+    --ref-green-border: #26332A;
+    --butter: #111A14;
+    --butter-deep: #0E1611;
+    --pistachio: #7FB98A;
+    --pistachio-light: #1B2620;
+    --pistachio-soft: #17211B;
+    --olive: #A8BCA9;
+    --olive-dark: #E9F2E8;
+    --olive-soft: #A8BCA9;
+    --cream: #111A14;
+    --white: #16211A;
+    --border: rgba(180, 214, 183, 0.16);
     --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
     --shadow-pop: 0 18px 45px rgba(0, 0, 0, 0.45);
-    --navbar-bg: rgba(26, 31, 24, 0.92);
+    --navbar-bg: rgba(11, 18, 14, 0.92);
     --navbar-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     --nav-pill-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
-    --hero-glow: rgba(168, 196, 136, 0.10);
+    --hero-glow: rgba(127, 185, 138, 0.12);
     --hero-cta-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     --hero-cta-shadow-hover: 0 20px 38px rgba(0, 0, 0, 0.55);
     --hero-description: var(--olive-soft);
-    /* Lifted deep olive: solid accent fills stay dark and keep warm-white
-       text at AA contrast while remaining clearly visible on the page. */
-    --accent-solid: #5A7650;
-    --on-accent: #F8F4E2;
-    --on-accent-muted: rgba(248, 244, 226, 0.86);
-    --on-accent-icon-bg: rgba(255, 248, 225, 0.16);
-    --on-accent-track: rgba(255, 255, 255, 0.22);
+    /* The accent is a light sage, so text on it is the near-black ink
+       rather than cream: 8.4:1 at label size. */
+    --accent-solid: #7FB98A;
+    --on-accent: #07110B;
+    --on-accent-muted: rgba(7, 17, 11, 0.74);
+    --on-accent-icon-bg: rgba(7, 17, 11, 0.10);
+    --on-accent-track: rgba(7, 17, 11, 0.18);
     --error-red: #D98B7A;
     --danger-soft: rgba(217, 139, 122, 0.14);
-    --field-focus-ring: 0 0 0 4px rgba(168, 196, 136, 0.22);
+    --field-focus-ring: 0 0 0 4px rgba(127, 185, 138, 0.22);
     --field-placeholder: var(--olive-soft);
-    --resume-placeholder: #8A9A7C;
+    --resume-placeholder: #7E8F84;
     --btn-danger-bg: var(--error-red);
     /* Native widgets (scrollbars, checkboxes, date pickers) follow the theme */
     color-scheme: dark;
@@ -182,6 +185,20 @@
 [data-theme="dark"] .resume-list-item-badge.updated,
 [data-theme="dark"] .resume-preview-skill {
     background: var(--pistachio-light);
+}
+
+/* Status chips are a light sage (or a warm cream when the skill is
+   unknown) in the light theme. Both are painted literals, so on the
+   forest-night page they re-surface on the dark tile here. */
+[data-theme="dark"] .skill-status.matched,
+[data-theme="dark"] .compatibility.high {
+    background: var(--pistachio-light);
+    color: var(--olive);
+}
+
+[data-theme="dark"] .compatibility.unknown {
+    background: var(--pistachio-soft);
+    color: var(--olive-soft);
 }
 
 
@@ -1892,7 +1909,7 @@ textarea:focus,
 
     border-radius: var(--radius-md);
 
-    background: rgba(198, 216, 167, 0.12);
+    background: var(--pistachio-soft);
 
 }
 
@@ -10830,14 +10847,14 @@ body:not(.account-page) .primary-nav .primary-nav-btn:focus-visible {
 
 /* Theme colours for the new pieces (dark first, light below). */
 html[data-theme="dark"] .hero-content {
-    background: rgba(237, 240, 229, 0.045);
-    border: 1px solid rgba(168, 196, 136, 0.26);
+    background: rgba(233, 242, 232, 0.045);
+    border: 1px solid rgba(127, 185, 138, 0.26);
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
 }
 
-html[data-theme="dark"] .hero-content::after { background: #A8C488; }
-html[data-theme="dark"] .hero-rail { background: rgba(168, 196, 136, 0.28); }
-html[data-theme="dark"] .hero-rail i { background: #A8C488; }
+html[data-theme="dark"] .hero-content::after { background: #7FB98A; }
+html[data-theme="dark"] .hero-rail { background: rgba(127, 185, 138, 0.28); }
+html[data-theme="dark"] .hero-rail i { background: #7FB98A; }
 
 html[data-theme="light"] .hero-content {
     background: rgba(255, 252, 242, 0.65);
@@ -10920,20 +10937,16 @@ html[data-theme="light"] .hero-illustration .orbit-dot { fill: #2E6038; }
 }
 
 /* ---------------------------------------------------------
-   Dark CTA contrast. The dark theme's accent fill (#5A7650) sits
-   at 3.33:1 against the page (#1A1F18), so the primary action
-   recedes into the background, and its cream label is only
-   4.59:1 on that fill. The dark theme already carries a light
-   green (--pistachio, #A8C488); using it as the fill with a near
-   black label puts the button at 8.6:1 against the page and the
-   label at 8.6:1 on the fill. Light theme is untouched: it is
-   scoped to the dark attribute.
+   Dark CTA contrast. The dark accent fill (#7FB98A) sits at
+   8.3:1 against the page (#0B120E), and its near-black label
+   (#07110B) sits at 8.4:1 on the fill. Light theme is
+   untouched: it is scoped to the dark attribute.
 --------------------------------------------------------- */
 :root[data-theme="dark"] .hero-button {
     background: var(--pistachio);
-    color: #14201A;
+    color: #07110B;
 }
 
 :root[data-theme="dark"] .hero-button span {
-    color: #14201A;
+    color: #07110B;
 }

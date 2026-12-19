@@ -32,7 +32,17 @@ else:
 
 from auth import get_current_user, security
 from career_gap import run_careergap
-from ai_advisor import DEFAULT_MODEL, build_client, generate_career_advice, safe_error_detail
+from advice_cards import (
+    build_advice_cards,
+    cards_have_content,
+    render_advice_text,
+)
+from ai_advisor import (
+    DEFAULT_MODEL,
+    build_client,
+    generate_career_advice_fields,
+    safe_error_detail,
+)
 from ai_quota import enforce_ai_quota
 from groq_provider import AIProviderError
 from ats_match import extract_job_keywords, calculate_ats_scorecard, analyze_resume_pdf
@@ -1221,7 +1231,20 @@ def analyze(
         # AI advice is an additional interpretation layer.
         # The deterministic CareerGap analysis remains the source of truth.
         try:
-            results["ai_advice"] = generate_career_advice(results)
+            # The advisor answers in fixed fields so the advice section
+            # can render a verdict, a gap tile with real evidence bars, a
+            # checklist and a project note instead of re-parsing prose.
+            advice_fields = generate_career_advice_fields(results)
+            advice_cards = build_advice_cards(results, advice_fields)
+
+            # A plain-text mirror keeps older clients and saved analyses
+            # readable; the cards are what the current frontend renders.
+            results["ai_advice_cards"] = advice_cards
+            results["ai_advice"] = (
+                render_advice_text(advice_cards)
+                if cards_have_content(advice_cards)
+                else None
+            )
         except Exception as error:
             # Log the failure so an unavailable advisor is diagnosable.
             # safe_error_detail redacts the API key, which SDK errors can
@@ -1232,6 +1255,7 @@ def analyze(
                 safe_error_detail(error),
             )
             results["ai_advice"] = None
+            results["ai_advice_cards"] = None
             results["ai_advice_error"] = (
                 "AI career advice is unavailable right now. "
                 "Your CareerGap analysis is complete and unaffected."

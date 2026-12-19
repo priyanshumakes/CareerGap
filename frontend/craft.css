@@ -126,15 +126,15 @@
 [data-theme="dark"] {
     /* The results shelf keeps the dark navbar fill, so the structural
        fix never lightens a dark surface. */
-    --cg-shelf-bg: rgba(26, 31, 24, 0.55);
+    --cg-shelf-bg: rgba(11, 18, 14, 0.55);
     --cg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDYnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     /* Dark capsule grain: the same noise at a lower alpha, because a white
        speckle on the dark glass reads about twice as strong. */
     --cg-grain-capsule: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDcnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
     --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMDgnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
 
-    --cg-hairline: rgba(198, 216, 167, 0.12);
-    --cg-hairline-strong: rgba(198, 216, 167, 0.2);
+    --cg-hairline: rgba(180, 214, 183, 0.16);
+    --cg-hairline-strong: rgba(180, 214, 183, 0.24);
 
     --cg-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
     --cg-shadow-sm:
@@ -150,15 +150,15 @@
         0 24px 48px rgba(0, 0, 0, 0.36);
 
     --cg-accent: var(--pistachio);
-    --cg-accent-ink: #1a1f18;
-    --cg-on: #6f9a76;
+    --cg-accent-ink: #07110b;
+    --cg-on: #5e8f6a;
 
-    --cg-input-bg: rgba(0, 0, 0, 0.22);
-    --cg-surface-2: rgba(198, 216, 167, 0.05);
-    --cg-ring: rgba(168, 196, 136, 0.2);
+    --cg-input-bg: rgba(0, 0, 0, 0.26);
+    --cg-surface-2: rgba(180, 214, 183, 0.06);
+    --cg-ring: rgba(127, 185, 138, 0.22);
 
-    --cg-toast-bg: rgba(38, 44, 33, 0.94);
-    --cg-toast-ink: #F8F4E2;
+    --cg-toast-bg: rgba(17, 26, 20, 0.94);
+    --cg-toast-ink: #E9F2E8;
 }
 
 /* =========================================================
@@ -227,7 +227,7 @@
 }
 
 [data-theme="dark"] .cg-switch {
-    background: #333b2d;
+    background: #1B2620;
     box-shadow: inset 0 0 0 1px var(--cg-hairline-strong);
 }
 
@@ -271,7 +271,7 @@
 }
 
 [data-theme="dark"] .cg-skel {
-    background: rgba(198, 216, 167, 0.2);
+    background: rgba(180, 214, 183, 0.2);
 }
 
 .cg-skel-line {
@@ -1112,7 +1112,7 @@ a:focus:not(:focus-visible) {
 [data-theme="dark"] .score-card {
     background: linear-gradient(
         135deg,
-        rgba(168, 196, 136, 0.1),
+        rgba(127, 185, 138, 0.1),
         var(--cream)
     );
 }
@@ -1265,7 +1265,7 @@ a:focus:not(:focus-visible) {
     --navbar-shadow: 0 6px 20px rgba(26, 28, 24, 0.06);
     --nav-pill-shadow: 0 4px 12px rgba(34, 36, 30, 0.18);
 
-    --hero-glow: rgba(198, 216, 167, 0.16);
+    --hero-glow: rgba(180, 214, 183, 0.16);
     --hero-cta-shadow: 0 12px 26px rgba(26, 28, 24, 0.14);
     --hero-cta-shadow-hover: 0 18px 34px rgba(26, 28, 24, 0.18);
     --hero-description: #5A5D54;
@@ -1423,7 +1423,7 @@ a:focus:not(:focus-visible) {
    opaque here, which is why the glass never read in dark. The
    palette is untouched - this is the fill, not a hue. */
 :root[data-theme="dark"] .navbar {
-    background-color: rgba(26, 31, 24, 0.5);
+    background-color: rgba(11, 18, 14, 0.5);
     -webkit-backdrop-filter: var(--cg-frost-blur);
     backdrop-filter: var(--cg-frost-blur);
 }
@@ -1436,7 +1436,7 @@ a:focus:not(:focus-visible) {
 :root[data-theme="dark"] .interview-modal-content,
 :root[data-theme="dark"] .ats-modal-content,
 :root[data-theme="dark"] .custom-select-options {
-    background-color: rgba(38, 44, 33, 0.30);
+    background-color: rgba(17, 26, 20, 0.30);
     -webkit-backdrop-filter: var(--cg-frost-blur);
     backdrop-filter: var(--cg-frost-blur);
     box-shadow: var(--cg-frost-edge), var(--cg-shadow-md);
@@ -1444,7 +1444,7 @@ a:focus:not(:focus-visible) {
 
 :root[data-theme="dark"] .profile-menu,
 :root[data-theme="dark"] .custom-select-options {
-    background-color: rgba(38, 44, 33, 0.62);
+    background-color: rgba(17, 26, 20, 0.62);
 }
 
 /* The small tiles that sit on the green panels keep their own
@@ -1455,7 +1455,7 @@ a:focus:not(:focus-visible) {
 :root[data-theme="dark"] .resume-list-item,
 :root[data-theme="dark"] .upgrade-item,
 :root[data-theme="dark"] .results-quote {
-    background-color: rgba(38, 44, 33, 0.5);
+    background-color: rgba(17, 26, 20, 0.5);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -1468,7 +1468,7 @@ a:focus:not(:focus-visible) {
     :root[data-theme="dark"] .interview-modal-content,
     :root[data-theme="dark"] .ats-modal-content,
     :root[data-theme="dark"] .custom-select-options {
-        background-color: #23281E;
+        background-color: #111A14;
     }
 }
 
@@ -2015,7 +2015,7 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
 
 @media (hover: hover) {
     :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .analysis-subnav-tab:hover {
-        background: rgba(198, 216, 167, 0.14);
+        background: rgba(180, 214, 183, 0.14);
         color: var(--ref-green-dark);
     }
 }
@@ -2156,7 +2156,7 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
     background-image:
         var(--cg-grain-page),
         linear-gradient(112deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 20%, rgba(255, 255, 255, 0) 36%),
-        radial-gradient(86% 58% at 0% 0%, rgba(142, 174, 112, 0.82), rgba(142, 174, 112, 0) 74%),
+        radial-gradient(86% 58% at 0% 0%, rgba(127, 185, 138, 0.82), rgba(127, 185, 138, 0) 74%),
         radial-gradient(62% 44% at 102% 12%, rgba(220, 186, 134, 0.68), rgba(220, 186, 134, 0) 74%),
         radial-gradient(82% 54% at 30% 56%, rgba(116, 150, 100, 0.52), rgba(116, 150, 100, 0) 74%),
         radial-gradient(66% 42% at 78% 94%, rgba(240, 230, 200, 0.85), rgba(240, 230, 200, 0) 76%),
@@ -2169,11 +2169,11 @@ body:has(.analysis-subnav[data-layout="side"]) .results-container {
     background-image:
         var(--cg-grain-page),
         linear-gradient(112deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 24%, rgba(255, 255, 255, 0) 42%),
-        radial-gradient(76% 48% at 2% -4%, rgba(138, 170, 108, 0.42), rgba(138, 170, 108, 0) 72%),
-        radial-gradient(58% 40% at 100% 18%, rgba(96, 128, 82, 0.36), rgba(96, 128, 82, 0) 74%),
-        radial-gradient(84% 56% at 34% 60%, rgba(52, 104, 62, 0.55), rgba(52, 104, 62, 0) 76%),
-        radial-gradient(66% 42% at 82% 96%, rgba(150, 128, 88, 0.24), rgba(150, 128, 88, 0) 78%),
-        linear-gradient(180deg, #212719 0%, #1A1F18 58%, #10140E 100%);
+        radial-gradient(76% 48% at 2% -4%, rgba(127, 185, 138, 0.42), rgba(127, 185, 138, 0) 72%),
+        radial-gradient(58% 40% at 100% 18%, rgba(64, 118, 88, 0.34), rgba(64, 118, 88, 0) 74%),
+        radial-gradient(84% 56% at 34% 60%, rgba(28, 84, 58, 0.5), rgba(28, 84, 58, 0) 76%),
+        radial-gradient(66% 42% at 82% 96%, rgba(127, 185, 138, 0.16), rgba(127, 185, 138, 0) 78%),
+        linear-gradient(180deg, #121C16 0%, #0B120E 58%, #0E1712 100%);
     background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
     background-size: 128px 128px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
 }
@@ -2297,7 +2297,7 @@ html.cg-flat body::before {
    one that has to read as glass first. Its own dot in the corner
    (::after) is untouched: the material is background and border. */
 :root:not([data-theme="dark"]) .hero-content {
-    background-color: rgba(255, 252, 242, 0.22);
+    background-color: rgba(233, 242, 232, 0.22);
     background-image: var(--cg-glass-img);
     background-origin: border-box;
     background-clip: padding-box, padding-box, border-box;
@@ -2310,7 +2310,7 @@ html.cg-flat body::before {
 }
 
 :root[data-theme="dark"] .hero-content {
-    background-color: rgba(40, 46, 35, 0.30);
+    background-color: rgba(17, 26, 20, 0.30);
     background-image: var(--cg-glass-img);
     background-origin: border-box;
     background-clip: padding-box, padding-box, border-box;
@@ -2438,7 +2438,7 @@ html.cg-flat body::before {
 }
 
 [data-theme="dark"] .analysis-history-item.cg-swiped {
-    background-color: rgba(198, 216, 167, 0.10);
+    background-color: rgba(180, 214, 183, 0.10);
 }
 
 /* 8. Checkmark draw. */
@@ -2536,7 +2536,7 @@ html.cg-wiping *::after {
 :root[data-theme="dark"] .navbar {
     /* He objected to the green, not to the glass: the bar is see-through
        again, with the week-ago dark colour and no wash or tint behind it. */
-    background-color: rgba(26, 31, 24, 0.55);
+    background-color: rgba(11, 18, 14, 0.55);
     background-image: none;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     -webkit-backdrop-filter: blur(14px) saturate(1.05);
@@ -2546,19 +2546,19 @@ html.cg-wiping *::after {
 :root[data-theme="dark"] .primary-nav,
 :root[data-theme="dark"] .theme-toggle,
 :root[data-theme="dark"] .profile-trigger {
-    background-color: #2A3226;
+    background-color: #16211A;
     background-image: none;
 }
 
 :root[data-theme="dark"] .hero-content {
-    background: rgba(237, 240, 229, 0.043);
+    background: rgba(233, 242, 232, 0.043);
     background-image: none;
-    border-color: rgba(168, 196, 136, 0.26);
+    border-color: rgba(127, 185, 138, 0.26);
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
 }
 
 :root[data-theme="dark"] .site-footer {
-    background: #5A7650;
+    background: var(--accent-solid);
     background-image: none;
 }
 
@@ -2575,9 +2575,9 @@ html.cg-wiping *::after {
 :root[data-theme="dark"] .pillar-card,
 :root[data-theme="dark"] .score-card,
 :root[data-theme="dark"] .results-quote {
-    background-color: #23281E;
+    background-color: #111A14;
     background-image: none;
-    border-color: rgba(198, 216, 167, 0.18);
+    border-color: rgba(180, 214, 183, 0.18);
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
 }
 
@@ -2585,7 +2585,7 @@ html.cg-wiping *::after {
    its own fill. */
 :root[data-theme="dark"] body:not(.account-page) .primary-nav .primary-nav-btn.active {
     background: transparent;
-    color: #23281E;
+    color: #111A14;
     box-shadow: none;
 }
 
@@ -2710,7 +2710,7 @@ html.cg-wiping *::after {
 }
 
 :root[data-theme="dark"] .analysis-subnav[data-layout="side"] .cg-rail-label {
-    color: #FFFFFF;
+    color: var(--olive-dark);
 }
 
 .analysis-subnav[data-layout="side"] .analysis-subnav-tab.active .cg-rail-label,
@@ -2755,7 +2755,7 @@ html.cg-wiping *::after {
    dark glass with a hairline rim in dark, grain in both, and a
    soft shadow so it reads as floating over the page. */
 :root:not([data-theme="dark"]) .primary-nav {
-    background-color: rgba(252, 251, 247, 0.58);
+    background-color: rgba(233, 242, 232, 0.58);
     background-image: var(--cg-grain-capsule);
     background-size: 128px 128px;
     background-repeat: repeat;
@@ -2770,7 +2770,7 @@ html.cg-wiping *::after {
 }
 
 :root[data-theme="dark"] .primary-nav {
-    background-color: rgba(38, 44, 33, 0.62);
+    background-color: rgba(17, 26, 20, 0.62);
     background-image: var(--cg-grain-capsule);
     background-size: 128px 128px;
     background-repeat: repeat;
@@ -2778,7 +2778,7 @@ html.cg-wiping *::after {
     background-clip: padding-box;
     -webkit-backdrop-filter: blur(26px) saturate(150%);
     backdrop-filter: blur(26px) saturate(150%);
-    border: 1px solid rgba(198, 216, 167, 0.20);
+    border: 1px solid rgba(180, 214, 183, 0.20);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 30px -16px rgba(0, 0, 0, 0.75);
 }
 
@@ -2804,7 +2804,7 @@ html.cg-wiping *::after {
     }
 
     :root[data-theme="dark"] .primary-nav-scroll {
-        background-color: rgba(38, 44, 33, 0.62);
+        background-color: rgba(17, 26, 20, 0.62);
     }
 
     :root:not([data-theme="dark"]) .primary-nav,
@@ -2822,12 +2822,12 @@ html.cg-wiping *::after {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root:not([data-theme="dark"]) .primary-nav,
     :root:not([data-theme="dark"]) .primary-nav-scroll {
-        background-color: rgba(252, 251, 247, 0.95);
+        background-color: rgba(233, 242, 232, 0.95);
     }
 
     :root[data-theme="dark"] .primary-nav,
     :root[data-theme="dark"] .primary-nav-scroll {
-        background-color: rgba(38, 44, 33, 0.94);
+        background-color: rgba(17, 26, 20, 0.94);
     }
 }
 @media (max-width: 700px) {
@@ -2879,7 +2879,7 @@ html.cg-wiping *::after {
 }
 
 :root[data-theme="dark"] .primary-nav-btn:focus-visible {
-    outline-color: #A8C488;
+    outline-color: #7FB98A;
 }
 
 :root .brand:focus-visible,
@@ -2892,7 +2892,7 @@ html.cg-wiping *::after {
 :root[data-theme="dark"] .brand:focus-visible,
 :root[data-theme="dark"] .theme-toggle:focus-visible,
 :root[data-theme="dark"] .profile-trigger:focus-visible {
-    outline-color: #A8C488;
+    outline-color: #7FB98A;
 }
 
 
@@ -2923,5 +2923,222 @@ html.cg-wiping *::after {
         padding-left: 4px;
         padding-right: 4px;
         letter-spacing: 0;
+    }
+}
+
+/* =========================================================
+   AI ADVICE SIGNAL CARDS
+
+   The advisor returns fixed fields, so the section reads as a
+   verdict and four tiles instead of a wall of prose. Every
+   number shown here is deterministic evidence the backend
+   computed: the score, job importance and the recorded market
+   demand. The advisor only supplies the sentences.
+
+   Colours are tokens throughout, so the dark theme and any
+   future palette change carry the section without a new rule.
+========================================================= */
+
+.ai-advice-cards {
+    --advice-track: var(--pistachio-light);
+
+    margin-top: var(--cg-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--cg-1);
+    line-height: var(--cg-body-line);
+}
+
+.advice-verdict {
+    display: flex;
+    align-items: center;
+    gap: var(--cg-2);
+    padding: var(--cg-05) 0 var(--cg-1);
+}
+
+.advice-ring {
+    flex: 0 0 auto;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--cg-accent) 0 var(--advice-score, 0%),
+        var(--advice-track) var(--advice-score, 0%) 100%
+    );
+}
+
+/* The hole matches the section surface, so the ring reads as a
+   ring on the cream slab in both themes. */
+.advice-ring::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: var(--cream);
+}
+
+.advice-ring b {
+    position: relative;
+    z-index: 1;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--olive-dark);
+}
+
+.advice-verdict-copy {
+    min-width: 0;
+}
+
+.advice-headline {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--olive-dark);
+}
+
+.advice-summary {
+    margin-top: var(--cg-05);
+    font-size: var(--cg-sm-size);
+    line-height: var(--cg-sm-line);
+    color: var(--olive);
+}
+
+.advice-tile {
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-md);
+    padding: 14px;
+}
+
+.advice-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--olive);
+}
+
+.advice-title {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--olive-dark);
+}
+
+.advice-body {
+    margin-top: var(--cg-05);
+    font-size: var(--cg-sm-size);
+    line-height: var(--cg-sm-line);
+    color: var(--olive);
+}
+
+.advice-bars {
+    margin-top: var(--cg-2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Label and value on one line, the bar on its own full-width line:
+   a phone-width tile leaves an inline bar about 40px long, which reads
+   as a dash rather than a measurement. */
+.advice-bar-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 6px var(--cg-1);
+}
+
+.advice-bar-label {
+    font-size: var(--cg-xs-size);
+    color: var(--olive);
+}
+
+.advice-bar {
+    grid-column: 1 / -1;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--advice-track);
+    overflow: hidden;
+}
+
+.advice-bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--cg-accent);
+}
+
+/* Unknown market demand draws no bar at all: the row says so in
+   words instead of showing an empty track that reads as zero. */
+.advice-bar-empty {
+    background: transparent;
+}
+
+.advice-bar-empty i {
+    background: transparent;
+}
+
+.advice-bar-value {
+    text-align: right;
+    font-style: normal;
+    font-size: var(--cg-xs-size);
+    font-weight: 600;
+    color: var(--olive);
+}
+
+.advice-checks {
+    margin-top: var(--cg-2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.advice-check {
+    display: flex;
+    gap: 10px;
+    font-size: var(--cg-sm-size);
+    line-height: 1.45;
+    color: var(--olive-dark);
+}
+
+.advice-box {
+    display: block;
+    flex: 0 0 15px;
+    height: 15px;
+    margin-top: 2px;
+    border: 1.5px solid var(--cg-hairline-strong);
+    border-radius: 4px;
+}
+
+/* The section pill keeps its own line: wrapped, it reads as two
+   broken words beside a two-line title. */
+.ai-advice-section .section-action {
+    white-space: nowrap;
+}
+
+/* On a phone the pill cannot share the header row without squeezing
+   the title into three lines, so it drops below it. */
+@media (max-width: 520px) {
+
+    .ai-advice-section .dashboard-section-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ai-advice-section .dashboard-section-header .card-title {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .advice-verdict {
+        gap: 14px;
     }
 }
