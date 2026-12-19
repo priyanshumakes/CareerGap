@@ -3142,3 +3142,17 @@ html.cg-wiping *::after {
         gap: 14px;
     }
 }
+
+/* The advice prose fallback: a row that carries only the advisor's
+   text still reads as plain paragraphs. No heading marks, no bullets,
+   no table pipes. */
+.advice-prose-line {
+    margin: 0 0 var(--cg-1);
+    font-size: var(--cg-sm-size);
+    line-height: var(--cg-body-line);
+    color: var(--olive);
+}
+
+.advice-prose-line:last-child {
+    margin-bottom: 0;
+}

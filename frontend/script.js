@@ -4203,100 +4203,6 @@ analysisHistoryList.innerHTML =
         // AI CAREER ADVICE
         // =================================================
 
-        function renderAdviceMarkdown(
-            text
-        ) {
-
-            if (!text) {
-                return "";
-            }
-
-            return escapeHTML(text)
-                .split("\n")
-                .map(
-                    function (line) {
-
-                        const formattedLine =
-                            line.replace(
-                                /\*\*(.*?)\*\*/g,
-                                "<strong>$1</strong>"
-                            );
-
-                        if (
-                            line.startsWith(
-                                "### "
-                            )
-                        ) {
-
-                            return (
-                                "<h4>" +
-                                formattedLine.slice(
-                                    4
-                                ) +
-                                "</h4>"
-                            );
-                        }
-
-                        if (
-                            line.startsWith(
-                                "## "
-                            )
-                        ) {
-
-                            return (
-                                "<h4>" +
-                                formattedLine.slice(
-                                    3
-                                ) +
-                                "</h4>"
-                            );
-                        }
-
-                        if (
-                            line.startsWith(
-                                "* "
-                            ) ||
-                            line.startsWith(
-                                "- "
-                            )
-                        ) {
-
-                            return (
-                                "<li>" +
-                                formattedLine.slice(
-                                    2
-                                ) +
-                                "</li>"
-                            );
-                        }
-
-                        if (
-                            /^\d+\. /.test(
-                                line
-                            )
-                        ) {
-
-                            return (
-                                '<div class="advice-step">' +
-                                formattedLine +
-                                "</div>"
-                            );
-                        }
-
-                        return formattedLine
-                            ? "<p>" +
-                              formattedLine +
-                              "</p>"
-                            : '<div class="advice-spacer"></div>';
-                    }
-                )
-                .join("")
-                .replace(
-                    /(<li>.*?<\/li>)+/g,
-                    "<ul>$&</ul>"
-                );
-        }
-
         // =================================================
         // AI ADVICE SIGNAL CARDS
         // =================================================
@@ -4454,7 +4360,7 @@ analysisHistoryList.innerHTML =
                     cards.gap ||
                     cards.moves.length ||
                     (cards.project &&
-                        cards.project.note)
+                        cards.project.name)
             );
 
             return hasContent
@@ -4495,6 +4401,487 @@ analysisHistoryList.innerHTML =
             `;
         }
 
+        // Old saved analyses were written before the advisor answered in
+        // fixed fields. The row still holds the deterministic evidence
+        // (score, skill priorities, projects, matched and job skills), so
+        // the same cards are rebuilt from it here: no model call, and no
+        // new field on old rows. Only the advisor's sentences are missing,
+        // and those cards are simply left out.
+        const ADVICE_IMPORTANCE_PERCENT = {
+            required: 100,
+            preferred: 65,
+        };
+
+        const ADVICE_IMPORTANCE_RANK = {
+            required: 3,
+            preferred: 2,
+        };
+
+        function adviceNumber(
+            value
+        ) {
+
+            return typeof value === "number" &&
+                Number.isFinite(value)
+                ? value
+                : null;
+        }
+
+        function adviceImportancePercent(
+            importance
+        ) {
+
+            const key = String(
+                importance || ""
+            )
+                .trim()
+                .toLowerCase();
+
+            return Object.prototype.hasOwnProperty.call(
+                ADVICE_IMPORTANCE_PERCENT,
+                key
+            )
+                ? ADVICE_IMPORTANCE_PERCENT[key]
+                : 35;
+        }
+
+        function adviceGapPriority(
+            priorities
+        ) {
+
+            const candidates = (
+                Array.isArray(priorities)
+                    ? priorities
+                    : []
+            ).filter(
+                function (priority) {
+
+                    return (
+                        priority &&
+                        typeof priority ===
+                            "object" &&
+                        typeof priority.skill ===
+                            "string" &&
+                        priority.skill.trim()
+                    );
+                }
+            );
+
+            if (!candidates.length) {
+                return null;
+            }
+
+            const rank = function (
+                priority
+            ) {
+
+                const importance =
+                    ADVICE_IMPORTANCE_RANK[
+                        String(
+                            priority.importance ||
+                                ""
+                        )
+                            .trim()
+                            .toLowerCase()
+                    ] || 1;
+
+                const demand = adviceNumber(
+                    priority.market_demand
+                );
+
+                return [
+                    importance,
+                    demand === null
+                        ? -1
+                        : demand,
+                ];
+            };
+
+            return candidates.reduce(
+                function (best, priority) {
+
+                    const a = rank(priority);
+                    const b = rank(best);
+
+                    if (
+                        a[0] > b[0] ||
+                        (a[0] === b[0] &&
+                            a[1] > b[1])
+                    ) {
+                        return priority;
+                    }
+
+                    return best;
+                },
+                candidates[0]
+            );
+        }
+
+        // Old advisor text was written to a fixed outline: an assessment,
+        // the gap, a practical action plan, then project advice. The
+        // action list maps onto the checklist and the assessment onto the
+        // standing tile, so an old row keeps the cards it earned instead
+        // of dropping its prose. Anything the outline does not make
+        // obvious is left out rather than guessed.
+        function adviceStoredLines(
+            text
+        ) {
+
+            return String(text || "")
+                .replace(/<br\s*\/?>/gi, "\n")
+                .replace(/\r/g, "")
+                .split("\n")
+                .map(function (line) {
+                    return line.trim();
+                });
+        }
+
+        function adviceStoredMoves(
+            text
+        ) {
+
+            const lines = adviceStoredLines(text);
+            let start = -1;
+
+            lines.forEach(function (line, index) {
+
+                if (
+                    start === -1 &&
+                    /action plan|next steps|what to do|do this week/i.test(
+                        line
+                    )
+                ) {
+                    start = index;
+                }
+            });
+
+            if (start === -1) {
+                return [];
+            }
+
+            const moves = [];
+
+            for (
+                let index = start + 1;
+                index < lines.length &&
+                moves.length < 3;
+                index += 1
+            ) {
+
+                const line = lines[index];
+
+                if (!line) {
+                    continue;
+                }
+
+                if (/^#{1,6}\s/.test(line)) {
+                    break;
+                }
+
+                const match =
+                    line.match(/^[-*+]\s+(.*)$/) ||
+                    line.match(/^\d+\.\s+(.*)$/);
+
+                if (match) {
+                    moves.push(
+                        match[1]
+                            .replace(/\*\*/g, "")
+                            .trim()
+                    );
+                }
+            }
+
+            return moves;
+        }
+
+        // The old outline ended with project advice. That paragraph is
+        // the project tile's note, taken from under its own heading.
+        function adviceStoredProjectNote(
+            text
+        ) {
+
+            const lines = adviceStoredLines(text);
+            let collecting = false;
+            const parts = [];
+
+            for (const line of lines) {
+
+                if (!line) {
+                    if (collecting && parts.length) {
+                        break;
+                    }
+                    continue;
+                }
+
+                if (/^#{1,6}\s|^\d+\.\s/.test(line)) {
+
+                    if (collecting) {
+                        break;
+                    }
+
+                    collecting = /project/i.test(line);
+                    continue;
+                }
+
+                if (!collecting) {
+                    continue;
+                }
+
+                if (/^[-*+]\s/.test(line)) {
+                    break;
+                }
+
+                parts.push(
+                    line
+                        .replace(/\*\*/g, "")
+                        .replace(/<br\s*\/?>/gi, " ")
+                        .trim()
+                );
+
+                if (parts.join(" ").length > 220) {
+                    break;
+                }
+            }
+
+            return parts.join(" ").trim();
+        }
+
+        function adviceStoredAssessment(
+            text
+        ) {
+
+            const lines = adviceStoredLines(text);
+            let collecting = false;
+            const parts = [];
+
+            for (const line of lines) {
+
+                if (!line) {
+                    if (collecting && parts.length) {
+                        break;
+                    }
+                    continue;
+                }
+
+                if (/^#{1,6}\s|^\d+\.\s/.test(line)) {
+
+                    if (collecting) {
+                        break;
+                    }
+
+                    collecting = true;
+                    continue;
+                }
+
+                if (!collecting) {
+                    continue;
+                }
+
+                if (/^[-*+]\s/.test(line)) {
+                    break;
+                }
+
+                parts.push(
+                    line
+                        .replace(/\*\*/g, "")
+                        .replace(/<br\s*\/?>/gi, " ")
+                        .trim()
+                );
+
+                if (parts.join(" ").length > 220) {
+                    break;
+                }
+            }
+
+            return parts.join(" ").trim();
+        }
+
+        function deriveAdviceCards(
+            result
+        ) {
+
+            if (
+                !result ||
+                typeof result !== "object"
+            ) {
+                return null;
+            }
+
+            const gap = adviceGapPriority(
+                result.skill_priorities
+            );
+
+            const projects = (
+                Array.isArray(
+                    result.project_analysis
+                )
+                    ? result.project_analysis
+                    : []
+            ).filter(
+                function (project) {
+
+                    return (
+                        project &&
+                        typeof project.name ===
+                            "string" &&
+                        project.name.trim()
+                    );
+                }
+            );
+
+            const project = projects.reduce(
+                function (best, candidate) {
+
+                    const bestCount = best
+                        ? (best.skills || [])
+                              .length
+                        : -1;
+
+                    return (
+                        candidate.skills ||
+                        []
+                    ).length > bestCount
+                        ? candidate
+                        : best;
+                },
+                null
+            );
+
+            const matched = Array.isArray(
+                result.matched_skills
+            )
+                ? result.matched_skills.length
+                : null;
+
+            const total = Array.isArray(
+                result.job_skills
+            )
+                ? result.job_skills.length
+                : null;
+
+            // A factual line stands in for the advisor's verdict: it
+            // counts what the analysis actually recorded.
+            const summary =
+                matched !== null && total
+                    ? "You match " +
+                      matched +
+                      " of " +
+                      total +
+                      " skills this role lists."
+                    : "";
+
+            return normalizeAdviceCards({
+                score: result.score,
+                verdict: {
+                    headline: "",
+                    summary: summary,
+                },
+                standing: {
+                    title: "",
+                    body: adviceStoredAssessment(
+                        result.ai_advice
+                    ),
+                },
+                gap: gap
+                    ? {
+                          skill: gap.skill,
+                          why: "",
+                          importance:
+                              gap.importance,
+                          importance_percent:
+                              adviceImportancePercent(
+                                  gap.importance
+                              ),
+                          demand_percent:
+                              adviceNumber(
+                                  gap.market_demand
+                              ),
+                      }
+                    : null,
+                moves: adviceStoredMoves(
+                    result.ai_advice
+                ),
+                project: project
+                    ? {
+                          name: project.name,
+                          note: adviceStoredProjectNote(
+                              result.ai_advice
+                          ),
+                      }
+                    : null,
+            });
+        }
+
+        // A row whose advisor text is all it has still has to read as
+        // prose. The stored text was written as markdown with a pipe
+        // table, so the syntax is stripped here: no heading marks, no
+        // bullet marks, no table pipes and never a literal <br>.
+        function adviceProseBlocks(
+            text
+        ) {
+
+            if (typeof text !== "string") {
+                return [];
+            }
+
+            const lines = text
+                .replace(/<br\s*\/?>/gi, "\n")
+                .replace(/\r/g, "")
+                .split("\n")
+                .map(function (line) {
+                    return line.trim();
+                })
+                .filter(function (line) {
+                    return line.length > 0;
+                })
+                .filter(function (line) {
+                    // Table separator rows: |---|---|
+                    return !/^\|?[\s:|-]+\|[\s:|-]*$/.test(
+                        line
+                    );
+                });
+
+            const blocks = [];
+
+            lines.forEach(function (line) {
+
+                const cleaned = line
+                    .replace(/^#{1,6}\s*/, "")
+                    .replace(/^[-*+]\s+/, "")
+                    .replace(/^\s*\|/, "")
+                    .replace(/\|\s*$/, "")
+                    .replace(/\s*\|\s*/g, " - ")
+                    .replace(/\*\*(.*?)\*\*/g, "$1")
+                    .replace(/__(.*?)__/g, "$1")
+                    // \x60 is a backtick: inline-code marks go too.
+                    .replace(/\x60/g, "")
+                    .replace(/\s{2,}/g, " ")
+                    .trim();
+
+                if (cleaned) {
+                    blocks.push(cleaned);
+                }
+            });
+
+            return blocks;
+        }
+
+        function renderAdviceProse(
+            text
+        ) {
+
+            return adviceProseBlocks(text)
+                .map(function (block) {
+
+                    return `
+                        <p class="advice-prose-line">
+                            ${escapeHTML(block)}
+                        </p>
+                    `;
+                })
+                .join("");
+        }
+
         function renderAdviceCards(
             cards
         ) {
@@ -4516,6 +4903,7 @@ analysisHistoryList.innerHTML =
                     `;
 
             const verdict =
+                cards.score !== null ||
                 cards.verdict.headline ||
                 cards.verdict.summary
                     ? `
@@ -4707,7 +5095,7 @@ analysisHistoryList.innerHTML =
 
             const project =
                 cards.project &&
-                cards.project.note
+                cards.project.name
                     ? `
                         <div class="advice-tile advice-tile-last">
 
@@ -4722,11 +5110,18 @@ analysisHistoryList.innerHTML =
                                 )}
                             </div>
 
-                            <div class="advice-body">
-                                ${escapeHTML(
-                                    cards.project.note
-                                )}
-                            </div>
+                            ${
+                                cards.project.note
+                                    ? `
+                                        <div class="advice-body">
+                                            ${escapeHTML(
+                                                cards.project
+                                                    .note
+                                            )}
+                                        </div>
+                                    `
+                                    : ""
+                            }
 
                         </div>
                     `
@@ -4745,12 +5140,16 @@ analysisHistoryList.innerHTML =
             result
         ) {
 
-// The advisor answers in fixed fields. A saved analysis from
-            // before this change only carries the plain-text mirror, so
-            // the markdown renderer stays as the fallback path.
+// The advisor answers in fixed fields. A saved analysis written
+            // before that only holds the evidence plus prose, so the same
+            // cards are rebuilt from the row rather than shown as raw
+            // markdown.
             const cards =
                 normalizeAdviceCards(
                     result.ai_advice_cards
+                ) ||
+                deriveAdviceCards(
+                    result
                 );
 
             const advice =
@@ -4804,7 +5203,7 @@ analysisHistoryList.innerHTML =
                                       cards
                                   )
                                 : advice
-                                ? renderAdviceMarkdown(
+                                ? renderAdviceProse(
                                       advice
                                   )
                                 : `
