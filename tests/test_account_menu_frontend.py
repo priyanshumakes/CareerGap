@@ -805,18 +805,38 @@ class TestSettingsPage:
         assert "danger zone" not in html
 
     def test_has_no_unnecessary_settings_sections(self):
-        """Same contract as the profile page: the shared theme boot
-        script is stripped before scanning for forbidden sections."""
+        """Same contract as the profile page, minus the theme row.
+
+        The settings page deliberately carries a Dark mode switch: it
+        was added with the theme work on Dec 16 (6bd0da8) and is wired
+        in settings.js. "theme" is therefore no longer a forbidden
+        word here; the switch has its own test below, so this one keeps
+        guarding the sections the brief rules out.
+        """
 
         html = _without_theme_boot_script(SETTINGS_HTML).lower()
 
         for forbidden in (
-            "theme",
             "billing",
             "notification",
             "preferences",
         ):
             assert forbidden not in html
+
+    def test_dark_mode_row_is_a_real_switch(self):
+        """The one theme control the settings page keeps: a labelled
+        switch, not a stray theme section."""
+
+        html = _read(SETTINGS_HTML)
+
+        assert 'id="settings-theme-switch"' in html
+        assert 'role="switch"' in html
+        assert 'aria-checked' in html
+        assert 'aria-label="Dark mode"' in html
+
+        source = _read(SETTINGS_JS)
+
+        assert "settings-theme-switch" in source
 
     def test_delete_requires_confirmation_modal(self):
         html = _read(SETTINGS_HTML)
