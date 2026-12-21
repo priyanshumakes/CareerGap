@@ -8747,11 +8747,24 @@ body:not(.account-page) .primary-nav .primary-nav-btn:focus-visible {
 
 }
 
+/* The previous-analyses page is its own page. The intro line above it
+   belongs to the analyse view ("Analyze a job description and discover
+   your next steps"), so it steps aside while the history list is on
+   screen and the page opens on its own switcher and list. */
+body:has(#analysis-history:not(.hidden)) .page-intro {
+
+    display: none;
+
+}
+
 /* Workspaces whose analysis subnav is hidden sit
-   below the sticky navbar only. */
+   below the sticky navbar only. The Current / Previous switcher is
+   the first thing on the saved-analyses page, so it keeps the same
+   clearance when that page is scrolled into view. */
 
 #resume-builder,
-#analysis-history {
+#analysis-history,
+#analysis-tabs {
 
     scroll-margin-top: calc(
         var(--navbar-offset) +

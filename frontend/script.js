@@ -722,7 +722,13 @@ document.addEventListener(
             } else if (
                 view === "saved-analyses"
             ) {
-                target = analysisHistorySection;
+                /* The saved-analyses page opens on its own switcher row,
+                   not on the list below it: the Current / Previous tabs
+                   belong to that page, and landing past them tucked them
+                   under the sticky navbar. */
+                target =
+                    analysisTabs ||
+                    analysisHistorySection;
             } else if (
                 view === "interview-studio"
             ) {
@@ -5856,6 +5862,51 @@ analysisHistoryList.innerHTML =
                         return;
                     }
 
+                    /* Coming back from the previous-analyses page means
+                       changing workspace, the same way the Analyze item in
+                       the top nav does. Already on the analyse page this
+                       only swaps the panel, as it always has. */
+                    if (
+                        activeWorkspace !==
+                        "analyze"
+                    ) {
+
+                        setActiveWorkspace(
+                            "analyze"
+                        );
+
+                        if (
+                            analysisTabs &&
+                            !analysisTabs.classList.contains(
+                                "hidden"
+                            )
+                        ) {
+
+                            const reduced =
+                                window.matchMedia(
+                                    "(prefers-reduced-motion: reduce)"
+                                ).matches;
+
+                            /* Lands on the switcher with Current active
+                               and the report right below it, the same
+                               way the other page opens. */
+                            analysisTabs.scrollIntoView({
+                                behavior: reduced
+                                    ? "auto"
+                                    : "smooth",
+                                block: "start",
+                            });
+
+                        } else {
+
+                            scrollToWorkspace(
+                                "analyze"
+                            );
+                        }
+
+                        return;
+                    }
+
                     setAnalysisView(
                         "current"
                     );
@@ -5876,9 +5927,38 @@ analysisHistoryList.innerHTML =
                         return;
                     }
 
-                    setAnalysisView(
-                        "history"
-                    );
+                    /* Previous Analyses is its own page. Swapping only the
+                       analysis panel left the analyse page - form and
+                       report - above the list, so the two merged into one
+                       long page. This goes where Saved Analyses in the top
+                       nav goes, which also loads the list. A single saved
+                       analysis is the same page with one report open, so it
+                       comes back to the list too. */
+                    const onSavedPage =
+                        activeWorkspace ===
+                        "saved-analyses";
+
+                    const savedReportOpen =
+                        savedAnalysisSection &&
+                        !savedAnalysisSection.classList.contains(
+                            "hidden"
+                        );
+
+                    if (
+                        !onSavedPage ||
+                        savedReportOpen
+                    ) {
+
+                        setActiveWorkspace(
+                            "saved-analyses"
+                        );
+
+                        scrollToWorkspace(
+                            "saved-analyses"
+                        );
+
+                        return;
+                    }
 
                     loadAnalysisHistory();
 

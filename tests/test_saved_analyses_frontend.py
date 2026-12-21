@@ -87,7 +87,11 @@ def test_saved_analyses_navigation_reloads_history():
     )
 
     tab_start = source.index("historyTab.addEventListener(")
-    tab_block = source[tab_start:tab_start + 800]
+    tab_block = source[tab_start:tab_start + 1600]
+    assert '"saved-analyses"' in tab_block, (
+        "clicking the Previous Analyses tab must open the saved-analyses page, "
+        "not swap the panel under the analyse page"
+    )
     assert "loadAnalysisHistory();" in tab_block, (
         "clicking the Previous Analyses tab must refresh the list state"
     )
