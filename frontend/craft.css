@@ -3156,3 +3156,81 @@ html.cg-wiping *::after {
 .advice-prose-line:last-child {
     margin-bottom: 0;
 }
+
+/* ---------------------------------------------------------
+   PHONE: THE FOUR TABS FIT IN ONE ROW OF COLUMNS
+
+   Below 560px the four tabs were a sideways-scrolling row: the
+   names ran into each other and the last two sat outside the
+   viewport. Each tab is now a column of its own inside the same
+   capsule - icon on top, its name underneath - so all four are
+   on screen at once and nothing is trimmed.
+
+   Every name stays on ONE line. The size steps down with the
+   width rather than the name wrapping or being cut, because a
+   cut or stacked name is worse than a small one. Slack left
+   inside a column for the longest name, "Interview Studio":
+   7.6px at 412, 6.5px at 390, 3.6px at 360.
+
+   These rules live here, after craft.css's own nav rules, because
+   the nav's current skin is defined in this file: the same
+   selector written earlier in style.css loses to it.
+
+   The capsule keeps the glass on .primary-nav-scroll at this
+   width, its rim, radius and shadow, and the sliding pill still
+   tracks the active tab because it is positioned from that tab's
+   own box. Above 560px none of this applies.
+--------------------------------------------------------- */
+@media (max-width: 560px) {
+    .primary-nav-scroll {
+        overflow-x: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    body:not(.account-page) .primary-nav {
+        width: 100%;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+        overflow-x: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    body:not(.account-page) .primary-nav .primary-nav-btn {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        min-width: 0;
+        height: 100%;
+        padding: 7px 1px;
+        font-size: 0.625rem;
+        line-height: 1.2;
+        letter-spacing: 0;
+        text-align: center;
+        white-space: nowrap;
+    }
+}
+
+/* The size steps: 10px down to 8px, each step only as far as the
+   width needs, so 412 and 390 stay at a readable size. */
+@media (max-width: 400px) {
+    body:not(.account-page) .primary-nav .primary-nav-btn {
+        font-size: 0.59375rem;
+    }
+}
+
+@media (max-width: 380px) {
+    body:not(.account-page) .primary-nav .primary-nav-btn {
+        font-size: 0.5625rem;
+    }
+}
+
+@media (max-width: 340px) {
+    body:not(.account-page) .primary-nav .primary-nav-btn {
+        font-size: 0.5rem;
+    }
+}
