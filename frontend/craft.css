@@ -1884,14 +1884,22 @@ html:has(.analysis-subnav[data-layout="side"]) {
 
 /* The rail is fixed to the viewport, so the report steps aside
    instead of running underneath it. */
-body:has(.analysis-subnav[data-layout="side"]) .results-container {
+/* The offset exists to clear the fixed rail, so it only applies while
+   the rail is on screen. The :has() test used to match a rail that is
+   display:none - no report loaded yet - and still indented the report
+   and the Current / Previous switcher by 76px on the left with 20px on
+   the right, which read as pushed right instead of centred. `.hidden`
+   is the app's own "no report" state; cg-shelf-off is a scroll state,
+   so it is deliberately not part of this test (gating on it would shift
+   the column sideways while scrolling). */
+body:has(.analysis-subnav[data-layout="side"]:not(.hidden)) .results-container {
     padding-left: calc(var(--cg-rail-w) + var(--cg-rail-gap));
 }
 
 /* On a phone the centred 90% column plus a rail would overflow the
    right edge, so the column keeps its own gutter instead. */
 @media (max-width: 700px) {
-    body:has(.analysis-subnav[data-layout="side"]) .results-container {
+    body:has(.analysis-subnav[data-layout="side"]:not(.hidden)) .results-container {
         width: auto;
         margin-left: 0;
         margin-right: 10px;
@@ -2606,7 +2614,7 @@ html.cg-wiping *::after {
    left edge and would run under the rail. It keeps the same rail offset
    the results container gets. */
 @media (max-width: 700px) {
-    body:has(.analysis-subnav[data-layout="side"]) .analysis-tabs {
+    body:has(.analysis-subnav[data-layout="side"]:not(.hidden)) .analysis-tabs {
         padding-left: calc(var(--cg-rail-w) + var(--cg-rail-gap));
     }
 }
@@ -3232,5 +3240,47 @@ html.cg-wiping *::after {
 @media (max-width: 340px) {
     body:not(.account-page) .primary-nav .primary-nav-btn {
         font-size: 0.5rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   PHONE: THE CAPSULE RISES TO THE TOP EDGE ON SCROLL
+
+   At rest the capsule sits under the CareerGap logo and the two
+   icons, as it always has, with a tighter roof than before: 6px
+   above the logo row and 4px between that row and the capsule,
+   where it used to be 10px and 8px.
+
+   The logo row fades out over the first 40px of scroll (one value,
+   --cg-head-fade, 0 at the top and 1 after that). As it fades, the
+   capsule travels up by --cg-nav-rise, so it ends 4px from the top
+   edge of the display. It is a transform, not a margin, so the
+   header keeps its height and the page under it never reflows while
+   scrolling. Scrolling back brings the row and the capsule down
+   again, on the same 40px.
+
+   --cg-nav-rise is measured by script.js: the capsule's resting
+   offset inside the header, less that 4px. Measured, not guessed,
+   so a wrapped logo row on a narrow phone cannot leave a gap.
+--------------------------------------------------------- */
+@media (max-width: 700px) {
+    .nav-inner {
+        padding: 6px 0 10px;
+        gap: 4px;
+    }
+
+    .primary-nav-scroll {
+        transform: translateY(
+            calc(-1 * var(--cg-nav-rise, 0px) * var(--cg-head-fade, 0))
+        );
+    }
+
+    /* The results rail is fixed to the viewport, so it follows the
+       capsule up instead of leaving a hole under it. */
+    .analysis-subnav[data-layout="side"] {
+        top: calc(
+            var(--navbar-offset) -
+            var(--cg-nav-rise, 0px) * var(--cg-head-fade, 0)
+        );
     }
 }

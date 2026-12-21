@@ -9515,15 +9515,60 @@ document.addEventListener("DOMContentLoaded", function () {
         }).observe(sentinel);
     }
 
+    // How far the capsule has to travel to sit DOCK_GAP from the top
+    // edge: its resting offset inside the header, less that gap. Read
+    // with the fade forced to 0, so the measurement is the resting
+    // layout and cannot feed on itself.
+    const capsuleWrap =
+        document.querySelector(".primary-nav-scroll") ||
+        document.querySelector(".primary-nav");
+    const navInner = document.querySelector(".nav-inner");
+    const DOCK_GAP = 4;
+
+    function setRise() {
+        if (!capsuleWrap || !navInner) {
+            return;
+        }
+        if (window.innerWidth > 700) {
+            root.style.setProperty("--cg-nav-rise", "0px");
+            return;
+        }
+        const wasFade = root.style.getPropertyValue("--cg-head-fade");
+        root.style.setProperty("--cg-head-fade", "0");
+        const rise =
+            capsuleWrap.getBoundingClientRect().top -
+            navInner.getBoundingClientRect().top -
+            DOCK_GAP;
+        root.style.setProperty(
+            "--cg-nav-rise",
+            Math.max(0, rise).toFixed(1) + "px"
+        );
+        if (wasFade) {
+            root.style.setProperty("--cg-head-fade", wasFade);
+        } else {
+            setFade();
+        }
+    }
+
     function check() {
         setState((window.scrollY || window.pageYOffset || 0) > 4);
         setFade();
     }
 
     check();
+    setRise();
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(setRise);
+    }
     window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    window.addEventListener("load", check);
+    window.addEventListener("resize", function () {
+        check();
+        setRise();
+    });
+    window.addEventListener("load", function () {
+        check();
+        setRise();
+    });
     window.addEventListener("pageshow", check);
     window.addEventListener("popstate", check);
     document.addEventListener("click", function () {
