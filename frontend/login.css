@@ -4,6 +4,20 @@
 
 :root {
 
+    /* The auth pages carry the same token set as the app, so login and
+       signup follow the product theme instead of an older palette of
+       their own. Values mirror frontend/style.css and frontend/craft.css. */
+
+    --ref-page: #F8F4E2;
+
+    --ref-green-dark: #315D3B;
+
+    --ref-green-primary: #2E6038;
+
+    --ref-green-pale: #EDF0E5;
+
+    --ref-green-border: #D7DCCB;
+
     --butter: #FFF8E1;
 
     --butter-deep: #F8F0D4;
@@ -31,7 +45,105 @@
 
     --radius-lg: 28px;
 
-    --radius-md: 18px;
+    --radius-md: 14px;
+
+    /* Craft layer: hairlines, tinted fields, one accent, layered
+       shadows. Same names as the app so the two pages cannot drift. */
+    --cg-hairline: rgba(34, 36, 30, 0.1);
+
+    --cg-hairline-strong: rgba(34, 36, 30, 0.16);
+
+    --cg-input-bg: rgba(34, 36, 30, 0.035);
+
+    --cg-ring: rgba(46, 96, 56, 0.14);
+
+    --cg-shadow-md:
+        0 1px 2px rgba(26, 28, 24, 0.04),
+        0 4px 12px rgba(26, 28, 24, 0.06),
+        0 12px 32px rgba(26, 28, 24, 0.07);
+
+    --cg-shadow-lg:
+        0 2px 4px rgba(26, 28, 24, 0.04),
+        0 8px 20px rgba(26, 28, 24, 0.06),
+        0 24px 48px rgba(26, 28, 24, 0.08);
+
+    --accent-solid: #4B6043;
+
+    --on-accent: #FFFFFF;
+
+    --field-placeholder: #5F7158;
+
+    --leaf-opacity: 0.28;
+
+    --cg-grain-page: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4Jz48ZmlsdGVyIGlkPSduJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNHIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNCIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAnIGludGVyY2VwdD0nMC45NicvPjxmZUZ1bmNBIHR5cGU9J2xpbmVhcicgc2xvcGU9JzAuMTEnLz48L2ZlQ29tcG9uZW50VHJhbnNmZXI+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEyOCcgaGVpZ2h0PScxMjgnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+
+}
+
+[data-theme="dark"] {
+
+    /* Forest night, the app's dark palette. */
+    --ref-page: #0B120E;
+
+    --ref-green-dark: #E9F2E8;
+
+    --ref-green-primary: #7FB98A;
+
+    --ref-green-pale: #16211A;
+
+    --ref-green-border: #26332A;
+
+    --butter: #111A14;
+
+    --butter-deep: #0E1611;
+
+    --pistachio: #7FB98A;
+
+    --pistachio-light: #1B2620;
+
+    --pistachio-soft: #17211B;
+
+    --olive: #A8BCA9;
+
+    --olive-dark: #E9F2E8;
+
+    --olive-soft: #A8BCA9;
+
+    --cream: #111A14;
+
+    --white: #16211A;
+
+    --border: rgba(180, 214, 183, 0.16);
+
+    --shadow-pop:
+        0 18px 45px rgba(0, 0, 0, 0.45);
+
+    --cg-hairline: rgba(180, 214, 183, 0.16);
+
+    --cg-hairline-strong: rgba(180, 214, 183, 0.24);
+
+    --cg-input-bg: rgba(0, 0, 0, 0.26);
+
+    --cg-ring: rgba(127, 185, 138, 0.22);
+
+    --cg-shadow-md:
+        0 1px 2px rgba(0, 0, 0, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.26),
+        0 12px 32px rgba(0, 0, 0, 0.3);
+
+    --cg-shadow-lg:
+        0 2px 4px rgba(0, 0, 0, 0.24),
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        0 24px 48px rgba(0, 0, 0, 0.36);
+
+    --accent-solid: #7FB98A;
+
+    --on-accent: #07110B;
+
+    --field-placeholder: #7E8F84;
+
+    --leaf-opacity: 0.14;
+
+    color-scheme: dark;
 
 }
 
@@ -47,6 +159,25 @@
     margin: 0;
 
     padding: 0;
+
+}
+
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-image: var(--cg-grain-page);
+
+    background-size: 128px 128px;
 
 }
 
@@ -71,7 +202,7 @@ body {
         "Segoe UI",
         sans-serif;
 
-    background: var(--butter);
+    background: var(--ref-page);
 
     color: var(--olive-dark);
 
@@ -139,9 +270,9 @@ a {
 
     background: var(--cream);
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--cg-hairline);
 
-    box-shadow: var(--shadow-pop);
+    box-shadow: var(--cg-shadow-lg);
 
     position: relative;
 
@@ -394,11 +525,11 @@ a {
 
     padding: 15px 17px;
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--cg-hairline-strong);
 
     border-radius: var(--radius-md);
 
-    background: var(--white);
+    background: var(--cg-input-bg);
 
     color: var(--olive-dark);
 
@@ -413,18 +544,18 @@ a {
 
 .form-field input::placeholder {
 
-    color: rgba(75, 96, 67, 0.42);
+    color: var(--field-placeholder);
 
 }
 
 
 .form-field input:focus {
 
-    border-color: var(--pistachio);
+    border-color: var(--cg-accent);
 
     box-shadow:
         0 0 0 4px
-        rgba(198, 216, 167, 0.25);
+        var(--cg-ring);
 
 }
 
@@ -482,8 +613,7 @@ a {
 }
 
 .password-toggle:focus-visible {
-    outline: 3px solid
-        rgba(198, 216, 167, 0.5);
+    outline: 3px solid var(--cg-ring);
 
     outline-offset: 2px;
 }
@@ -555,15 +685,13 @@ a {
 
     border-radius: 16px;
 
-    background: var(--olive);
+    background: var(--accent-solid);
 
-    color: var(--white);
+    color: var(--on-accent);
 
     font-weight: 800;
 
-    box-shadow:
-        0 12px 30px
-        rgba(75, 96, 67, 0.14);
+    box-shadow: var(--cg-shadow-md);
 
     transition:
         transform 0.2s ease,
@@ -585,9 +713,7 @@ a {
 
     transform: translateY(-2px);
 
-    box-shadow:
-        0 18px 35px
-        rgba(75, 96, 67, 0.19);
+    box-shadow: var(--cg-shadow-lg);
 
 }
 
@@ -627,7 +753,7 @@ a {
 
     font-weight: 800;
 
-    color: var(--olive);
+    color: var(--ref-green-primary);
 
 }
 
@@ -711,7 +837,7 @@ a {
 
     background: var(--pistachio);
 
-    opacity: 0.28;
+    opacity: var(--leaf-opacity);
 
 }
 
@@ -876,3 +1002,361 @@ a {
     line-height: 1.45;
 }
 .login-error[hidden] { display: none; }
+
+/* =========================================================
+   LIGHT THEME — REBUILT ON THE CURRENT PRODUCT PALETTE
+
+   The light page was still the original butter-cream and olive
+   sheet, from before the app's light theme was de-olived. It now
+   takes the app's own current light values (page #F1EFE8, white
+   card, green kept as the accent only) and a login-page rhythm:
+   a restrained title, a crisp white card with a hairline and a
+   soft layered shadow, quiet labels, white fields with a green
+   focus ring, and one solid green button.
+
+   Dark is untouched: every rule below is scoped to the light
+   theme, and the dark tokens above are not edited.
+========================================================= */
+
+:root:not([data-theme="dark"]) {
+
+    --ref-page: #F1EFE8;
+
+    --ref-green-dark: #22241E;
+
+    --ref-green-primary: #2E6038;
+
+    --ref-green-pale: #F1F1EC;
+
+    --ref-green-border: #E3E2DB;
+
+    --butter: #FFFFFF;
+
+    --butter-deep: #F7F6F2;
+
+    --pistachio: #DEDFD7;
+
+    --pistachio-light: #EDEDE7;
+
+    --pistachio-soft: #F2F2ED;
+
+    --olive: #2E6038;
+
+    --olive-dark: #22241E;
+
+    --olive-soft: #6B6E64;
+
+    --cream: #FFFFFF;
+
+    --white: #FFFFFF;
+
+    --border: rgba(34, 36, 30, 0.1);
+
+    --cg-hairline: rgba(34, 36, 30, 0.08);
+
+    --cg-hairline-strong: rgba(34, 36, 30, 0.16);
+
+    --cg-input-bg: #FFFFFF;
+
+    --cg-ring: rgba(46, 96, 56, 0.14);
+
+    /* The focus border read an undefined --cg-accent, so the field
+       never changed colour on focus. Defined here for light only. */
+    --cg-accent: #2E6038;
+
+    --cg-shadow-md:
+        0 1px 2px rgba(26, 28, 24, 0.04),
+        0 4px 12px rgba(26, 28, 24, 0.05);
+
+    --cg-shadow-lg:
+        0 1px 2px rgba(26, 28, 24, 0.04),
+        0 10px 24px rgba(26, 28, 24, 0.06),
+        0 32px 64px rgba(26, 28, 24, 0.07);
+
+    --accent-solid: #2E6038;
+
+    --on-accent: #FFFFFF;
+
+    --field-placeholder: #6E7168;
+
+    --leaf-opacity: 0;
+
+    color-scheme: light;
+
+}
+
+/* Page: the app's near-neutral canvas. A soft light falls from the
+   top so the white card has something to sit on. */
+:root:not([data-theme="dark"]) body {
+
+    background:
+        radial-gradient(
+            120% 70% at 50% -20%,
+            #FBFAF6 0%,
+            rgba(251, 250, 246, 0) 62%
+        ),
+        var(--ref-page);
+
+}
+
+:root:not([data-theme="dark"]) .login-card {
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    border: 1px solid var(--cg-hairline-strong);
+
+    background: var(--cream);
+
+    box-shadow: var(--cg-shadow-lg);
+
+}
+
+/* The decorative leaf shapes belong to the old sheet; on a white
+   page they read as a smudge. Light drops them. */
+:root:not([data-theme="dark"]) .login-decoration {
+
+    display: none;
+
+}
+
+:root:not([data-theme="dark"]) .brand {
+
+    font-size: 1.3rem;
+
+    letter-spacing: -0.02em;
+
+}
+
+:root:not([data-theme="dark"]) .login-heading {
+
+    margin-top: 30px;
+
+}
+
+:root:not([data-theme="dark"]) .eyebrow {
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.18em;
+
+    color: var(--ref-green-primary);
+
+}
+
+:root:not([data-theme="dark"]) .login-heading h1 {
+
+    margin-top: 12px;
+
+    font-size: clamp(1.9rem, 5vw, 2.3rem);
+
+    line-height: 1.14;
+
+    letter-spacing: -0.032em;
+
+    font-weight: 800;
+
+}
+
+:root:not([data-theme="dark"]) .login-description {
+
+    margin-top: 12px;
+
+    font-size: 0.92rem;
+
+    line-height: 1.55;
+
+}
+
+:root:not([data-theme="dark"]) .login-form {
+
+    margin-top: 30px;
+
+}
+
+:root:not([data-theme="dark"]) .form-field + .form-field {
+
+    margin-top: 18px;
+
+}
+
+:root:not([data-theme="dark"]) .form-field label {
+
+    margin-bottom: 7px;
+
+    font-size: 0.8rem;
+
+    font-weight: 650;
+
+    letter-spacing: 0.01em;
+
+}
+
+:root:not([data-theme="dark"]) .password-label a {
+
+    font-size: 0.74rem;
+
+    font-weight: 600;
+
+    color: var(--ref-green-primary);
+
+}
+
+:root:not([data-theme="dark"]) .password-label a:hover {
+
+    text-decoration: underline;
+
+}
+
+:root:not([data-theme="dark"]) .form-field input {
+
+    padding: 13px 15px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--cg-hairline-strong);
+
+    background: var(--cg-input-bg);
+
+    font-size: 0.95rem;
+
+}
+
+:root:not([data-theme="dark"]) .form-field input:focus {
+
+    border-color: var(--ref-green-primary);
+
+    box-shadow: 0 0 0 3px var(--cg-ring);
+
+}
+
+:root:not([data-theme="dark"]) .login-button {
+
+    margin-top: 26px;
+
+    padding: 15px 18px;
+
+    border-radius: 12px;
+
+    font-size: 0.98rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.005em;
+
+    background: var(--accent-solid);
+
+    box-shadow:
+        0 1px 2px rgba(26, 28, 24, 0.12),
+        0 10px 20px -10px rgba(26, 28, 24, 0.4);
+
+}
+
+:root:not([data-theme="dark"]) .login-button:hover {
+
+    transform: none;
+
+    background: #24502C;
+
+    box-shadow:
+        0 1px 2px rgba(26, 28, 24, 0.14),
+        0 12px 24px -10px rgba(26, 28, 24, 0.45);
+
+}
+
+:root:not([data-theme="dark"]) .login-button:focus-visible {
+
+    outline: 3px solid rgba(46, 96, 56, 0.28);
+
+    outline-offset: 2px;
+
+}
+
+:root:not([data-theme="dark"]) .signup-prompt {
+
+    margin-top: 22px;
+
+    font-size: 0.82rem;
+
+}
+
+:root:not([data-theme="dark"]) .signup-prompt a {
+
+    font-weight: 700;
+
+    color: var(--ref-green-primary);
+
+}
+
+:root:not([data-theme="dark"]) .back-link {
+
+    margin-top: 24px;
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    color: var(--olive-soft);
+
+}
+
+:root:not([data-theme="dark"]) .back-link:hover {
+
+    color: var(--ref-green-primary);
+
+    transform: none;
+
+}
+
+:root:not([data-theme="dark"]) .login-error {
+
+    background: #FBEDEA;
+
+    border-color: rgba(164, 87, 71, 0.3);
+
+}
+
+:root:not([data-theme="dark"]) .form-agreement a {
+
+    color: var(--ref-green-primary);
+
+}
+
+@media (max-width: 600px) {
+
+    :root:not([data-theme="dark"]) .login-page {
+
+        padding: 22px 16px 32px;
+
+    }
+
+    :root:not([data-theme="dark"]) .login-card {
+
+        margin-top: 12px;
+
+        padding: 28px 22px 26px;
+
+        border-radius: 16px;
+
+    }
+
+    :root:not([data-theme="dark"]) .login-heading {
+
+        margin-top: 24px;
+
+    }
+
+    :root:not([data-theme="dark"]) .login-heading h1 {
+
+        font-size: 1.9rem;
+
+    }
+
+    :root:not([data-theme="dark"]) .login-form {
+
+        margin-top: 26px;
+
+    }
+
+}
