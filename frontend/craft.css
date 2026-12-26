@@ -108,6 +108,12 @@
     /* ---- Frost: translucent glass over the ambient wash ---- */
     --cg-frost-bg: rgba(255, 255, 255, 0.14);
     --cg-frost-bg-strong: rgba(255, 255, 255, 0.30);
+    /* The nav capsule is glass, but it is also a surface a label sits
+       on: at 0.30 a scrolled heading read straight through it. The
+       grain and the blur still give it frost; the fill stops the page
+       showing through. */
+    --cg-nav-fill: rgba(233, 242, 232, 0.94);
+    --cg-nav-fill-phone: rgba(252, 251, 247, 0.94);
     --cg-frost-edge: inset 0 1px 0 rgba(255, 255, 255, 0.92);
     --cg-frost-blur: blur(28px) saturate(170%);
     --cg-frost-solid: #FCFBF7;
@@ -164,6 +170,8 @@
 
     --cg-toast-bg: rgba(17, 26, 20, 0.94);
     --cg-toast-ink: #E9F2E8;
+    --cg-nav-fill: rgba(17, 26, 20, 0.92);
+    --cg-nav-fill-phone: rgba(17, 26, 20, 0.92);
 }
 
 /* =========================================================
@@ -1345,7 +1353,6 @@ a:focus:not(:focus-visible) {
 }
 
 /* The segmented shells are glass too, one step stronger. */
-:root:not([data-theme="dark"]) .primary-nav,
 :root:not([data-theme="dark"]) .analysis-subnav-tabs {
     background-color: var(--cg-frost-bg-strong);
     -webkit-backdrop-filter: var(--cg-frost-blur);
@@ -2766,16 +2773,18 @@ html.cg-wiping *::after {
 
 /* The pill is the one surface in the header: pale glass in light,
    dark glass with a hairline rim in dark, grain in both, and a
-   soft shadow so it reads as floating over the page. */
+   soft shadow so it reads as floating over the page. The fill is
+   near-opaque: it is glass, but a label sits on it, and at 0.58 a
+   scrolled heading read straight through the capsule. */
 :root:not([data-theme="dark"]) .primary-nav {
-    background-color: rgba(233, 242, 232, 0.58);
+    background-color: var(--cg-nav-fill);
     background-image: var(--cg-grain-capsule);
     background-size: 128px 128px;
     background-repeat: repeat;
     background-origin: padding-box;
     background-clip: padding-box;
     /* The capsule is the glass, so it carries its own blur rather than
-       the shared frost token: at a 0.42 fill the shared one reads flat. */
+       the shared frost token. */
     -webkit-backdrop-filter: blur(26px) saturate(150%);
     backdrop-filter: blur(26px) saturate(150%);
     border: 1px solid rgba(34, 36, 30, 0.10);
@@ -2783,7 +2792,7 @@ html.cg-wiping *::after {
 }
 
 :root[data-theme="dark"] .primary-nav {
-    background-color: rgba(17, 26, 20, 0.62);
+    background-color: var(--cg-nav-fill);
     background-image: var(--cg-grain-capsule);
     background-size: 128px 128px;
     background-repeat: repeat;
@@ -2807,7 +2816,7 @@ html.cg-wiping *::after {
    its rim, shadow and padding and goes transparent. */
 @media (max-width: 700px) {
     .primary-nav-scroll {
-        background-color: rgba(252, 251, 247, 0.58);
+        background-color: var(--cg-nav-fill-phone);
         background-image: var(--cg-grain-capsule);
         background-size: 128px 128px;
         background-repeat: repeat;
@@ -2816,9 +2825,6 @@ html.cg-wiping *::after {
         backdrop-filter: blur(26px) saturate(150%);
     }
 
-    :root[data-theme="dark"] .primary-nav-scroll {
-        background-color: rgba(17, 26, 20, 0.62);
-    }
 
     :root:not([data-theme="dark"]) .primary-nav,
     :root[data-theme="dark"] .primary-nav {
