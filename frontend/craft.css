@@ -3418,3 +3418,19 @@ html.cg-wiping *::after {
         padding-left: 0;
     }
 }
+
+/* ---------------------------------------------------------
+   THE HERO ILLUSTRATION STAYS OFF THE PHONE
+
+   He asked for the animated Orbit Map to go on Android to cut
+   the clutter. The block only ever appears below the card, as a
+   standalone 215x270 panel, in the stacked hero - every width up
+   to 1100px. Above that the hero is two columns and the
+   illustration sits beside the card, exactly as it was.
+--------------------------------------------------------- */
+@media (max-width: 1100px) {
+
+    .hero-illustration {
+        display: none;
+    }
+}
