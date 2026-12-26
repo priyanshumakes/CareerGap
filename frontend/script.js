@@ -9577,6 +9577,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const y = window.scrollY || window.pageYOffset || 0;
         const t = Math.min(1, Math.max(0, y / HEAD_FADE_PX));
         root.style.setProperty("--cg-head-fade", t.toFixed(3));
+        // Once the logo row has faded out it is invisible, so it
+        // stops taking taps: the band under the docked capsule
+        // belongs to the page then.
+        header.classList.toggle("cg-head-gone", t >= 0.999);
     }
 
     const sentinel = document.createElement("div");

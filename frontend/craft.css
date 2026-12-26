@@ -3284,3 +3284,115 @@ html.cg-wiping *::after {
         );
     }
 }
+
+/* ---------------------------------------------------------
+   PHONE / ANDROID FIXES
+
+   1. The docked header keeps its full height, so the band it
+      leaves under the capsule is empty but still there, and it
+      was swallowing taps meant for the page. The header now
+      passes taps through and only its own controls take them;
+      once the logo row has faded out, it takes none at all.
+   2. A focused field smaller than 16px makes Android Chrome
+      zoom the whole page. Every field is 16px on a phone.
+   3. Controls smaller than 44px get an invisible hit area of at
+      least 44px. Nothing moves on screen; only the touch target
+      grows.
+   4. A dashboard section header that cannot fit its title and
+      its action on one line pushed the page 32px wide at 320px.
+      Below 400px it wraps instead.
+--------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        pointer-events: none;
+    }
+
+    .navbar .brand,
+    .navbar .theme-toggle,
+    .navbar .account-area,
+    .navbar .primary-nav-scroll {
+        pointer-events: auto;
+    }
+
+    /* Invisible controls are not tappable controls. */
+    .navbar.cg-head-gone .brand,
+    .navbar.cg-head-gone .theme-toggle,
+    .navbar.cg-head-gone .account-area {
+        pointer-events: none;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+        font-size: 16px;
+    }
+
+    .theme-toggle,
+    .profile-trigger,
+    .resource-carousel-button,
+    .history-delete-button,
+    .upload-button,
+    .analysis-tab,
+    .history-view-button,
+    .resume-create-btn,
+    .github-link,
+    .footer-legal {
+        position: relative;
+    }
+
+    .theme-toggle::after,
+    .profile-trigger::after,
+    .resource-carousel-button::after,
+    .history-delete-button::after,
+    .upload-button::after,
+    .analysis-tab::after,
+    .history-view-button::after,
+    .resume-create-btn::after,
+    .github-link::after,
+    .footer-legal::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 100%;
+        min-height: 44px;
+        transform: translateY(-50%);
+        border-radius: inherit;
+    }
+
+    /* The carousel arrows grow sideways too: they sit alone in the
+       corners. The delete button does not - it would reach into the
+       View Analysis button beside it, and a mis-tap there destroys a
+       saved analysis. */
+    .resource-carousel-button::after {
+        left: -7px;
+        right: -7px;
+    }
+
+    /* These two sit against the right edge, so their hit area grows
+       inwards. Growing outwards would push the page wider. */
+    #theme-toggle::after,
+    #profile-trigger::after {
+        left: -8px;
+        right: 0;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .dashboard-section-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dashboard-section-header h3 {
+        min-width: 0;
+    }
+
+    .section-action {
+        flex-shrink: 0;
+    }
+}
