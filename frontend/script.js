@@ -363,6 +363,353 @@ document.addEventListener(
             document.getElementById("interview-review-back");
 
         // =================================================
+        // THE PAW MENU
+        // =================================================
+        // One panel for the page. The paw is the last cell of the
+        // desktop pill and a circle in the phone logo row, where
+        // it takes over the theme and account icons.
+        //
+        // The panel repeats the four sections so a phone has one
+        // place for everything, but it never becomes the only
+        // route to a section: the tabs stay in the bar and every
+        // section is still one tap away.
+        //
+        // Everything it offers already exists elsewhere, so each
+        // row forwards to the control that already owns the
+        // behaviour - the nav buttons, the account menu items and
+        // the theme toggle's own sweep. Nothing is reimplemented.
+
+        const navMenu = document.getElementById("nav-menu");
+
+        const navMenuTriggers = [
+            document.getElementById("menu-toggle"),
+            document.getElementById("menu-toggle-phone")
+        ].filter(Boolean);
+
+        if (navMenu && navMenuTriggers.length) {
+
+            const navMenuClose =
+                document.getElementById("nav-menu-close");
+
+            const navMenuSections =
+                Array.from(
+                    navMenu.querySelectorAll(".nav-menu-section")
+                );
+
+            const navMenuThemeButtons =
+                Array.from(
+                    navMenu.querySelectorAll("[data-menu-theme]")
+                );
+
+            const navMenuAccountRows =
+                Array.from(
+                    navMenu.querySelectorAll("[data-account]")
+                );
+
+            const navMenuLogin =
+                document.getElementById("nav-menu-login");
+
+            const navMenuAvatar =
+                document.getElementById("nav-menu-avatar");
+
+            const navMenuName =
+                document.getElementById("nav-menu-name");
+
+            const navMenuEmail =
+                document.getElementById("nav-menu-email");
+
+            const navMenuPhone =
+                window.matchMedia("(max-width: 700px)");
+
+            let navMenuOpener = null;
+
+            function navMenuIsOpen() {
+                return !navMenu.hidden;
+            }
+
+            function syncNavMenuTheme() {
+                navMenuThemeButtons.forEach(function (button) {
+                    const on =
+                        button.getAttribute("data-menu-theme") ===
+                        currentTheme;
+                    button.classList.toggle("is-on", on);
+                    button.setAttribute(
+                        "aria-pressed",
+                        on ? "true" : "false"
+                    );
+                });
+            }
+
+            function syncNavMenuSection() {
+                const active =
+                    document.querySelector(
+                        ".primary-nav-btn.active"
+                    );
+                const view = active
+                    ? active.getAttribute("data-view")
+                    : "";
+
+                navMenuSections.forEach(function (button) {
+                    const on =
+                        button.getAttribute("data-view") === view;
+                    button.classList.toggle("is-on", on);
+                    if (on) {
+                        button.setAttribute("aria-current", "page");
+                    } else {
+                        button.removeAttribute("aria-current");
+                    }
+                });
+            }
+
+            function syncNavMenuAccount() {
+                const nameSource =
+                    document.getElementById("menu-user-name");
+                const emailSource =
+                    document.getElementById("menu-user-email");
+                const avatarSource =
+                    document.querySelector(".profile-menu-avatar");
+
+                const name = nameSource
+                    ? nameSource.textContent.trim()
+                    : "";
+                const email = emailSource
+                    ? emailSource.textContent.trim()
+                    : "";
+                const avatar = avatarSource
+                    ? avatarSource.textContent.trim()
+                    : "";
+                const signedIn = Boolean(name || email);
+
+                navMenu.classList.toggle(
+                    "nav-menu--guest",
+                    !signedIn
+                );
+
+                if (navMenuName) {
+                    navMenuName.textContent =
+                        name || email || "Not signed in";
+                }
+                if (navMenuEmail) {
+                    navMenuEmail.textContent = signedIn
+                        ? email
+                        : "Sign in to save your work";
+                }
+                if (navMenuAvatar) {
+                    navMenuAvatar.textContent = avatar || "?";
+                    navMenuAvatar.style.backgroundImage =
+                        avatarSource &&
+                        avatarSource.style.backgroundImage
+                            ? avatarSource.style.backgroundImage
+                            : "none";
+                }
+            }
+
+            function placeNavMenu(trigger) {
+                const rect = trigger.getBoundingClientRect();
+
+                if (navMenuPhone.matches) {
+                    const capsule =
+                        document.querySelector(
+                            ".primary-nav-scroll"
+                        );
+                    const anchor = capsule
+                        ? capsule.getBoundingClientRect().bottom
+                        : rect.bottom;
+
+                    navMenu.style.left = "16px";
+                    navMenu.style.right = "16px";
+                    navMenu.style.width = "auto";
+                    navMenu.style.top =
+                        Math.round(anchor + 10) + "px";
+                    navMenu.style.maxHeight =
+                        Math.max(
+                            220,
+                            window.innerHeight - anchor - 26
+                        ) + "px";
+                    return;
+                }
+
+                navMenu.style.left = "auto";
+                navMenu.style.right =
+                    Math.round(window.innerWidth - rect.right) + "px";
+                navMenu.style.width = "340px";
+                navMenu.style.top =
+                    Math.round(rect.bottom + 12) + "px";
+                navMenu.style.maxHeight =
+                    Math.max(
+                        220,
+                        window.innerHeight - rect.bottom - 40
+                    ) + "px";
+            }
+
+            function openNavMenu(trigger) {
+                navMenuOpener = trigger;
+                syncNavMenuTheme();
+                syncNavMenuSection();
+                syncNavMenuAccount();
+                navMenu.hidden = false;
+                placeNavMenu(trigger);
+
+                navMenuTriggers.forEach(function (button) {
+                    button.setAttribute(
+                        "aria-expanded",
+                        button === trigger ? "true" : "false"
+                    );
+                });
+
+                // Focus the panel itself, not its close button: the
+                // menu opens on a tap, and a ring on the X would read
+                // as a warning. Tab still reaches every row.
+                navMenu.focus({ preventScroll: true });
+            }
+
+            function closeNavMenu(returnFocus) {
+                if (!navMenuIsOpen()) {
+                    return;
+                }
+
+                navMenu.hidden = true;
+                navMenuTriggers.forEach(function (button) {
+                    button.setAttribute("aria-expanded", "false");
+                });
+
+                if (returnFocus && navMenuOpener) {
+                    navMenuOpener.focus({ preventScroll: true });
+                }
+                navMenuOpener = null;
+            }
+
+            navMenuTriggers.forEach(function (trigger) {
+                trigger.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    if (
+                        navMenuIsOpen() &&
+                        navMenuOpener === trigger
+                    ) {
+                        closeNavMenu(true);
+                        return;
+                    }
+                    openNavMenu(trigger);
+                });
+            });
+
+            if (navMenuClose) {
+                navMenuClose.addEventListener("click", function () {
+                    closeNavMenu(true);
+                });
+            }
+
+            document.addEventListener("pointerdown", function (event) {
+                if (!navMenuIsOpen()) {
+                    return;
+                }
+                if (navMenu.contains(event.target)) {
+                    return;
+                }
+                const onTrigger = navMenuTriggers.some(
+                    function (button) {
+                        return button.contains(event.target);
+                    }
+                );
+                if (onTrigger) {
+                    return;
+                }
+                closeNavMenu(false);
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && navMenuIsOpen()) {
+                    closeNavMenu(true);
+                }
+            });
+
+            // On a phone the capsule rises to the top edge on scroll,
+            // which would leave the panel floating over the wrong
+            // thing. Closing it keeps the two together.
+            window.addEventListener(
+                "scroll",
+                function () {
+                    if (navMenuIsOpen() && navMenuPhone.matches) {
+                        closeNavMenu(false);
+                    }
+                },
+                { passive: true }
+            );
+
+            window.addEventListener("resize", function () {
+                if (!navMenuIsOpen()) {
+                    return;
+                }
+                if (navMenuOpener) {
+                    placeNavMenu(navMenuOpener);
+                }
+            });
+
+            navMenuSections.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    const view = button.getAttribute("data-view");
+                    const target = view
+                        ? document.querySelector(
+                              '.primary-nav-btn[data-view="' +
+                                  view +
+                                  '"]'
+                          )
+                        : null;
+                    closeNavMenu(false);
+                    if (target) {
+                        target.click();
+                    }
+                });
+            });
+
+            // The sweep applies the theme inside a view transition,
+            // so the pressed state follows the attribute rather than
+            // the click: one observer keeps the menu and the top-bar
+            // toggle in step whichever one changed the theme.
+            new MutationObserver(syncNavMenuTheme).observe(
+                document.documentElement,
+                { attributes: true, attributeFilter: ["data-theme"] }
+            );
+
+            navMenuThemeButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    const theme =
+                        button.getAttribute("data-menu-theme");
+                    if (!theme || theme === currentTheme) {
+                        return;
+                    }
+                    if (
+                        typeof document.startViewTransition ===
+                            "function" &&
+                        !prefersReducedMotion()
+                    ) {
+                        sweepThemeFromToggle(button, theme);
+                    } else {
+                        applyTheme(theme);
+                    }
+                });
+            });
+
+            navMenuAccountRows.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    const target = document.getElementById(
+                        button.getAttribute("data-account")
+                    );
+                    closeNavMenu(false);
+                    if (target) {
+                        target.click();
+                    }
+                });
+            });
+
+            if (navMenuLogin) {
+                navMenuLogin.addEventListener("click", function () {
+                    window.location.href = "login.html";
+                });
+            }
+        }
+
+        // =================================================
         // DASHBOARD NAVIGATION
         // =================================================
 
@@ -1313,6 +1660,8 @@ document.addEventListener(
             const name = resolveProfileName(user, profile);
             const email = user.email || "";
 
+            document.body.classList.remove("cg-signed-out");
+
             if (profileName) {
                 profileName.textContent = name || email;
             }
@@ -1379,6 +1728,8 @@ document.addEventListener(
         }
 
         function setupSignedOutTrigger() {
+
+            document.body.classList.add("cg-signed-out");
 
             // The account icon is the only route to the sign-in page,
             // so it stays visible when there is no session and simply

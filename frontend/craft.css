@@ -3503,3 +3503,383 @@ html.cg-wiping *::after {
         display: none;
     }
 }
+
+/* =========================================================
+   THE PAW MENU
+
+   The paw is the only control this round adds. On desktop it is
+   the last cell of the nav pill, behind a hairline divider - the
+   portfolio's own placement - so the tabs, the theme toggle and
+   the account menu all stay exactly as they were. On a phone it
+   is a circle in the logo row and takes over the theme and
+   account icons, which move into the panel.
+
+   The panel repeats the four sections, the theme and the
+   account in one place. It is never the only route to a
+   section: the bar keeps every tab one tap away.
+========================================================= */
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--olive-dark);
+    cursor: pointer;
+    flex: 0 0 auto;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle-icon {
+    display: block;
+}
+
+@media (min-width: 701px) {
+    body:not(.account-page) .menu-toggle--bar {
+        display: inline-flex;
+        width: 42px;
+        height: 30px;
+        margin-left: 2px;
+        padding-left: 8px;
+        border-left: 1px solid var(--cg-hairline);
+        border-radius: 0 var(--cg-r-pill) var(--cg-r-pill) 0;
+        transition: background var(--cg-dur-2) var(--cg-ease);
+    }
+
+    body:not(.account-page) .menu-toggle--bar .menu-toggle-icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    body:not(.account-page) .menu-toggle--bar:hover,
+    body:not(.account-page) .menu-toggle--bar[aria-expanded="true"] {
+        background: var(--pistachio-soft);
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar .menu-toggle--head {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--cg-hairline-strong);
+        border-radius: var(--cg-r-pill);
+        background: var(--white);
+        background-image: var(--cg-grain-capsule);
+        box-shadow: var(--cg-shadow-xs);
+        pointer-events: auto;
+    }
+
+    .navbar .menu-toggle--head .menu-toggle-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .navbar .menu-toggle--head[aria-expanded="true"] {
+        background: var(--pistachio-soft);
+    }
+
+    /* The theme icon always moves into the menu; the account icon
+       only when there is a session, because it is the way back in
+       when there is not. */
+    .navbar .theme-toggle {
+        display: none;
+    }
+
+    body:not(.cg-signed-out) .navbar .account-area {
+        display: none;
+    }
+}
+
+.nav-menu {
+    position: fixed;
+    z-index: 200;
+    box-sizing: border-box;
+    width: 340px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 18px 18px 20px;
+    border: 1px solid var(--cg-hairline-strong);
+    border-radius: var(--cg-r-xl);
+    background-color: var(--white);
+    background-image: var(--cg-grain-capsule);
+    box-shadow: var(--cg-shadow-lg);
+    color: var(--olive-dark);
+    animation: cg-menu-in var(--cg-dur-3) var(--cg-ease);
+}
+
+.nav-menu[hidden] {
+    display: none;
+}
+
+@keyframes cg-menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu {
+        animation: none;
+    }
+}
+
+.nav-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 12px;
+}
+
+.nav-menu-head h2 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 750;
+    letter-spacing: -0.012em;
+    color: var(--olive-dark);
+}
+
+.nav-menu-close {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-sm);
+    background: transparent;
+    color: var(--olive);
+    cursor: pointer;
+}
+
+.nav-menu-close svg {
+    width: 14px;
+    height: 14px;
+}
+
+.nav-menu-close:hover {
+    background: var(--cg-surface-2);
+}
+
+.nav-menu-kicker {
+    margin: 0 2px 8px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--olive);
+}
+
+.nav-menu-divider {
+    height: 1px;
+    margin: 13px 0;
+    background: var(--cg-hairline);
+}
+
+.nav-menu-sections,
+.nav-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.nav-menu-section,
+.nav-menu-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--cg-r-md);
+    background: transparent;
+    color: var(--olive-dark);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-menu-section svg,
+.nav-menu-row svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    color: var(--olive);
+}
+
+.nav-menu-section:hover,
+.nav-menu-row:hover {
+    background: var(--pistachio-soft);
+}
+
+.nav-menu-section.is-on {
+    background: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+.nav-menu-section.is-on svg {
+    color: var(--on-accent);
+}
+
+.nav-menu-row--danger,
+.nav-menu-row--danger svg {
+    color: #a8342a;
+}
+
+.nav-menu-theme {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-pill);
+    background: var(--cg-input-bg);
+}
+
+.nav-menu-theme button {
+    padding: 7px;
+    border: 0;
+    border-radius: var(--cg-r-pill);
+    background: transparent;
+    color: var(--olive);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-menu-theme button.is-on {
+    background: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+.nav-menu-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 2px 8px;
+}
+
+.nav-menu-avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    border: 1px solid var(--cg-hairline);
+    border-radius: var(--cg-r-pill);
+    background-color: var(--pistachio-soft);
+    background-size: cover;
+    background-position: center;
+    color: var(--accent-solid);
+    font-size: 0.74rem;
+    font-weight: 750;
+}
+
+.nav-menu-identity b {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--olive-dark);
+}
+
+.nav-menu-identity small {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--olive);
+}
+
+/* Signed out: no account rows to offer, so the panel shows the way
+   back in instead of a menu that goes nowhere. */
+.nav-menu-row--login {
+    display: none;
+}
+
+.nav-menu--guest .nav-menu-account,
+.nav-menu--guest .nav-menu-list,
+.nav-menu--guest .nav-menu-row--danger {
+    display: none;
+}
+
+.nav-menu--guest .nav-menu-row--login {
+    display: flex;
+}
+
+@media (max-width: 700px) {
+    .nav-menu {
+        left: 16px;
+        right: 16px;
+        width: auto;
+        padding: 16px;
+    }
+
+    .nav-menu-sections {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .nav-menu-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        padding: 11px;
+        border-color: var(--cg-hairline);
+        background: var(--cg-surface-2);
+        font-size: 0.8rem;
+    }
+
+    .nav-menu-section svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .nav-menu-section.is-on {
+        border-color: transparent;
+    }
+
+    .nav-menu-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+    }
+
+    .nav-menu-row {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 700px) {
+    /* The same 44px floor every other phone control keeps. */
+    .nav-menu-theme button {
+        padding: 11px;
+    }
+
+    .nav-menu-close {
+        position: relative;
+    }
+
+    .nav-menu-close::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+        border-radius: inherit;
+    }
+}
+
+.nav-menu:focus {
+    outline: none;
+}
