@@ -9660,3 +9660,19 @@ document.addEventListener("DOMContentLoaded", function () {
         setTimeout(check, 120);
     }, true);
 })();
+
+/* The section heroes carry one button each. It drives the control
+   that section already has instead of a second copy of the flow. */
+(function () {
+    function wire(heroId, targetId) {
+        const hero = document.getElementById(heroId);
+        const target = document.getElementById(targetId);
+        if (!hero || !target) return;
+        hero.addEventListener("click", function (event) {
+            event.preventDefault();
+            target.click();
+            target.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
+    }
+    wire("hero-quick-practice", "interview-generate-btn");
+})();

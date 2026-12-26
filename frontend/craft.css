@@ -3434,3 +3434,72 @@ html.cg-wiping *::after {
         display: none;
     }
 }
+
+/* ---------------------------------------------------------
+   A HERO PER SECTION
+
+   Analyze keeps the Orbit Map. The other three sections open
+   with the same band - eyebrow, title, one line, one button -
+   and their own illustration on the right, in the same drawn
+   language. The phone keeps its card-only hero: the art is
+   already hidden at 1100px and below.
+--------------------------------------------------------- */
+
+.cg-hero-band {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+}
+
+.cg-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+}
+
+.cg-hero-band .cg-hero-title {
+    margin: 16px 0 0;
+    font-size: clamp(2.7rem, 4.8vw, 4.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+    font-weight: 800;
+    color: var(--olive-dark);
+}
+
+.cg-hero-band .cg-hero-desc {
+    margin-top: 22px;
+    max-width: 540px;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--hero-description);
+}
+
+/* The landing hero's delayed pop belongs to the landing hero. A
+   section hero shows its button on arrival. */
+.cg-hero-band .hero-button {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+.cg-hero-band .hero-illustration {
+    position: static;
+    transform: none;
+    flex: 0 0 auto;
+    width: 420px;
+    height: 520px;
+    max-width: 45%;
+    margin-left: auto;
+}
+
+@media (max-width: 1100px) {
+
+    .cg-hero-band {
+        display: block;
+    }
+
+    .cg-hero-band .hero-illustration {
+        display: none;
+    }
+}
