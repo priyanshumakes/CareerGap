@@ -1171,9 +1171,9 @@ a {
 
 }
 
+/* The description keeps the same gap under the title in both themes.
+   With the title at display size, a 12px gap read as crowding. */
 :root:not([data-theme="dark"]) .login-description {
-
-    margin-top: 12px;
 
     font-size: 0.92rem;
 
