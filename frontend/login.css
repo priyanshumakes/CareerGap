@@ -2,6 +2,19 @@
    CAREERGAP LOGIN
 ========================================================= */
 
+/* The auth pages carry the app's display face (Space Grotesk,
+   picked on 26 Dec), so the login title speaks in the same voice
+   as the app's heroes. Self-hosted, one latin woff2, swap.
+   One swap point: --cg-display-font. */
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/space-grotesk-latin.woff2") format("woff2");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
 
     /* The auth pages carry the same token set as the app, so login and
@@ -52,6 +65,14 @@
     --cg-hairline: rgba(34, 36, 30, 0.1);
 
     --cg-hairline-strong: rgba(34, 36, 30, 0.16);
+
+    --cg-display-font:
+        "Space Grotesk",
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        sans-serif;
 
     --cg-input-bg: rgba(34, 36, 30, 0.035);
 
@@ -135,9 +156,12 @@
         0 8px 20px rgba(0, 0, 0, 0.3),
         0 24px 48px rgba(0, 0, 0, 0.36);
 
-    --accent-solid: #7FB98A;
+    /* Filled accent surfaces are forest green in dark, the same
+       decision the app made: pale sage is a line colour, never a
+       fill. Ink on the fill is 6.79:1. */
+    --accent-solid: #2E6038;
 
-    --on-accent: #07110B;
+    --on-accent: #F2F7F0;
 
     --field-placeholder: #7E8F84;
 
@@ -416,15 +440,24 @@ a {
 }
 
 
+/* One title, one size, both themes. It used to be 72px on dark and
+   37px on light at 1440 - the page changed shape when the theme
+   changed. The display scale is the same in both now, and the face
+   is the app's display face. */
+
 .login-heading h1 {
 
     margin-top: 13px;
+
+    font-family: var(--cg-display-font);
 
     font-size: clamp(3rem, 9vw, 4.5rem);
 
     line-height: 0.96;
 
-    letter-spacing: -0.055em;
+    letter-spacing: -0.04em;
+
+    font-weight: 700;
 
     color: var(--olive-dark);
 
@@ -916,13 +949,6 @@ a {
     }
 
 
-    .login-heading h1 {
-
-        font-size: 3.2rem;
-
-    }
-
-
     .login-decoration {
 
         display: none;
@@ -1145,20 +1171,6 @@ a {
 
 }
 
-:root:not([data-theme="dark"]) .login-heading h1 {
-
-    margin-top: 12px;
-
-    font-size: clamp(1.9rem, 5vw, 2.3rem);
-
-    line-height: 1.14;
-
-    letter-spacing: -0.032em;
-
-    font-weight: 800;
-
-}
-
 :root:not([data-theme="dark"]) .login-description {
 
     margin-top: 12px;
@@ -1344,12 +1356,6 @@ a {
     :root:not([data-theme="dark"]) .login-heading {
 
         margin-top: 24px;
-
-    }
-
-    :root:not([data-theme="dark"]) .login-heading h1 {
-
-        font-size: 1.9rem;
 
     }
 

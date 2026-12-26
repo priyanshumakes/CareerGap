@@ -805,13 +805,13 @@ class TestSettingsPage:
         assert "danger zone" not in html
 
     def test_has_no_unnecessary_settings_sections(self):
-        """Same contract as the profile page, minus the theme row.
+        """Same contract as the profile page.
 
-        The settings page deliberately carries a Dark mode switch: it
-        was added with the theme work on Dec 16 (6bd0da8) and is wired
-        in settings.js. "theme" is therefore no longer a forbidden
-        word here; the switch has its own test below, so this one keeps
-        guarding the sections the brief rules out.
+        The settings page briefly carried its own Dark mode switch. It
+        was removed on 27 Dec: the app has one theme control (the toggle
+        in the bar, which moves into the paw panel on a phone), so the
+        row was a duplicate of it. This test keeps guarding the sections
+        the brief rules out; the theme control contract is below.
         """
 
         html = _without_theme_boot_script(SETTINGS_HTML).lower()
@@ -823,20 +823,34 @@ class TestSettingsPage:
         ):
             assert forbidden not in html
 
-    def test_dark_mode_row_is_a_real_switch(self):
-        """The one theme control the settings page keeps: a labelled
-        switch, not a stray theme section."""
+    def test_carries_no_second_theme_control(self):
+        """One theme control in the app, not two.
+
+        The bar toggle owns the theme (and the paw panel carries the
+        same toggle on a phone). A switch on this page would be a
+        duplicate of it, so the page must not grow one again.
+        """
 
         html = _read(SETTINGS_HTML)
 
-        assert 'id="settings-theme-switch"' in html
-        assert 'role="switch"' in html
-        assert 'aria-checked' in html
-        assert 'aria-label="Dark mode"' in html
+        assert 'id="settings-theme-switch"' not in html
+        assert 'role="switch"' not in html
+        assert 'aria-label="Dark mode"' not in html
+        assert "cg-switch" not in html
 
         source = _read(SETTINGS_JS)
 
-        assert "settings-theme-switch" in source
+        assert "settings-theme-switch" not in source
+        assert "themeSwitch" not in source
+
+    def test_still_boots_the_saved_theme(self):
+        """Dropping the row must not drop theme continuity: the page
+        still opens in the theme the toggle last stored."""
+
+        html = _read(SETTINGS_HTML)
+
+        assert 'localStorage.getItem("theme")' in html
+        assert 'setAttribute("data-theme", theme)' in html
 
     def test_delete_requires_confirmation_modal(self):
         html = _read(SETTINGS_HTML)
