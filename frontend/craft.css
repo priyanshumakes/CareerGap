@@ -3883,3 +3883,38 @@ html.cg-wiping *::after {
 .nav-menu:focus {
     outline: none;
 }
+
+/* =========================================================
+   THE DISPLAY TYPEFACE
+
+   Body copy stays Inter. Headlines - the hero, the four section
+   bands and the big section headings - take Bricolage Grotesque,
+   a display face drawn for exactly this size range: it keeps the
+   hero's line breaks at both widths where a wider grotesk broke
+   "that actually" onto three lines on a phone.
+
+   One swap point: change --cg-display-font here and every
+   display heading follows. The face is self-hosted, one latin
+   woff2, 78 KB, font-display: swap, and preloaded in index.html
+   so the headline never paints in the fallback first.
+========================================================= */
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --cg-display-font: "Bricolage Grotesque", var(--cg-font);
+}
+
+.hero h1,
+.hero h1 .w,
+.cg-hero-band .cg-hero-title,
+.section-heading h2 {
+    font-family: var(--cg-display-font);
+    letter-spacing: -0.03em;
+}
