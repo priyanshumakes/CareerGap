@@ -153,13 +153,16 @@
     --hero-cta-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     --hero-cta-shadow-hover: 0 20px 38px rgba(0, 0, 0, 0.55);
     --hero-description: var(--olive-soft);
-    /* The accent is a light sage, so text on it is the near-black ink
-       rather than cream: 8.4:1 at label size. */
-    --accent-solid: #7FB98A;
-    --on-accent: #07110B;
-    --on-accent-muted: rgba(7, 17, 11, 0.74);
-    --on-accent-icon-bg: rgba(7, 17, 11, 0.10);
-    --on-accent-track: rgba(7, 17, 11, 0.18);
+    /* Filled accent surfaces stay forest green on dark, the same
+       relationship the light theme has (#4B6043 with white ink). A pale
+       sage fill reads as a disabled button on a near-black page, so the
+       pale sage is kept for lines, bars, rings and small marks - see
+       --cg-accent-line in craft.css - and never used as a fill. */
+    --accent-solid: #2E6038;
+    --on-accent: #F2F7F0;
+    --on-accent-muted: rgba(242, 247, 240, 0.78);
+    --on-accent-icon-bg: rgba(255, 255, 255, 0.12);
+    --on-accent-track: rgba(255, 255, 255, 0.18);
     --error-red: #D98B7A;
     --danger-soft: rgba(217, 139, 122, 0.14);
     --field-focus-ring: 0 0 0 4px rgba(127, 185, 138, 0.22);
@@ -10950,16 +10953,16 @@ html[data-theme="light"] .hero-illustration .orbit-dot { fill: #2E6038; }
 }
 
 /* ---------------------------------------------------------
-   Dark CTA contrast. The dark accent fill (#7FB98A) sits at
-   8.3:1 against the page (#0B120E), and its near-black label
-   (#07110B) sits at 8.4:1 on the fill. Light theme is
-   untouched: it is scoped to the dark attribute.
+   Dark CTA. No pale override here any more: the hero button
+   takes the accent fill and its ink from the tokens, which in
+   dark are a forest green and a light ink. A pale sage fill
+   read as a disabled button on the near-black page.
 --------------------------------------------------------- */
 :root[data-theme="dark"] .hero-button {
-    background: var(--pistachio);
-    color: #07110B;
+    background: var(--accent-solid);
+    color: var(--on-accent);
 }
 
 :root[data-theme="dark"] .hero-button span {
-    color: #07110B;
+    color: var(--on-accent);
 }

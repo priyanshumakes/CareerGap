@@ -95,6 +95,10 @@
     --cg-accent: var(--ref-green-primary);
     --cg-accent-ink: #ffffff;
     --cg-on: #2f5a3a;
+    /* The accent as a line, a bar or a small mark: the same green as a
+       fill in light, and the pale sage in dark, where the fill goes deep
+       forest so a filled surface stays a surface. */
+    --cg-accent-line: var(--accent-solid);
 
     /* ---- Surfaces: page, card, recessed ---- */
     --cg-input-bg: rgba(34, 36, 30, 0.035);
@@ -152,6 +156,7 @@
     --cg-accent: var(--pistachio);
     --cg-accent-ink: #07110b;
     --cg-on: #5e8f6a;
+    --cg-accent-line: #7FB98A;
 
     --cg-input-bg: rgba(0, 0, 0, 0.26);
     --cg-surface-2: rgba(180, 214, 183, 0.06);
@@ -3781,7 +3786,7 @@ html.cg-wiping *::after {
     background-color: var(--pistachio-soft);
     background-size: cover;
     background-position: center;
-    color: var(--accent-solid);
+    color: var(--cg-accent-line);
     font-size: 0.74rem;
     font-weight: 750;
 }
@@ -3928,4 +3933,50 @@ html.cg-wiping *::after {
 .section-heading h2 {
     font-family: var(--cg-display-font);
     letter-spacing: -0.03em;
+}
+
+/* =========================================================
+   ACCENT PANELS ON DARK
+   An accent-filled panel (Your Projects Analysis, Recommended
+   Learning Resources, the score card) now carries a deep forest
+   green in dark. Inside it the wells lift off the green with a
+   translucent white instead of dropping to the near-black page
+   surface, and the action pill reads as a quiet chip on the
+   green rather than a black blob.
+========================================================= */
+
+[data-theme="dark"] .project-analysis-section .project-result-card,
+[data-theme="dark"] .resources-section .project-result-card {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(242, 247, 240, 0.16);
+}
+
+[data-theme="dark"] .project-analysis-section .section-action,
+[data-theme="dark"] .resources-section .section-action {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--on-accent);
+}
+
+/* =========================================================
+   NAV MARKER ON DARK
+   The active tab is a marker, not a button. On dark it was the
+   one solid pale-sage fill left on the page, so it out-shouted
+   the primary action; it becomes a translucent sage wash with
+   light ink and keeps its place without competing.
+========================================================= */
+
+:root[data-theme="dark"] .primary-nav-glider {
+    background: rgba(127, 185, 138, 0.22);
+    box-shadow: none;
+}
+
+:root[data-theme="dark"] body:not(.account-page) .primary-nav .primary-nav-btn.active,
+:root[data-theme="dark"] .primary-nav-btn.active {
+    background: rgba(127, 185, 138, 0.22);
+    border-color: transparent;
+    color: #E9F2E8;
+}
+
+:root[data-theme="dark"] body:not(.account-page) .primary-nav .primary-nav-btn.pill-under {
+    color: #E9F2E8;
 }
