@@ -3396,3 +3396,25 @@ html.cg-wiping *::after {
         flex-shrink: 0;
     }
 }
+
+/* ---------------------------------------------------------
+   THE RAIL AND THE PAGE BESIDE IT (PHONE)
+
+   The rail is fixed and 64px wide, but only the report column
+   stepped aside for it. Every other view - the hero, "how it
+   works", the analyze form - kept its 18px gutter and ran
+   underneath the rail, so headings were cut behind it as soon
+   as a report existed. On a phone the whole page steps aside
+   now, and the report column drops its own copy of the same
+   inset so nothing is indented twice.
+--------------------------------------------------------- */
+@media (max-width: 700px) {
+
+    body:has(.analysis-subnav[data-layout="side"]:not(.hidden)) main {
+        padding-left: calc(var(--cg-rail-w) + var(--cg-rail-gap));
+    }
+
+    body:has(.analysis-subnav[data-layout="side"]:not(.hidden)) .results-container {
+        padding-left: 0;
+    }
+}
