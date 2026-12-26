@@ -3888,17 +3888,28 @@ html.cg-wiping *::after {
    THE DISPLAY TYPEFACE
 
    Body copy stays Inter. Headlines - the hero, the four section
-   bands and the big section headings - take Bricolage Grotesque,
-   a display face drawn for exactly this size range: it keeps the
-   hero's line breaks at both widths where a wider grotesk broke
-   "that actually" onto three lines on a phone.
+   bands and the big section headings - take Space Grotesk, picked
+   by Priyanshu on 26 Dec from three candidates. It is wider than
+   Inter, so the phone hero wraps to five lines; he has seen and
+   accepted that.
 
    One swap point: change --cg-display-font here and every
    display heading follows. The face is self-hosted, one latin
-   woff2, 78 KB, font-display: swap, and preloaded in index.html
+   woff2, 22 KB, font-display: swap, and preloaded in index.html
    so the headline never paints in the fallback first.
 ========================================================= */
 
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/space-grotesk-latin.woff2") format("woff2");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* The previous face stays declared, unused, so swapping back is the
+   same one-line change: point --cg-display-font at it and the browser
+   never fetches the other file. */
 @font-face {
     font-family: "Bricolage Grotesque";
     src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
@@ -3908,7 +3919,7 @@ html.cg-wiping *::after {
 }
 
 :root {
-    --cg-display-font: "Bricolage Grotesque", var(--cg-font);
+    --cg-display-font: "Space Grotesk", var(--cg-font);
 }
 
 .hero h1,
