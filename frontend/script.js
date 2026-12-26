@@ -744,11 +744,29 @@ document.addEventListener(
                     "(prefers-reduced-motion: reduce)"
                 ).matches;
 
-            target.scrollIntoView({
+            /* Land the section just under the docked capsule rather
+               than at the very top of the viewport: scrolling to the
+               top left the tail of the previous section peeking above
+               the new one, cut by the screen edge and the floating
+               nav. */
+            const capsule =
+                document.querySelector(".primary-nav");
+
+            const capsuleBottom = capsule
+                ? capsule.getBoundingClientRect().bottom
+                : 0;
+
+            const landing =
+                target.getBoundingClientRect().top +
+                window.scrollY -
+                Math.max(0, capsuleBottom) -
+                10;
+
+            window.scrollTo({
+                top: Math.max(0, landing),
                 behavior: reduced
                     ? "auto"
                     : "smooth",
-                block: "start",
             });
         }
 
