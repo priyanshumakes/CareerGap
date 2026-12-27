@@ -838,6 +838,16 @@ input::placeholder {
     padding: var(--cg-3);
 }
 
+/* On desktop the card is one cell of a three-card row that stretches to
+   the tallest card. Stretched, a two-line status became a tall green block
+   with the copy centred in a lot of empty green. It keeps its own height at
+   every width instead, aligned to the top of the row. */
+@media (min-width: 701px) {
+    .score-card.score-card--unavailable {
+        align-self: start;
+    }
+}
+
 @media (max-width: 700px) {
     .score-card.score-card--unavailable {
         padding: 22px 20px;
