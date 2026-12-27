@@ -3,3 +3,11 @@
   X-Frame-Options: DENY
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# The display font is content-stable: if it ever changes, it ships under a
+# new filename. Cache it for a year so a returning visitor paints the title
+# in Space Grotesk straight away instead of waiting on a revalidation.
+# Everything else stays revalidating, because a deploy replaces files at the
+# same path and a year-old stylesheet would be a real bug.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
