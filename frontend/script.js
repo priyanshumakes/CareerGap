@@ -3353,7 +3353,7 @@ analysisHistoryList.innerHTML =
                             ${escapeHTML(
                                 inferRole(
                                     jobSkills
-                                )
+                                ) || "Not detected"
                             )}
 
                         </div>
@@ -3444,7 +3444,10 @@ analysisHistoryList.innerHTML =
                 return "Data / ML Role";
             }
 
-            return "Target Role";
+            // No signal to infer from: return nothing. This used to
+            // return the label's own words, so the card rendered
+            // "Target Role" as the value under a "Target Role" label.
+            return "";
         }
 
         // =================================================
@@ -4516,14 +4519,29 @@ analysisHistoryList.innerHTML =
 
             if (!steps.length) {
 
-                steps.push({
+                // "Your current skill set already aligns well" is a
+                // claim, and it needs skills that were actually
+                // recognized to stand on. With no analysis data there
+                // is nothing to align, so the card says so instead.
+                const hasSkillData =
+                    Array.isArray(result.job_skills) &&
+                    result.job_skills.length > 0;
 
-                    title:
-                        "Keep building",
+                steps.push(
+                    hasSkillData
+                        ? {
+                              title: "Keep building",
 
-                    description:
-                        "Your current skill set already aligns well."
-                });
+                              description:
+                                  "Your current skill set already aligns well."
+                          }
+                        : {
+                              title: "Analyze again",
+
+                              description:
+                                  "This analysis has no gaps to work from yet."
+                          }
+                );
             }
 
             return `
