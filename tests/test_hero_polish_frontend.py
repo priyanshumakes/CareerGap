@@ -89,8 +89,8 @@ def test_hero_eyebrow_badge_style_stays_scoped():
     # four section bands, which were shown to him as pills; every other
     # .eyebrow on the page stays plain.
     css = _read(STYLE_CSS)
-    assert ".hero .eyebrow,\n.cg-hero-band .eyebrow {" in css
-    badge = _rule(css, ".cg-hero-band .eyebrow")
+    assert ".hero .eyebrow,\n.cg-hero-band .eyebrow,\n.analysis-intro .eyebrow {" in css
+    badge = _rule(css, ".analysis-intro .eyebrow")
 
     assert "display: inline-block;" in badge
     assert "padding: 7px 14px;" in badge

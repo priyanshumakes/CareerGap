@@ -1040,7 +1040,8 @@ html.theme-sweeping *::after {
    bands, which were shown as pills in the concept frames. */
 
 .hero .eyebrow,
-.cg-hero-band .eyebrow {
+.cg-hero-band .eyebrow,
+.analysis-intro .eyebrow {
 
     display: inline-block;
 

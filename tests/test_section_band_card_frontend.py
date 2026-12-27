@@ -28,8 +28,11 @@ def test_every_band_copy_is_the_hero_card() -> None:
 
 def test_band_eyebrow_takes_the_pill() -> None:
     css = STYLE_CSS.read_text(encoding="utf-8")
-    rule = re.search(r"\.hero \.eyebrow,\s*\n\.cg-hero-band \.eyebrow \{", css)
-    assert rule is not None, "the pill rule must cover the section bands"
+    rule = re.search(
+        r"\.hero \.eyebrow,\s*\n\.cg-hero-band \.eyebrow,\s*\n\.analysis-intro \.eyebrow \{",
+        css,
+    )
+    assert rule is not None, "the pill rule must cover the bands and the Analyze card"
     block = css[rule.end() : css.index("}", rule.end())]
     assert "border-radius: 999px" in block
     assert "border: 1px solid var(--border)" in block
