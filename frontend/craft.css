@@ -3365,7 +3365,8 @@ html.cg-wiping *::after {
     .history-view-button,
     .resume-create-btn,
     .github-link,
-    .footer-legal {
+    .footer-legal,
+    .navbar .menu-toggle {
         position: relative;
     }
 
@@ -3378,7 +3379,10 @@ html.cg-wiping *::after {
     .history-view-button::after,
     .resume-create-btn::after,
     .github-link::after,
-    .footer-legal::after {
+    .footer-legal::after,
+    /* The paw was the one control in the bar left at its drawn size:
+       40px on a phone, where every control beside it reaches 44. */
+    .navbar .menu-toggle::after {
         content: "";
         position: absolute;
         left: 0;
