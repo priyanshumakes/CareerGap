@@ -2513,6 +2513,13 @@ analysisHistoryList.innerHTML =
                             .value
                             .trim();
 
+                    // A row nobody typed into is not a project. The
+                    // page opens with one empty row, so without this
+                    // the API saw a project with an empty name.
+                    if (!name && !description) {
+                        return;
+                    }
+
                     projects.push({
                         name: name,
                         description: description
@@ -6476,14 +6483,29 @@ analysisHistoryList.innerHTML =
                     return;
                 }
 
-                const invalidProject =
-                    data.projects.some(
+                // A project is required by the API, so this is two
+                // different problems and used to share one message.
+                // Telling someone who has entered nothing to "complete
+                // every project" asks them to finish a project they
+                // never started, and never says a project is needed.
+                const noProjectAtAll =
+                    data.projects.length === 0 ||
+                    data.projects.every(
                         project =>
-                            !project.name ||
+                            !project.name &&
                             !project.description
                     );
 
-                if (invalidProject) {
+                const invalidProject =
+                    data.projects.some(
+                        project =>
+                            (!project.name ||
+                                !project.description) &&
+                            (project.name ||
+                                project.description)
+                    );
+
+                if (noProjectAtAll || invalidProject) {
 
                     const emptyProjectField =
                         Array.from(
@@ -6508,7 +6530,9 @@ analysisHistoryList.innerHTML =
                             );
 
                     showAnalyzeError(
-                        "Please complete every project name and description.",
+                        noProjectAtAll
+                            ? "Add at least one project before analyzing. CareerGap reads what you have built, not only your resume."
+                            : "Please complete every project name and description.",
                         emptyProjectField
                     );
 
