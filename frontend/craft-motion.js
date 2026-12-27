@@ -534,20 +534,13 @@
         }).observe(results, { childList: true, subtree: true });
     }
 
-    function watchHistory() {
-        var list = document.getElementById("analysis-history-list");
-        if (!list) { return; }
-        new MutationObserver(function (records) {
-            var added = 0;
-            var removed = 0;
-            records.forEach(function (record) {
-                added += record.addedNodes.length;
-                removed += record.removedNodes.length;
-            });
-            if (added && !removed) { toast("Saved to your history"); }
-            if (removed && !added) { toast("Analysis deleted"); }
-        }).observe(list, { childList: true });
-    }
+    /* The history list used to be watched for saves: any nodes added to
+       it raised "Saved to your history". But the list is re-rendered from
+       the server on every load, so opening the page announced a save, and
+       a failed load announced one too, while a real save - which replaces
+       the whole list in one batch - matched neither branch. The
+       confirmation now comes from the analyze and delete paths in
+       script.js, where the result is actually known. */
 
     /* 11. Nav icon press. A tap on a tab pulses its icon once; the class
        is dropped as the animation ends, so nothing is left on the node and
@@ -582,7 +575,6 @@
         initCarouselDepth();
         initDeleteCollapse();
         watchResults();
-        watchHistory();
         animateResults();
     }
 

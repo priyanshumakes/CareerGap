@@ -6227,6 +6227,15 @@ analysisHistoryList.innerHTML =
 
                         await loadAnalysisHistory();
 
+                        if (
+                            typeof window.cgToast ===
+                            "function"
+                        ) {
+                            window.cgToast(
+                                "Analysis deleted"
+                            );
+                        }
+
                     } catch (error) {
 
                         console.error(
@@ -6573,6 +6582,20 @@ analysisHistoryList.innerHTML =
 
                     currentAnalysis =
                         result;
+
+                    // The backend saves the analysis with the response.
+                    // A save failure comes back as analysis_save_error and
+                    // is shown at the top of the report, so only a clean
+                    // response earns the confirmation.
+                    if (
+                        !result.analysis_save_error &&
+                        typeof window.cgToast ===
+                            "function"
+                    ) {
+                        window.cgToast(
+                            "Saved to your history"
+                        );
+                    }
 
                     if (
                         currentAnalysisTab
