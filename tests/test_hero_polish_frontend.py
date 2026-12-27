@@ -85,8 +85,12 @@ def _hero_section(html: str) -> str:
 
 
 def test_hero_eyebrow_badge_style_stays_scoped():
+    # The badge is the hero's eyebrow treatment. It now also covers the
+    # four section bands, which were shown to him as pills; every other
+    # .eyebrow on the page stays plain.
     css = _read(STYLE_CSS)
-    badge = _rule(css, ".hero .eyebrow")
+    assert ".hero .eyebrow,\n.cg-hero-band .eyebrow {" in css
+    badge = _rule(css, ".cg-hero-band .eyebrow")
 
     assert "display: inline-block;" in badge
     assert "padding: 7px 14px;" in badge
