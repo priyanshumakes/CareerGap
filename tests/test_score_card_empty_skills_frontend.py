@@ -222,6 +222,46 @@ __CREATE_SCORE_CARD__
         legacyNull.includes("80.0%")
     );
 
+    // 5. A result with no score at all is missing, not zero. It used
+    //    to render a 0.0% ring, which claims the candidate matches
+    //    nothing when in truth nothing was recorded.
+    const noScore = createScoreCard({});
+    expect(
+        "no score says unavailable",
+        noScore.includes("Score unavailable")
+    );
+    expect(
+        "no score explains itself",
+        noScore.includes("carries no score")
+    );
+    expect("no score has no 0.0%", !noScore.includes("0.0%"));
+    expect(
+        "no score has no ring",
+        !noScore.includes("score-ring")
+    );
+
+    const skillsButNoScore = createScoreCard({
+        job_skills: ["Python", "SQL"],
+    });
+    expect(
+        "skills without a score say unavailable",
+        skillsButNoScore.includes("Score unavailable")
+    );
+    expect(
+        "skills without a score have no ring",
+        !skillsButNoScore.includes("score-ring")
+    );
+
+    // 6. A non-numeric score is not a score either.
+    const nanScore = createScoreCard({
+        job_skills: ["Python"],
+        score: "sixty",
+    });
+    expect(
+        "non-numeric score says unavailable",
+        nanScore.includes("Score unavailable")
+    );
+
     if (failures.length > 0) {
         console.log("FAILED: " + failures.join(", "));
         process.exit(1);
@@ -317,6 +357,28 @@ def test_score_card_guards_on_an_explicitly_empty_job_skills_list():
     assert "skillsorrequirementstherolecallsfor" in compact
 
 
+def test_score_card_treats_a_missing_score_as_missing_not_zero():
+    """A result with no numeric score must not become a 0% ring.
+
+    ``Number(undefined || 0)`` is 0, which is how an empty analysis
+    row used to render "0.0% Skill Match" - a claim about the
+    candidate that nothing in the data supported.
+    """
+
+    helper = _extract_braced_block(
+        _read_script_js(),
+        "function createScoreCard(",
+    )
+    compact = re.sub(r"\s+", "", helper)
+
+    assert 'typeofresult.score==="number"' in compact
+    assert "Number.isFinite(result.score)" in compact
+    assert "!hasScore" in compact
+    assert "carriesnoscore" in compact
+    # The unavailable branch still returns before the ring.
+    assert compact.index("!hasScore") < compact.index("constscore=")
+
+
 def test_score_card_still_renders_the_score_ring_for_recognized_skills():
     """The guarded branch must return before the ring; the normal
     path is untouched."""
@@ -331,6 +393,6 @@ def test_score_card_still_renders_the_score_ring_for_recognized_skills():
     assert compact.index("jobSkills.length===0") < compact.index(
         "constscore="
     )
-    assert "constscore=Number(result.score||0)" in compact
+    assert "constscore=Number(result.score)" in compact
     assert "getScoreMessage(score)" in compact
     assert "score-ring" in compact

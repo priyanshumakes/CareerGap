@@ -2804,8 +2804,7 @@ analysisHistoryList.innerHTML =
             // candidate matches 0% of the role. A 0% ring and an
             // encouraging score message would both be misleading,
             // so an explicit "score unavailable" state is shown
-            // instead. A missing job_skills list (older saved
-            // rows) falls through to normal rendering.
+            // instead.
             const jobSkills =
                 Array.isArray(
                     result.job_skills
@@ -2813,10 +2812,36 @@ analysisHistoryList.innerHTML =
                     ? result.job_skills
                     : null;
 
+            // A result with no numeric score at all is the other
+            // way to reach a 0% ring that means nothing. That used
+            // to fall through, because Number(undefined || 0) is 0,
+            // and the dashboard claimed "0.0% Skill Match" for a
+            // row that had no score recorded. Missing is not zero:
+            // a real 0 is a number and still renders its ring.
+            const hasScore =
+                typeof result.score === "number" &&
+                Number.isFinite(result.score);
+
+            const noSkillsRecognized =
+                jobSkills !== null &&
+                jobSkills.length === 0;
+
             if (
-                jobSkills &&
-                jobSkills.length === 0
+                noSkillsRecognized ||
+                !hasScore
             ) {
+
+                const copy = noSkillsRecognized
+                    ? `No recognizable skills were detected in
+                       the job description, so a skill match score
+                       cannot be calculated. Add the specific skills
+                       or requirements the role calls for, then
+                       analyze again.`
+                    : `This analysis carries no score, so there is
+                       no ring to show. That happens with an older
+                       saved analysis, or when a run comes back
+                       without a result. Analyze again to get a
+                       score.`;
 
                 return `
                 <article
@@ -2830,12 +2855,7 @@ analysisHistoryList.innerHTML =
                         </h3>
 
                         <p>
-                            No recognizable skills were
-                            detected in the job description,
-                            so a skill match score cannot be
-                            calculated. Add the specific
-                            skills or requirements the role
-                            calls for, then analyze again.
+                            ${copy}
                         </p>
 
                     </div>
@@ -2845,7 +2865,7 @@ analysisHistoryList.innerHTML =
             }
 
             const score =
-                Number(result.score || 0);
+                Number(result.score);
 
             const radius = 76;
 
