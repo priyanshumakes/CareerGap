@@ -138,7 +138,7 @@ __CREATE_SCORE_CARD__
     );
     expect(
         "unavailable explanation",
-        unavailable.includes("No recognizable skills were")
+        unavailable.includes("No skills were recognized")
     );
     expect(
         "unavailable has no 0.0%",
@@ -232,7 +232,7 @@ __CREATE_SCORE_CARD__
     );
     expect(
         "no score explains itself",
-        noScore.includes("carries no score")
+        noScore.includes("No score is recorded")
     );
     expect("no score has no 0.0%", !noScore.includes("0.0%"));
     expect(
@@ -348,13 +348,13 @@ def test_score_card_guards_on_an_explicitly_empty_job_skills_list():
     assert "Array.isArray(result.job_skills)" in compact
     assert "jobSkills.length===0" in compact
     assert "Scoreunavailable" in compact
-    assert "Norecognizableskillswere" in compact
+    assert "Noskillswererecognized" in compact
 
     # The guidance must stay role-neutral: not every role is a
     # technical role, so the copy may not assume tools or
     # technologies.
     assert "toolsandtechnologies" not in compact
-    assert "skillsorrequirementstherolecallsfor" in compact
+    assert "skillstherolecallsfor" in compact
 
 
 def test_score_card_treats_a_missing_score_as_missing_not_zero():
@@ -374,9 +374,30 @@ def test_score_card_treats_a_missing_score_as_missing_not_zero():
     assert 'typeofresult.score==="number"' in compact
     assert "Number.isFinite(result.score)" in compact
     assert "!hasScore" in compact
-    assert "carriesnoscore" in compact
+    assert "Noscoreisrecorded" in compact
     # The unavailable branch still returns before the ring.
     assert compact.index("!hasScore") < compact.index("constscore=")
+
+
+def test_unavailable_card_carries_its_own_proportion_class():
+    """The unavailable card is a sentence, not a ring: it must opt out of
+    the 285px ring floor, so it does not sit on a phone as a tall green
+    slab with one short paragraph in the middle."""
+
+    helper = _extract_braced_block(
+        _read_script_js(),
+        "function createScoreCard(",
+    )
+    assert "score-card score-card--unavailable" in helper
+
+    craft = (FRONTEND_DIR / "craft.css").read_text(encoding="utf-8")
+    rule = re.search(
+        r"\.score-card\.score-card--unavailable\s*\{([^}]*)\}",
+        craft,
+    )
+    assert rule, "the unavailable card's proportion rule is missing"
+    body = re.sub(r"\s+", "", rule.group(1))
+    assert "min-height:0" in body
 
 
 def test_score_card_still_renders_the_score_ring_for_recognized_skills():

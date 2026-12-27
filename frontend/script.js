@@ -2832,20 +2832,16 @@ analysisHistoryList.innerHTML =
             ) {
 
                 const copy = noSkillsRecognized
-                    ? `No recognizable skills were detected in
-                       the job description, so a skill match score
-                       cannot be calculated. Add the specific skills
-                       or requirements the role calls for, then
+                    ? `No skills were recognized in this job
+                       description, so there is no score to show.
+                       Add the skills the role calls for, then
                        analyze again.`
-                    : `This analysis carries no score, so there is
-                       no ring to show. That happens with an older
-                       saved analysis, or when a run comes back
-                       without a result. Analyze again to get a
-                       score.`;
+                    : `No score is recorded for this analysis.
+                       Analyze again to get one.`;
 
                 return `
                 <article
-                    class="dashboard-card score-card"
+                    class="dashboard-card score-card score-card--unavailable"
                 >
 
                     <div class="score-copy">

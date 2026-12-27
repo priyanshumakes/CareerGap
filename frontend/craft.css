@@ -828,6 +828,22 @@ input::placeholder {
     box-shadow: var(--cg-shadow-md);
 }
 
+/* The unavailable state carries a sentence, not a ring. The shared score
+   card keeps a 285px floor for the ring, which left this state as a tall
+   green slab with one short paragraph floating in the middle of it. It
+   sits at its own content height now, on a message card's padding, so it
+   reads as a status rather than a placeholder. */
+.score-card.score-card--unavailable {
+    min-height: 0;
+    padding: var(--cg-3);
+}
+
+@media (max-width: 700px) {
+    .score-card.score-card--unavailable {
+        padding: 22px 20px;
+    }
+}
+
 .dashboard-card {
     border: 1px solid var(--cg-hairline);
     border-radius: var(--cg-r-lg);
