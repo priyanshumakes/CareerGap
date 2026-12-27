@@ -2449,11 +2449,13 @@ analysisHistoryList.innerHTML =
                     <input
                         type="text"
                         class="project-name"
+                        aria-label="Project name"
                         placeholder="Project name"
                     >
 
                     <textarea
                         class="project-description"
+                        aria-label="Project description"
                         placeholder="What did you build? Mention technologies, features or problems you solved..."
                     ></textarea>
                 `;

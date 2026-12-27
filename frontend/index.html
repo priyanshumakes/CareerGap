@@ -1017,7 +1017,7 @@
 
                 <div>
 
-                    <h3>
+                    <h3 id="resume-heading">
                         Your Resume
                     </h3>
 
@@ -1032,6 +1032,7 @@
 
             <textarea
                 id="resume"
+                aria-labelledby="resume-heading"
                 placeholder="Paste your resume or describe your skills and experience..."
             ></textarea>
 
@@ -1082,7 +1083,7 @@
 
                 <div>
 
-                    <h3>
+                    <h3 id="job-description-heading">
                         Target Job
                     </h3>
 
@@ -1097,6 +1098,7 @@
 
             <textarea
                 id="job-description"
+                aria-labelledby="job-description-heading"
                 placeholder="Paste the job description here..."
             ></textarea>
 
@@ -1170,11 +1172,13 @@
                     <input
                         type="text"
                         class="project-name"
+                        aria-label="Project name"
                         placeholder="Project name"
                     >
 
                     <textarea
                         class="project-description"
+                        aria-label="Project description"
                         placeholder="What did you build? Mention technologies, features or problems you solved..."
                     ></textarea>
 
@@ -1811,6 +1815,7 @@
                             <textarea
                                 name="summary"
                                 id="resume-summary"
+                                aria-labelledby="summary-heading"
                                 placeholder="A brief overview of your background, strengths, and career goals..."
                                 maxlength="2000"
                             ></textarea>
