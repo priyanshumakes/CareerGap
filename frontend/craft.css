@@ -3451,18 +3451,27 @@ html.cg-wiping *::after {
 }
 
 /* ---------------------------------------------------------
-   THE HERO ILLUSTRATION STAYS OFF THE PHONE
+   THE HERO ILLUSTRATION ON THE PHONE
 
-   He asked for the animated Orbit Map to go on Android to cut
-   the clutter. The block only ever appears below the card, as a
-   standalone 215x270 panel, in the stacked hero - every width up
-   to 1100px. Above that the hero is two columns and the
-   illustration sits beside the card, exactly as it was.
+   It used to be dropped below 1100px, which read as the art not
+   existing at all on Android. It comes back as a small mark under
+   the copy: one 400x500 box scaled as a single unit, so the 1.5px
+   line work, the 52x28 chips and the 10px labels stay in
+   proportion instead of turning into a slab. Above 1100px the
+   hero is two columns and the illustration sits beside the card,
+   exactly as it was.
 --------------------------------------------------------- */
 @media (max-width: 1100px) {
 
     .hero-illustration {
-        display: none;
+        display: block;
+        position: static;
+        width: 168px;
+        max-width: 55%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        margin: 26px auto 0;
+        transform: none;
     }
 }
 
@@ -3472,8 +3481,8 @@ html.cg-wiping *::after {
    Analyze keeps the Orbit Map. The other three sections open
    with the same band - eyebrow, title, one line, one button -
    and their own illustration on the right, in the same drawn
-   language. The phone keeps its card-only hero: the art is
-   already hidden at 1100px and below.
+   language. On a phone each band keeps its eyebrow, title and one
+   line, and the art follows the copy at the small size above.
 --------------------------------------------------------- */
 
 .cg-hero-band {
@@ -3530,8 +3539,17 @@ html.cg-wiping *::after {
         display: block;
     }
 
+    /* Same mark, same size, under the copy rather than beside it:
+       the band stays copy-first on a phone and the art reads as its
+       own small piece, not as a panel the copy is pinned to. */
     .cg-hero-band .hero-illustration {
-        display: none;
+        display: block;
+        position: static;
+        width: 168px;
+        max-width: 55%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        margin: 26px auto 0;
     }
 }
 
