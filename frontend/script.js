@@ -10127,4 +10127,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
     wire("hero-quick-practice", "interview-generate-btn");
+
+    // The Resume Builder band carries the button the concept frame had.
+    // It forwards to the panel's own New Resume control rather than
+    // reimplementing the action.
+    wire("hero-new-resume", "create-resume-btn");
 })();

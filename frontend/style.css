@@ -1036,10 +1036,11 @@ html.theme-sweeping *::after {
 
 }
 
-/* Badge treatment for the hero eyebrow only. The other four section
-   eyebrows inherit the shared .eyebrow rule above unchanged. */
+/* Badge treatment for the hero eyebrow, and for the four section
+   bands, which were shown as pills in the concept frames. */
 
-.hero .eyebrow {
+.hero .eyebrow,
+.cg-hero-band .eyebrow {
 
     display: inline-block;
 
