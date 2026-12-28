@@ -7185,6 +7185,7 @@ analysisHistoryList.innerHTML =
 
             editor.classList.toggle("hidden", !onEditor);
             editorEmpty.classList.toggle("hidden", onView || onEditor);
+
         }
 
         function renderResumePreview(resume) {
@@ -7394,6 +7395,17 @@ analysisHistoryList.innerHTML =
             `;
         }
 
+        // Opening the editor used to leave focus on the page body: the
+        // panel appears below the list and a screen reader had no idea it
+        // had. The heading takes focus rather than the first field, so the
+        // phone's keyboard does not open on its own.
+        function focusResumeEditorHeading() {
+            const heading = document.getElementById("resume-editor-heading");
+            if (heading) {
+                heading.focus({ preventScroll: true });
+            }
+        }
+
         function createResume() {
             // Defense in depth: the button is disabled while signed out, but a
             // programmatic click must not open an editor that cannot save.
@@ -7409,6 +7421,7 @@ analysisHistoryList.innerHTML =
             resetEditorForm();
             renderResumeList();
             revealResumePanel();
+            focusResumeEditorHeading();
         }
 
         function resetEditorForm() {
@@ -7471,6 +7484,7 @@ analysisHistoryList.innerHTML =
                 resumeBuilderState.viewMode = "edit";
                 updateViewMode();
                 populateEditorForm(resume);
+                focusResumeEditorHeading();
             } catch (error) {
                 console.error("Open resume for editing error:", error);
                 resumeElements.editorError.textContent =
@@ -7650,6 +7664,13 @@ analysisHistoryList.innerHTML =
             updateViewMode();
             resetEditorForm();
             renderResumeList();
+
+            // The Cancel button lives inside the panel that just closed,
+            // so focus would fall to the page body. It goes back to the
+            // control that opened the editor instead.
+            if (resumeElements.createBtn) {
+                resumeElements.createBtn.focus({ preventScroll: true });
+            }
         }
 
         async function deleteResume() {

@@ -955,6 +955,14 @@ input::placeholder {
 }
 
 .resume-list-header,
+/* The editor heading takes focus so a screen reader lands on the panel
+   when it opens. It is a landmark, not a control: it cannot be reached
+   with Tab, so it draws no ring. */
+#resume-editor-heading:focus,
+#resume-editor-heading:focus-visible {
+    outline: none;
+}
+
 .resume-editor-header {
     padding-bottom: var(--cg-2);
     border-bottom: 1px solid var(--cg-hairline);
