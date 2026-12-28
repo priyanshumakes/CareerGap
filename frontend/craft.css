@@ -3356,6 +3356,7 @@ html.cg-wiping *::after {
         font-size: 16px;
     }
 
+    .brand,
     .theme-toggle,
     .profile-trigger,
     .resource-carousel-button,
@@ -3370,6 +3371,9 @@ html.cg-wiping *::after {
         position: relative;
     }
 
+    /* The logo was the last control in the bar at its drawn size: a
+       40px link where everything beside it reaches 44. */
+    .brand::after,
     .theme-toggle::after,
     .profile-trigger::after,
     .resource-carousel-button::after,
