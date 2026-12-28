@@ -6288,6 +6288,15 @@ analysisHistoryList.innerHTML =
 
                         await loadAnalysisHistory();
 
+                        if (
+                            typeof window.cgToast ===
+                            "function"
+                        ) {
+                            window.cgToast(
+                                "Analysis deleted"
+                            );
+                        }
+
                         // The row that held focus is gone, so focus goes
                         // somewhere real: the next row if one is left,
                         // otherwise the tab that owns the list. Without
@@ -6305,15 +6314,6 @@ analysisHistoryList.innerHTML =
                             historyTab.focus({
                                 preventScroll: true
                             });
-                        }
-
-                        if (
-                            typeof window.cgToast ===
-                            "function"
-                        ) {
-                            window.cgToast(
-                                "Analysis deleted"
-                            );
                         }
 
                     } catch (error) {

@@ -13,7 +13,7 @@ SCRIPT_JS = Path(__file__).resolve().parent.parent / "frontend" / "script.js"
 
 def _delete_success_block(js: str) -> str:
     start = js.index('"Analysis deleted"')
-    return js[max(0, start - 1400) : start]
+    return js[start : start + 1400]
 
 
 def test_focus_moves_after_a_delete() -> None:
