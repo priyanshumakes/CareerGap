@@ -363,6 +363,50 @@ document.addEventListener(
             document.getElementById("interview-review-back");
 
         // =================================================
+        // READING PROGRESS
+        // =================================================
+        // One hairline on the top edge, filled by how far the page
+        // has been read. It reports position, so it is updated from
+        // the scroll itself and never animates on its own.
+
+        (function initReadProgress() {
+            const bar = document.createElement("div");
+            bar.className = "cg-read-progress";
+            bar.setAttribute("aria-hidden", "true");
+            document.body.appendChild(bar);
+
+            let frame = 0;
+
+            function paint() {
+                frame = 0;
+                const doc = document.documentElement;
+                const scrollable =
+                    doc.scrollHeight - window.innerHeight;
+                const ratio =
+                    scrollable > 0
+                        ? Math.min(
+                              1,
+                              Math.max(0, window.scrollY / scrollable)
+                          )
+                        : 0;
+                bar.style.transform =
+                    "scaleX(" + ratio.toFixed(4) + ")";
+            }
+
+            function schedule() {
+                if (!frame) {
+                    frame = window.requestAnimationFrame(paint);
+                }
+            }
+
+            window.addEventListener("scroll", schedule, {
+                passive: true
+            });
+            window.addEventListener("resize", schedule);
+            paint();
+        })();
+
+        // =================================================
         // THE PAW MENU
         // =================================================
         // One panel for the page. The paw is the last cell of the

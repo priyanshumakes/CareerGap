@@ -3593,6 +3593,37 @@ html.cg-wiping *::after {
 }
 
 /* =========================================================
+   READING PROGRESS
+
+   The report is a long scroll: on a phone it runs past three
+   thousand pixels. A hairline in the accent colour sits on the
+   top edge and fills as the page is read, so the reader knows how
+   much is left without a number or a spinner. It carries position
+   rather than decorating, so it has no easing and no motion of its
+   own: it only moves when the page does.
+========================================================= */
+
+.cg-read-progress {
+    position: fixed;
+    bottom: env(safe-area-inset-bottom, 0);
+    left: 0;
+    width: 100%;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    background: var(--accent-solid);
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-read-progress {
+        transition: none;
+    }
+}
+
+/* =========================================================
    THE PAW MENU
 
    The paw is the only control this round adds. On desktop it is
