@@ -1072,12 +1072,15 @@ document.addEventListener(
             // Clear analysis tab states for non-analyze views
             if (currentAnalysisTab) {
                 currentAnalysisTab.classList.remove("active");
+                currentAnalysisTab.removeAttribute("aria-current");
             }
             if (historyTab) {
                 historyTab.classList.remove("active");
+                historyTab.removeAttribute("aria-current");
             }
             if (savedAnalysisTab) {
                 savedAnalysisTab.classList.remove("active");
+                savedAnalysisTab.removeAttribute("aria-current");
             }
 
             syncSubnavState();
@@ -5724,6 +5727,25 @@ analysisHistoryList.innerHTML =
             view === "saved"
         );
     }
+
+    // The switcher is a row of tabs, so the one in view says so.
+    // Without this a screen reader hears three buttons with no
+    // indication of which panel is showing.
+    [
+        [currentAnalysisTab, view === "current"],
+        [historyTab, view === "history"],
+        [savedAnalysisTab, view === "saved"]
+    ].forEach(function (pair) {
+        const tab = pair[0];
+        if (!tab) {
+            return;
+        }
+        if (pair[1]) {
+            tab.setAttribute("aria-current", "true");
+        } else {
+            tab.removeAttribute("aria-current");
+        }
+    });
 
     syncSubnavState();
 }
