@@ -3617,6 +3617,12 @@ html.cg-wiping *::after {
     z-index: 90;
 }
 
+/* On the dark page the solid accent is too close to the surface to
+   read as a measure; the line takes the pistachio the rails use. */
+:root[data-theme="dark"] .cg-read-progress {
+    background: #7FB98A;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .cg-read-progress {
         transition: none;
