@@ -6288,6 +6288,25 @@ analysisHistoryList.innerHTML =
 
                         await loadAnalysisHistory();
 
+                        // The row that held focus is gone, so focus goes
+                        // somewhere real: the next row if one is left,
+                        // otherwise the tab that owns the list. Without
+                        // this it fell back to the page body and a
+                        // keyboard user was dropped at the top.
+                        const nextHistoryRow =
+                            document.querySelector(
+                                ".history-view-button"
+                            );
+                        if (nextHistoryRow) {
+                            nextHistoryRow.focus({
+                                preventScroll: true
+                            });
+                        } else if (historyTab) {
+                            historyTab.focus({
+                                preventScroll: true
+                            });
+                        }
+
                         if (
                             typeof window.cgToast ===
                             "function"
