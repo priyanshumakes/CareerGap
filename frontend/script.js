@@ -5910,6 +5910,16 @@ analysisHistoryList.innerHTML =
                 behavior: "smooth",
                 block: "start"
             });
+
+            // The page moves to the report on its own; a screen reader
+            // stayed on the button with no idea anything had arrived.
+            // Focus lands on the report's heading so the new content is
+            // announced, without scrolling a second time.
+            const resultsHeading =
+                document.getElementById("results-heading");
+            if (resultsHeading) {
+                resultsHeading.focus({ preventScroll: true });
+            }
         }
 
         // =================================================
