@@ -623,6 +623,33 @@ document.addEventListener(
                 }
             });
 
+            // Tabbing out of the panel closes it, the way a tap
+            // outside does. Without this the panel stayed open while
+            // focus walked into the page underneath it, so a keyboard
+            // user was reading a page they could not see.
+            navMenu.addEventListener("focusout", function (event) {
+                if (!navMenuIsOpen()) {
+                    return;
+                }
+                const next = event.relatedTarget;
+                // Only a focus that lands somewhere else closes it. A
+                // tap on the panel's own text leaves focus on the page
+                // body with no related target, and that must not count
+                // as leaving.
+                if (!next) {
+                    return;
+                }
+                if (
+                    navMenu.contains(next) ||
+                    navMenuTriggers.some(function (button) {
+                        return button === next;
+                    })
+                ) {
+                    return;
+                }
+                closeNavMenu(false);
+            });
+
             // On a phone the capsule rises to the top edge on scroll,
             // which would leave the panel floating over the wrong
             // thing. Closing it keeps the two together.
