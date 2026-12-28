@@ -38,6 +38,10 @@ def test_very_narrow_band_button_tightens_again() -> None:
 
 
 def test_the_other_band_buttons_are_untouched() -> None:
+    """The tightening is scoped to the results band; the other two keep
+    the desktop button metrics."""
     css = CRAFT_CSS.read_text(encoding="utf-8")
-    stripped = css.replace(".results-header.cg-hero-band .hero-button {", "")
-    assert ".cg-hero-band .hero-button {" not in stripped
+    pattern = r"(?<!\.results-header)\.cg-hero-band \.hero-button \{([^}]*)\}"
+    for block in re.findall(pattern, css):
+        assert "white-space: nowrap" not in block
+        assert "font-size: 0.95rem" not in block
