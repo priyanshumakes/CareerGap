@@ -97,8 +97,13 @@
             for (var d = 0; d < 10; d++) {
                 strip += '<span class="cg-od-d">' + d + "</span>";
             }
+            /* The reel is the picture, the target is the number. A
+               screen reader was reading the reel too, so the score
+               arrived as 0-9 for every digit: "0123456789 6 ...".
+               The columns are decorative, the target carries the
+               digit that is actually shown. */
             html +=
-                '<span class="cg-od-col"><span class="cg-od-strip">' +
+                '<span class="cg-od-col" aria-hidden="true"><span class="cg-od-strip">' +
                 strip +
                 '</span></span><span class="cg-od-target">' + ch + "</span>";
         }
