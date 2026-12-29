@@ -6211,6 +6211,11 @@ analysisHistoryList.innerHTML =
         behavior: "smooth",
         block: "start"
     });
+
+    // The saved report is rendered below and the page moves to it on
+    // its own; without this the reader was left where the click
+    // happened, with no idea the report had arrived.
+    savedAnalysisSection.focus({ preventScroll: true });
 }
 
         // =================================================

@@ -3645,6 +3645,14 @@ html.cg-wiping *::after {
     }
 }
 
+/* The saved report takes focus when it opens so a screen reader lands
+   on it. It is a region, not a control, and it cannot be reached with
+   Tab, so it draws no ring. */
+.saved-analysis:focus,
+.saved-analysis:focus-visible {
+    outline: none;
+}
+
 /* =========================================================
    THE PAW MENU
 
