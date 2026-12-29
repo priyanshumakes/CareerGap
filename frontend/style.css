@@ -8753,6 +8753,35 @@ body:not(.account-page) .primary-nav .primary-nav-btn:focus-visible {
 
 }
 
+/* The landing hero and the three-steps band belong to the front page.
+   They were rendering above every workspace, so Saved Analyses, Resume
+   Builder and Interview Studio each opened on the same "Build a career
+   that actually grows." band, two thousand pixels of identical copy
+   before the page's own hero. One page, one hero. */
+
+body:has(#analysis-history:not(.hidden)) .hero,
+body:has(#resume-builder:not(.hidden)) .hero,
+body:has(#interview-studio:not(.hidden)) .hero,
+body:has(#analysis-history:not(.hidden)) #how-it-works,
+body:has(#resume-builder:not(.hidden)) #how-it-works,
+body:has(#interview-studio:not(.hidden)) #how-it-works,
+body:has(#resume-builder:not(.hidden)) .page-intro,
+body:has(#interview-studio:not(.hidden)) .page-intro {
+
+    display: none;
+
+}
+
+/* The history page's switcher already says "Previous Analyses" and the
+   list sits directly under the hero, so the hero's own button repeated
+   the same words twice within one screen. The switcher keeps the job. */
+
+#analysis-history .hero-button {
+
+    display: none;
+
+}
+
 /* The previous-analyses page is its own page. The intro line above it
    belongs to the analyse view ("Analyze a job description and discover
    your next steps"), so it steps aside while the history list is on
