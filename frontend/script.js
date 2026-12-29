@@ -335,6 +335,84 @@ document.addEventListener(
         const interviewFeedbackModal =
             document.getElementById("interview-feedback-modal");
 
+        // The feedback panel says aria-modal, so it has to behave like
+        // one: focus goes in when it opens, Tab stays inside, Escape
+        // closes it, and closing hands focus back to what opened it.
+        let interviewFeedbackOpener = null;
+        let interviewFeedbackKeyHandler = null;
+
+        function openInterviewFeedbackModal() {
+            interviewFeedbackOpener =
+                document.activeElement instanceof HTMLElement
+                    ? document.activeElement
+                    : null;
+            interviewFeedbackModal.classList.remove("hidden");
+            const panel = interviewFeedbackModal.querySelector(
+                ".interview-modal-content"
+            );
+            if (panel) {
+                panel.focus({ preventScroll: true });
+            }
+            if (interviewFeedbackKeyHandler) {
+                return;
+            }
+            interviewFeedbackKeyHandler = function (event) {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    closeInterviewFeedbackModal();
+                    return;
+                }
+                if (event.key !== "Tab") {
+                    return;
+                }
+                const stops = Array.prototype.filter.call(
+                    interviewFeedbackModal.querySelectorAll(
+                        'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'
+                    ),
+                    function (el) {
+                        return !el.disabled && el.getClientRects().length > 0;
+                    }
+                );
+                if (!stops.length) {
+                    return;
+                }
+                const first = stops[0];
+                const last = stops[stops.length - 1];
+                if (!interviewFeedbackModal.contains(document.activeElement)) {
+                    event.preventDefault();
+                    first.focus();
+                    return;
+                }
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            };
+            document.addEventListener("keydown", interviewFeedbackKeyHandler);
+        }
+
+        function closeInterviewFeedbackModal() {
+            interviewFeedbackModal.classList.add("hidden");
+            if (interviewFeedbackKeyHandler) {
+                document.removeEventListener(
+                    "keydown",
+                    interviewFeedbackKeyHandler
+                );
+                interviewFeedbackKeyHandler = null;
+            }
+            if (
+                interviewFeedbackOpener &&
+                document.contains(interviewFeedbackOpener) &&
+                interviewFeedbackOpener.focus
+            ) {
+                interviewFeedbackOpener.focus({ preventScroll: true });
+            }
+            interviewFeedbackOpener = null;
+        }
+
         const interviewFeedbackBody =
             document.getElementById("interview-feedback-body");
 
@@ -9334,7 +9412,7 @@ analysisHistoryList.innerHTML =
                     interviewQuestionList.innerHTML = "";
                 }
                 if (interviewFeedbackModal) {
-                    interviewFeedbackModal.classList.add("hidden");
+                    closeInterviewFeedbackModal();
                 }
                 if (interviewReview) {
                     interviewReview.classList.add("hidden");
@@ -9499,7 +9577,7 @@ analysisHistoryList.innerHTML =
 
                     // Render feedback in modal
                     renderFeedback(feedback);
-                    interviewFeedbackModal.classList.remove("hidden");
+                    openInterviewFeedbackModal();
 
                     // Reset state - session is now completed
                     session = null;
@@ -9527,7 +9605,7 @@ analysisHistoryList.innerHTML =
                                     weak_areas: completedSession.weak_areas || [],
                                     recommendations: completedSession.recommendations || []
                                 });
-                                interviewFeedbackModal.classList.remove("hidden");
+                                openInterviewFeedbackModal();
                                 session = null;
                                 questions = [];
                             } else if (isAlreadyCompleted) {
@@ -9989,13 +10067,13 @@ analysisHistoryList.innerHTML =
             }
             if (interviewModalClose) {
                 interviewModalClose.addEventListener("click", function () {
-                    interviewFeedbackModal.classList.add("hidden");
+                    closeInterviewFeedbackModal();
                 });
             }
             if (interviewFeedbackModal) {
                 interviewFeedbackModal.addEventListener("click", function (event) {
                     if (event.target === interviewFeedbackModal) {
-                        interviewFeedbackModal.classList.add("hidden");
+                        closeInterviewFeedbackModal();
                     }
                 });
             }
