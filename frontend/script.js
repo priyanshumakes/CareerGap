@@ -7820,6 +7820,19 @@ analysisHistoryList.innerHTML =
                 resumeBuilderState.viewMode = "empty";
                 updateViewMode();
                 await loadResumes();
+
+                // The Delete button went away with the panel it lived in,
+                // so focus goes to the next resume in the list, or to the
+                // button that starts a new one.
+                const nextResumeRow =
+                    document.querySelector(".resume-list-item");
+                if (nextResumeRow) {
+                    nextResumeRow.focus({ preventScroll: true });
+                } else if (resumeElements.createBtn) {
+                    resumeElements.createBtn.focus({
+                        preventScroll: true
+                    });
+                }
             } catch (error) {
                 console.error("Delete resume error:", error);
                 alert(describeRequestError(error, "Unable to delete resume."));
