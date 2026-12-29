@@ -1512,13 +1512,14 @@ document.addEventListener(
                screen whenever a report is on screen. A tab whose section
                is missing is disabled rather than taking the whole rail
                away - that is what hid it on the saved-analysis view. */
-            /* The rail belongs to any view that shows a report: the
-               current results, the previous-analyses list, or one saved
-               analysis. A view with no report still keeps the rail; its
-               tabs simply resolve to nothing and dim. */
+            /* The rail belongs to a view that shows a report: the
+               current results or one saved analysis. The previous
+               analyses list is a list, not a report - none of the six
+               sections it navigates exist there, so every tab is
+               disabled and the rail only indented the column away from
+               the other workspaces. It stays hidden on that view. */
             const anyReportOnScreen = [
                 resultsSection,
-                analysisHistorySection,
                 savedAnalysisSection
             ].some(
                 function (section) {
