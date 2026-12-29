@@ -4611,6 +4611,35 @@ analysisHistoryList.innerHTML =
         // NEXT STEPS
         // =================================================
 
+        // The analysis already decides whether a skill is required,
+        // preferred or only mentioned, and that is the difference
+        // between the first thing to learn and the last. The step
+        // subtitle carries it, because otherwise every line reads
+        // "build this skill" no matter which one matters most.
+        function nextStepImportanceNote(
+            importance
+        ) {
+
+            const key =
+                String(importance || "")
+                    .trim()
+                    .toLowerCase();
+
+            if (key === "required") {
+                return "Required for this role.";
+            }
+
+            if (key === "preferred") {
+                return "Preferred for this role.";
+            }
+
+            if (key === "mentioned") {
+                return "Mentioned in the posting.";
+            }
+
+            return null;
+        }
+
         function createNextSteps(
             result
         ) {
@@ -4637,10 +4666,13 @@ analysisHistoryList.innerHTML =
                             `Learn ${priority.skill}`,
 
                         description:
-                            priority.importance ===
+                            nextStepImportanceNote(
+                                priority.importance
+                            ) ||
+                            (priority.importance ===
                             "HIGH"
                                 ? "High importance for your target role."
-                                : "Build this skill as part of your gap."
+                                : "Build this skill as part of your gap.")
                     });
                 }
             );
