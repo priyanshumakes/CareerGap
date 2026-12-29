@@ -4662,6 +4662,11 @@ analysisHistoryList.innerHTML =
                     }
 
                     steps.push({
+                        skill:
+                            String(
+                                priority.skill
+                            ).trim(),
+
                         title:
                             `Learn ${priority.skill}`,
 
@@ -4686,19 +4691,32 @@ analysisHistoryList.innerHTML =
                         return;
                     }
 
+                    // Compare the skill itself, not the step's
+                    // sentence: "Learn React Native" contains
+                    // "react", so a substring test dropped the
+                    // missing skill React from the list entirely.
                     const alreadyIncluded =
                         steps.some(
                             step =>
-                                step.title
+                                String(
+                                    step.skill ||
+                                        ""
+                                )
+                                    .trim()
+                                    .toLowerCase() ===
+                                String(skill)
+                                    .trim()
                                     .toLowerCase()
-                                    .includes(
-                                        skill.toLowerCase()
-                                    )
                         );
 
                     if (!alreadyIncluded) {
 
                         steps.push({
+
+                            skill:
+                                String(
+                                    skill
+                                ).trim(),
 
                             title:
                                 `Practice ${skill}`,
