@@ -1110,6 +1110,14 @@ a:focus:not(:focus-visible) {
    transition pseudo-elements, so this file leaves them alone. */
 
 .interview-modal-content,
+/* The dialog's panel takes focus when it opens so the reader lands
+   inside it. It is a container, not a control, and it cannot be reached
+   with Tab, so it draws no ring. */
+.ats-modal-content:focus,
+.ats-modal-content:focus-visible {
+    outline: none;
+}
+
 .ats-modal-content {
     animation: cg-arrive var(--cg-dur-1) var(--cg-ease) both;
 }

@@ -8827,12 +8827,80 @@ analysisHistoryList.innerHTML =
             resumeElements.atsModalRun.disabled = false;
 
             // Show modal
+            atsModalOpener =
+                document.activeElement instanceof HTMLElement
+                    ? document.activeElement
+                    : null;
             resumeElements.atsModal.classList.remove("hidden");
             resumeElements.atsModal.querySelector(".ats-modal-content").focus();
+
+            // The panel says aria-modal, so the keyboard has to stay in
+            // it and Escape has to close it. Without this, Tab walked
+            // out into the page behind a panel it could not see.
+            if (!atsModalKeyHandler) {
+                atsModalKeyHandler = function (event) {
+                    if (event.key === "Escape") {
+                        event.preventDefault();
+                        closeAtsCheckModal();
+                        return;
+                    }
+                    if (event.key !== "Tab") {
+                        return;
+                    }
+                    const stops = Array.prototype.filter.call(
+                        resumeElements.atsModal.querySelectorAll(
+                            'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'
+                        ),
+                        function (el) {
+                            return (
+                                !el.disabled &&
+                                el.getClientRects().length > 0
+                            );
+                        }
+                    );
+                    if (!stops.length) {
+                        return;
+                    }
+                    const first = stops[0];
+                    const last = stops[stops.length - 1];
+                    const inside = resumeElements.atsModal.contains(
+                        document.activeElement
+                    );
+                    if (!inside) {
+                        event.preventDefault();
+                        first.focus();
+                        return;
+                    }
+                    if (event.shiftKey && document.activeElement === first) {
+                        event.preventDefault();
+                        last.focus();
+                    } else if (
+                        !event.shiftKey &&
+                        document.activeElement === last
+                    ) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                };
+                document.addEventListener("keydown", atsModalKeyHandler);
+            }
         }
+
+        let atsModalOpener = null;
+        let atsModalKeyHandler = null;
 
         function closeAtsCheckModal() {
             resumeElements.atsModal.classList.add("hidden");
+            if (atsModalKeyHandler) {
+                document.removeEventListener("keydown", atsModalKeyHandler);
+                atsModalKeyHandler = null;
+            }
+            // Closing a modal hands focus back to whatever opened it,
+            // instead of dropping the reader at the top of the page.
+            if (atsModalOpener && atsModalOpener.focus) {
+                atsModalOpener.focus({ preventScroll: true });
+            }
+            atsModalOpener = null;
         }
 
         function updateAtsModalRunButton() {
