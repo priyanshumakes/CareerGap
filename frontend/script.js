@@ -9870,7 +9870,23 @@ analysisHistoryList.innerHTML =
 
                 try {
                     await apiRequest(`/interview/${sessionId}`, { method: "DELETE" });
-                    loadHistory();
+                    await loadHistory();
+
+                    // The Delete button went away with the card it lived
+                    // in, so focus goes to the next session's button
+                    // instead of falling back to the page body.
+                    const nextCard =
+                        interviewHistoryList &&
+                        interviewHistoryList.querySelector(
+                            ".interview-history-card"
+                        );
+                    const nextTarget = nextCard
+                        ? nextCard.querySelector(".interview-history-delete") ||
+                          nextCard
+                        : null;
+                    if (nextTarget && nextTarget.focus) {
+                        nextTarget.focus({ preventScroll: true });
+                    }
                 } catch (error) {
                     console.error("Delete session error:", error);
                     interviewHistoryError.textContent = escapeHTML(describeRequestError(error, "Failed to delete session."));
