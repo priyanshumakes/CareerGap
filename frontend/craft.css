@@ -3394,6 +3394,7 @@ html.cg-wiping *::after {
     .theme-toggle,
     .profile-trigger,
     .resource-carousel-button,
+    .resource-link,
     .history-delete-button,
     .upload-button,
     .analysis-tab,
@@ -3411,6 +3412,11 @@ html.cg-wiping *::after {
     .theme-toggle::after,
     .profile-trigger::after,
     .resource-carousel-button::after,
+    /* The only action on a resource card is 30 to 34px tall, and it
+       is the whole way into the resource. Its own margin above the
+       meta row leaves room for a 44px box that touches neither the
+       card's edge nor the text above it. */
+    .resource-link::after,
     .history-delete-button::after,
     .upload-button::after,
     .analysis-tab::after,
