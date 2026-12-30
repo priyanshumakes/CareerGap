@@ -428,6 +428,35 @@
     margin-left: auto;
 }
 
+/* The appearance row takes the whole width for its control. The bar's
+   theme toggle is hidden on a phone, so this is the control a phone
+   user finds where they look for it; it uses the same pill the menu
+   carries, so the two read as one control in two places. */
+.account-page .account-row--appearance .settings-theme {
+    flex: 0 0 auto;
+    margin-top: 2px;
+}
+
+/* On a pointer the two labels are only as wide as their words, so
+   the pill gets a floor to read as a control rather than a caption. */
+@media (min-width: 701px) {
+
+    .account-page .account-row--appearance .settings-theme button {
+        min-width: 64px;
+    }
+}
+
+/* On a phone the pill takes the row: it is the page's one control
+   for the theme, and a thumb wants the whole width, not the 112px
+   the two labels take up. */
+@media (max-width: 700px) {
+
+    .account-page .account-row--appearance .settings-theme {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
 .account-page .account-secondary-button,
 .account-page .account-danger-button {
     box-shadow: var(--cg-shadow-xs);

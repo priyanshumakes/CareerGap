@@ -181,10 +181,49 @@
              ACTIONS
         ========================================================= -->
 
-        <!-- No appearance row here on purpose: the app has one theme
-             control, the toggle in the bar (and the same toggle inside
-             the paw panel on a phone). A third control on this page was
-             a duplicate of it. -->
+        <div
+            class="account-row account-row--appearance"
+        >
+
+            <div>
+
+                <p class="account-row-label">
+                    Appearance
+                </p>
+
+                <p class="account-row-hint">
+                    Light or dark, on every CareerGap page on
+                    this device.
+                </p>
+
+            </div>
+
+            <div
+                class="nav-menu-theme settings-theme"
+                role="group"
+                aria-label="Appearance"
+            >
+
+                <button
+                    type="button"
+                    data-settings-theme="light"
+                    aria-pressed="true"
+                >
+                    Light
+                </button>
+
+                <button
+                    type="button"
+                    data-settings-theme="dark"
+                    aria-pressed="false"
+                >
+                    Dark
+                </button>
+
+            </div>
+
+        </div>
+
         <div class="account-row">
 
             <div>

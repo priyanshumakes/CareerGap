@@ -823,25 +823,26 @@ class TestSettingsPage:
         ):
             assert forbidden not in html
 
-    def test_carries_no_second_theme_control(self):
-        """One theme control in the app, not two.
+    def test_carries_a_theme_control_of_its_own(self):
+        """Settings carries the theme control a phone user looks for.
 
-        The bar toggle owns the theme (and the paw panel carries the
-        same toggle on a phone). A switch on this page would be a
-        duplicate of it, so the page must not grow one again.
+        The bar's toggle is hidden at phone widths, where the menu
+        panel holds the only other one, so this page needs its own.
+        It reads and writes the same stored theme, so the app still
+        has one theme state.
         """
 
         html = _read(SETTINGS_HTML)
 
-        assert 'id="settings-theme-switch"' not in html
-        assert 'role="switch"' not in html
-        assert 'aria-label="Dark mode"' not in html
-        assert "cg-switch" not in html
+        assert 'data-settings-theme="light"' in html
+        assert 'data-settings-theme="dark"' in html
+        assert 'class="nav-menu-theme settings-theme"' in html
 
         source = _read(SETTINGS_JS)
 
-        assert "settings-theme-switch" not in source
-        assert "themeSwitch" not in source
+        assert '"[data-settings-theme]"' in source
+        assert 'localStorage.setItem(' in source
+        assert 'setAttribute(\n                                "data-theme",' in source
 
     def test_still_boots_the_saved_theme(self):
         """Dropping the row must not drop theme continuity: the page

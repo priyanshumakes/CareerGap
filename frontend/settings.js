@@ -53,6 +53,93 @@ document.addEventListener(
                 "delete-confirm"
             );
 
+        // -----------------------------------------------------
+        // APPEARANCE
+        // The bar's theme toggle is hidden at phone widths, so
+        // Settings carries the control a phone user would look
+        // for. It reads and writes the same stored theme the
+        // toggle uses, so the app has one state, not two.
+        // -----------------------------------------------------
+
+        const themeButtons =
+            Array.prototype.slice.call(
+                document.querySelectorAll(
+                    "[data-settings-theme]"
+                )
+            );
+
+        function readTheme() {
+            return document.documentElement.getAttribute(
+                "data-theme"
+            ) === "dark"
+                ? "dark"
+                : "light";
+        }
+
+        function paintThemeButtons() {
+            const theme = readTheme();
+
+            themeButtons.forEach(
+                function (button) {
+                    const on =
+                        button.getAttribute(
+                            "data-settings-theme"
+                        ) === theme;
+
+                    button.classList.toggle(
+                        "is-on",
+                        on
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        on ? "true" : "false"
+                    );
+                }
+            );
+        }
+
+        if (themeButtons.length) {
+
+            paintThemeButtons();
+
+            themeButtons.forEach(
+                function (button) {
+                    button.addEventListener(
+                        "click",
+                        function () {
+                            const next =
+                                button.getAttribute(
+                                    "data-settings-theme"
+                                );
+
+                            document.documentElement.setAttribute(
+                                "data-theme",
+                                next
+                            );
+
+                            try {
+                                localStorage.setItem(
+                                    "theme",
+                                    next
+                                );
+                            } catch (_) {
+                                // Storage unavailable - the page still
+                                // switches.
+                            }
+
+                            paintThemeButtons();
+                        }
+                    );
+                }
+            );
+
+            window.addEventListener(
+                "storage",
+                paintThemeButtons
+            );
+        }
+
         // Same resolution as script.js: the meta tag override applies
         // only on localhost.
         const metaApiUrl =
