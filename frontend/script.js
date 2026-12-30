@@ -9596,8 +9596,14 @@ analysisHistoryList.innerHTML =
 
             function updateProgress() {
                 if (!interviewProgressText || !interviewProgressFill) return;
+                if (!questions.length) return;
                 const answered = interviewQuestionList.querySelectorAll("textarea:not(:placeholder-shown)").length;
-                interviewProgressText.textContent = `Question ${answered + 1} of ${questions.length}`;
+                // The first unanswered question is where the reader is. Once
+                // every question is answered there is no next one, so the
+                // count stops at the last question instead of reading
+                // "Question 6 of 5".
+                const current = Math.min(answered + 1, questions.length);
+                interviewProgressText.textContent = `Question ${current} of ${questions.length}`;
                 interviewProgressFill.style.width = `${(answered / questions.length) * 100}%`;
             }
 
@@ -10139,6 +10145,12 @@ analysisHistoryList.innerHTML =
             }
             if (interviewForm) {
                 interviewForm.addEventListener("submit", submitAnswers);
+                // The progress line was written once, when the questions
+                // rendered, and never again: it sat at "Question 1 of 5"
+                // over an empty bar while the reader answered all five. The
+                // cards are re-rendered for every session, so the listener
+                // sits on the form, which is not.
+                interviewForm.addEventListener("input", updateProgress);
             }
             if (interviewRestartBtn) {
                 interviewRestartBtn.addEventListener("click", function () {
