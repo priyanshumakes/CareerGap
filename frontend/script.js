@@ -4234,6 +4234,16 @@ analysisHistoryList.innerHTML =
 
             if (!curated.length && !github.length) {
 
+                // "No resources found for the current gap" was a lie
+                // when there is no gap: a reader at 100% was told
+                // resources were missing for a gap they do not have.
+                const hasGap =
+                    Array.isArray(
+                        result &&
+                        result.missing_skills
+                    ) &&
+                    result.missing_skills.length > 0;
+
                 return `
                     <section
                         class="dashboard-section"
@@ -4244,7 +4254,11 @@ analysisHistoryList.innerHTML =
                         </div>
 
                         <div class="empty-state">
-                            No resources found for the current gap.
+                            ${
+                                hasGap
+                                    ? "No resources found for the current gap."
+                                    : "No gap to fill. Your resume already covers every skill this job lists."
+                            }
                         </div>
 
                     </section>
