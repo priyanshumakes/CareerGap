@@ -414,6 +414,37 @@
 }
 
 /* Settings rows: hairline separators, consistent rhythm. */
+/* The report is long and never named the job it is about, so a reader
+   coming back to it had to guess which role the numbers belong to. One
+   muted line under the description carries the first line of the job
+   description the analysis was run against. */
+.results-header .results-context {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.results-header .results-context[hidden] {
+    display: none;
+}
+
+.results-header .results-context span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cg-accent-line);
+}
+
+.results-header .results-context b {
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
 .account-page .account-row {
     padding: var(--cg-3) 0;
     border-top: 1px solid var(--cg-hairline);

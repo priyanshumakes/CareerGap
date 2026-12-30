@@ -6050,6 +6050,199 @@ analysisHistoryList.innerHTML =
         // CURRENT ANALYSIS
         // =================================================
 
+        // The report is long and never named the job it was run
+        // against. The first line of the job description is what a
+        // reader recognises the role by, so that is the line the header
+        // carries - but only when it reads as a role. A line that opens
+        // like a sentence ("We are..."), a labelled field ("Job Title:"),
+        // a bare place, or anything that runs past 64 characters and
+        // ends mid-thought is dropped rather than printed, because a
+        // half-line is worse than no line.
+        const ROLE_WORDS =
+            /(engineer|developer|designer|manager|analyst|intern|scientist|architect|consultant|director|specialist|administrator|coordinator|writer|marketer|accountant|researcher|programmer|technician|associate|officer|executive|assistant|sde|swe|qa|devops|product|operations|sales|support|recruiter|strategist|producer|editor|tester|auditor|lead|head)/i;
+
+        const ROLE_STOP_OPENERS = [
+            "we ",
+            "we're",
+            "our ",
+            "the ",
+            "this ",
+            "that ",
+            "about ",
+            "join ",
+            "looking ",
+            "are ",
+            "apply",
+            "company",
+            "location",
+            "salary",
+            "job ",
+            "job title",
+            "role:",
+            "position:",
+            "title:",
+            "description",
+            "requirements",
+            "responsibilities",
+            "benefits",
+            "department",
+            "team ",
+            "you ",
+            "i ",
+            "my ",
+            "as ",
+            "at ",
+            "in ",
+            "for ",
+            "with ",
+            "and ",
+            "to ",
+            "please",
+            "note",
+            "hiring"
+        ];
+
+        const ROLE_STOP_ENDINGS = [
+            "and",
+            "or",
+            "with",
+            "to",
+            "for",
+            "a",
+            "an",
+            "the",
+            "of",
+            "in",
+            "on",
+            "at",
+            "by",
+            "is",
+            "are",
+            "be",
+            "that",
+            "who",
+            "which"
+        ];
+
+        function roleLineFrom(
+            jobDescription
+        ) {
+
+            const line = String(
+                jobDescription || ""
+            )
+                .split("\n")
+                .map(
+                    function (part) {
+                        return part.trim();
+                    }
+                )
+                .filter(
+                    function (part) {
+                        return part.length > 0;
+                    }
+                )[0] || "";
+
+            const cleaned = line
+                .replace(/^[#\s]+/, "")
+                .replace(/^[-*\s]+/, "")
+                .replace(/\s+/g, " ")
+                .trim();
+
+            if (!cleaned) {
+                return "";
+            }
+
+            // A pasted job description often starts with a whole
+            // paragraph. The role is what comes before its first full
+            // stop, dash or pipe.
+            const cut = cleaned.search(
+                /[.|•–—]/
+            );
+
+            const short = (
+                cut > 12
+                    ? cleaned.slice(0, cut)
+                    : cleaned
+            ).trim();
+
+            if (!short || short.length > 64) {
+                return "";
+            }
+
+            if (!/^[A-Z0-9]/.test(short)) {
+                return "";
+            }
+
+            const lower = short.toLowerCase();
+
+            if (
+                ROLE_STOP_OPENERS.some(
+                    function (opener) {
+                        return lower.startsWith(
+                            opener
+                        );
+                    }
+                )
+            ) {
+                return "";
+            }
+
+            const words = lower
+                .replace(/[^a-z0-9 ]/g, " ")
+                .split(/\s+/)
+                .filter(Boolean);
+
+            if (
+                !words.length ||
+                ROLE_STOP_ENDINGS.indexOf(
+                    words[words.length - 1]
+                ) !== -1
+            ) {
+                return "";
+            }
+
+            if (!ROLE_WORDS.test(short)) {
+                return "";
+            }
+
+            return short;
+        }
+
+        function setResultsContext(
+            jobDescription
+        ) {
+
+            const wrap =
+                document.getElementById(
+                    "results-context"
+                );
+
+            const role =
+                document.getElementById(
+                    "results-context-role"
+                );
+
+            if (!wrap || !role) {
+                return;
+            }
+
+            const short = roleLineFrom(
+                jobDescription
+            );
+
+            if (!short) {
+
+                wrap.hidden = true;
+                role.textContent = "";
+
+                return;
+            }
+
+            role.textContent = short;
+            wrap.hidden = false;
+        }
+
         function displayResults(
             result
         ) {
@@ -6058,6 +6251,14 @@ analysisHistoryList.innerHTML =
                 buildAnalysisMarkup(
                     result
                 );
+
+            setResultsContext(
+                (
+                    document.getElementById(
+                        "job-description"
+                    ) || {}
+                ).value
+            );
 
             syncSubnavState();
 
