@@ -7559,6 +7559,33 @@ are defined once with the rest of the results-card overrides below.
     color: var(--olive-soft);
 }
 
+/* The keyword row is a term, a badge and a count on one line. On a phone
+   the term used to take whatever the other two left, and with
+   overflow-wrap: anywhere it broke the word itself to fit: "Pyth/on",
+   "Reac/t", "Typ/eS/cri/pt" at 360. The term now keeps its word whole,
+   and a row that cannot hold all three drops the badge and the count to
+   a second line instead of cutting the skill in half. */
+@media (max-width: 700px) {
+    .ats-keyword {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    /* The term takes the first line on its own, so a skill is never
+       squeezed and never broken. */
+    .ats-term {
+        flex: 1 1 100%;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    /* Importance and count share the second line, held to the right so
+       the count stays with the badge it belongs to. */
+    .ats-badge {
+        margin-left: auto;
+    }
+}
+
 .ats-weaknesses,
 .ats-improvements {
     margin-top: 20px;
