@@ -963,6 +963,16 @@ input::placeholder {
     outline: none;
 }
 
+/* The report's heading takes focus the same way, so the arrival of the
+   results is announced instead of the reader being left on the button.
+   It is a landmark, not a control, and it cannot be reached with Tab, so
+   it draws no ring either: the browser's default ring around a headline
+   read as a stray box drawn on the page. */
+#results-heading:focus,
+#results-heading:focus-visible {
+    outline: none;
+}
+
 .resume-editor-header {
     padding-bottom: var(--cg-2);
     border-bottom: 1px solid var(--cg-hairline);
