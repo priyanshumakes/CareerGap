@@ -291,11 +291,17 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
 
-            const { error } =
-                await careerGapSupabase.auth
-                    .updateUser({
-                        password: password
-                    });
+            let error = null;
+            try {
+                const result =
+                    await careerGapSupabase.auth
+                        .updateUser({
+                            password: password
+                        });
+                error = result && result.error;
+            } catch (thrown) {
+                error = thrown;
+            }
 
 
             if (error) {
