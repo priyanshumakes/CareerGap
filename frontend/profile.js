@@ -674,11 +674,24 @@ document.addEventListener(
                     }
 
 
-                    const { error } =
-                        await careerGapSupabase.auth
-                            .updateUser({
-                                password: newPassword
-                            });
+                    let error = null;
+                    try {
+                        const result =
+                            await careerGapSupabase.auth
+                                .updateUser({
+                                    password: newPassword
+                                });
+                        error = result && result.error;
+                    } catch (thrown) {
+                        error = thrown;
+                    } finally {
+                        if (updatePasswordButton) {
+                            updatePasswordButton.disabled =
+                                false;
+                            updatePasswordButton.textContent =
+                                "Update Password";
+                        }
+                    }
 
 
                     if (error) {
@@ -688,13 +701,6 @@ document.addEventListener(
                                 "Unable to update your password.",
                             "error"
                         );
-
-                        if (updatePasswordButton) {
-                            updatePasswordButton.disabled =
-                                false;
-                            updatePasswordButton.textContent =
-                                "Update Password";
-                        }
 
                         return;
 

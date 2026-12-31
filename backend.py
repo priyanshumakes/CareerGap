@@ -1720,6 +1720,49 @@ async def evaluate_interview_answers(
 # Interview Studio Routes
 # ---------------------------------------------------------------------------
 
+def _extract_resume_projects(content, limit: int = 3) -> list[dict]:
+    """Extract up to `limit` project entries from a structured resume.
+
+    resume_builder.normalize_content() stores projects inside `sections`
+    with `type == "projects"` and item fields `title`, `text`, and
+    `bullets`, rather than a top-level `projects` list.
+    """
+    if not isinstance(content, dict):
+        return []
+
+    sections = content.get("sections")
+    if not isinstance(sections, list):
+        return []
+
+    projects = []
+    for section in sections:
+        if not isinstance(section, dict) or section.get("type") != "projects":
+            continue
+        items = section.get("items")
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            name = str(item.get("title") or "").strip()
+            parts = []
+            text = str(item.get("text") or "").strip()
+            if text:
+                parts.append(text)
+            bullets = item.get("bullets")
+            if isinstance(bullets, list):
+                for bullet in bullets:
+                    if isinstance(bullet, str) and bullet.strip():
+                        parts.append(bullet.strip())
+            description = " ".join(parts)[:500]
+            if name or description:
+                projects.append({"name": name, "description": description})
+                if len(projects) >= limit:
+                    return projects
+
+    return projects
+
+
 @app.post("/interview/generate")
 @limiter.limit("5/minute")
 async def interview_generate(
@@ -1731,7 +1774,8 @@ async def interview_generate(
 ):
     user_id = claims["sub"]
 
-    # Validate resume_id if provided
+    # Validate resume_id if provided and reuse the fetched row below
+    resume = None
     if interview_request.resume_id:
         resume = get_resume(credentials.credentials, user_id, str(interview_request.resume_id))
         if not resume:
@@ -1758,12 +1802,8 @@ async def interview_generate(
 
     target_role = interview_request.target_role or (profile.get("target_role") if profile else None)
 
-    # Get resume text for context
-    resume_text = ""
-    if interview_request.resume_id:
-        resume = get_resume(credentials.credentials, user_id, str(interview_request.resume_id))
-        if resume:
-            resume_text = resume.get("plain_text", "")
+    # Reuse the already-fetched resume for text and project context
+    resume_text = resume.get("plain_text", "") if resume else ""
 
     # We need job description - for interview studio, we can use a generic one or ask user
     # For now, construct from target_role
@@ -1771,17 +1811,8 @@ async def interview_generate(
         "We are looking for a candidate with strong technical skills, " \
         "problem-solving ability, and relevant project experience."
 
-    # Get user's projects from resume if available
-    projects = []
-    if interview_request.resume_id and resume:
-        content = resume.get("content", {})
-        resume_projects = content.get("projects", [])
-        for p in resume_projects[:3]:
-            if isinstance(p, dict):
-                projects.append({
-                    "name": p.get("name", ""),
-                    "description": p.get("description", "")[:500]
-                })
+    # Get user's projects from structured resume sections if available
+    projects = _extract_resume_projects(resume.get("content")) if resume else []
 
     # Generate questions
     try:
@@ -1885,30 +1916,19 @@ async def interview_answer(
     if len(answer_request.answers) != len(questions):
         raise HTTPException(status_code=400, detail="Answer count must match question count.")
 
-    # Get context for evaluation
+    # Get context for evaluation (single resume fetch)
     target_role = session.get("target_role")
-    resume_text = ""
+    resume = None
     if session.get("resume_id"):
         resume = get_resume(credentials.credentials, user_id, str(session["resume_id"]))
-        if resume:
-            resume_text = resume.get("plain_text", "")
+
+    resume_text = resume.get("plain_text", "") if resume else ""
 
     job_description = f"Role: {target_role or 'Software Engineer'}. " \
         "We are looking for a candidate with strong technical skills, " \
         "problem-solving ability, and relevant project experience."
 
-    projects = []
-    if session.get("resume_id"):
-        resume = get_resume(credentials.credentials, user_id, str(session["resume_id"]))
-        if resume:
-            content = resume.get("content", {})
-            resume_projects = content.get("projects", [])
-            for p in resume_projects[:3]:
-                if isinstance(p, dict):
-                    projects.append({
-                        "name": p.get("name", ""),
-                        "description": p.get("description", "")[:500]
-                    })
+    projects = _extract_resume_projects(resume.get("content")) if resume else []
 
     # Evaluate answers
     try:

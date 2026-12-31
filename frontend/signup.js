@@ -135,15 +135,24 @@ document.addEventListener("DOMContentLoaded", function () {
         signupButton.disabled = true;
         signupButton.textContent = "Creating account...";
 
-        const { error } =
-            await careerGapSupabase.auth.signUp({
-                email: email,
-                password: password,
-                options: signUpOptions,
-            });
+        let error = null;
+        try {
+            const result =
+                await careerGapSupabase.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: signUpOptions,
+                });
+            error = result && result.error;
+        } catch (thrown) {
+            error = thrown;
+        }
 
         if (error) {
-            alert(error.message);
+            alert(
+                (error && error.message) ||
+                    "Unable to create account. Please try again."
+            );
             careerGapTurnstileReset(turnstileWidgetId);
             signupButton.disabled = false;
             signupButton.textContent = "Create Account ";

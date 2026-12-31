@@ -377,23 +377,28 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
 
-                const { error } =
-                    await careerGapSupabase.auth
-                        .resetPasswordForEmail(
-                            recoveryEmail,
-                            recoveryOptions
-                        );
+                let error = null;
+                try {
+                    const result =
+                        await careerGapSupabase.auth
+                            .resetPasswordForEmail(
+                                recoveryEmail,
+                                recoveryOptions
+                            );
+                    error = result && result.error;
+                } catch (thrown) {
+                    error = thrown;
+                } finally {
+                    if (recoverySubmitButton) {
+                        recoverySubmitButton.disabled = false;
+                        recoverySubmitButton.textContent =
+                            "Send reset link";
+                    }
 
-
-                if (recoverySubmitButton) {
-                    recoverySubmitButton.disabled = false;
-                    recoverySubmitButton.textContent =
-                        "Send reset link";
+                    careerGapTurnstileReset(
+                        recoveryTurnstileWidgetId
+                    );
                 }
-
-                careerGapTurnstileReset(
-                    recoveryTurnstileWidgetId
-                );
 
 
                 if (error) {
